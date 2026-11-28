@@ -1,0 +1,9 @@
+import {PURUN_SITES,purunStructures,purunRect} from './purun-layout.mjs?v=purun-20261128';
+export const PURUN_LAYERS=['purun-grounds','purun-buildings'];
+export function addPurunLayers(map){
+ const grounds=PURUN_SITES.filter(s=>s.key!=='clock').map(site=>({type:'Feature',properties:{key:site.key,colour:site.key==='bowls'?'#438c65':'#c7c6b7',night:site.key==='bowls'?'#2d6550':'#617572'},geometry:site.key==='sea'?{type:'Polygon',coordinates:[purunRect(site,0,0,92,40)]}:site.feature.geometry}));
+ map.addSource('purun-grounds',{type:'geojson',data:{type:'FeatureCollection',features:grounds},attribution:'© OpenStreetMap contributors (ODbL); illustrative landmark models'});
+ map.addLayer({id:'purun-grounds',type:'fill',source:'purun-grounds',minzoom:13,paint:{'fill-color':['get','colour'],'fill-opacity':1}},'route-halo');
+ map.addSource('purun-buildings',{type:'geojson',data:purunStructures()});map.addLayer({id:'purun-buildings',type:'fill-extrusion',source:'purun-buildings',minzoom:13.5,paint:{'fill-extrusion-color':['get','colour'],'fill-extrusion-height':['get','height'],'fill-extrusion-base':0,'fill-extrusion-opacity':1}});
+}
+export function paintPurun(map,look){if(map.getLayer('purun-grounds'))map.moveLayer?.('purun-grounds','route-halo');for(const id of PURUN_LAYERS)if(map.getLayer(id))map.setPaintProperty?.(id,id==='purun-grounds'?'fill-color':'fill-extrusion-color',['get',look==='night'?'night':'colour'])}

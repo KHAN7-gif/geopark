@@ -1,6 +1,6 @@
-import {createAnnurCycle} from './annur-cycle.mjs?v=annurauto-20261128';
+import {createAnnurCycle} from './annur-cycle.mjs?v=purun-20261128';
 import * as THREE from './vendor/three.module.js';
-import {buildVillageScene} from './village-model.mjs?v=annurauto-20261128';
+import {buildVillageScene} from './village-model.mjs?v=purun-20261128';
 export function createVillageLayer(gl,{data,roads,quality='balanced',onFailure=()=>{}}){
  let map,renderer,scene,camera,model,origin,enabled=false,disposed=false,anchor=null,anchorZoom=null,timer=null,ambient,sun,firstIdle=true,mood='day',nightColour='auto';
  const cycle=createAnnurCycle({apply:colour=>{model?.setNightColour(colour);map?.triggerRepaint()}});
