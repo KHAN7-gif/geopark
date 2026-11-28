@@ -1,4 +1,4 @@
-import {MARLIN_MONUMENT} from './marlin-layout.mjs?v=purun-20261128';
+import {MARLIN_MONUMENT} from './marlin-layout.mjs?v=clocksite-20261128';
 // Faceted sculpture, not a photogrammetric or measured replica.
 export function addMarlinMonument({local,heightAt,triangle,quad,stats}){
  const [cx,cz]=local(MARLIN_MONUMENT.centre),ground=heightAt(MARLIN_MONUMENT.centre)||0;

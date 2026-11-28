@@ -1,7 +1,8 @@
-import {PURUN_SITES,purunStructures,purunRect} from './purun-layout.mjs?v=purun-20261128';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=clocksite-20261128';
+import {PURUN_SITES,purunStructures,purunRect} from './purun-layout.mjs?v=clocksite-20261128';
 export const PURUN_LAYERS=['purun-grounds','purun-buildings'];
 export function addPurunLayers(map){
- const grounds=PURUN_SITES.filter(s=>s.key!=='clock').map(site=>({type:'Feature',properties:{key:site.key,colour:site.key==='bowls'?'#438c65':'#c7c6b7',night:site.key==='bowls'?'#2d6550':'#617572'},geometry:site.key==='sea'?{type:'Polygon',coordinates:[purunRect(site,0,0,92,40)]}:site.feature.geometry}));
+ const grounds=PURUN_SITES.map(site=>({type:'Feature',properties:{key:site.key,colour:['bowls','clock'].includes(site.key)?'#438c65':'#c7c6b7',night:['bowls','clock'].includes(site.key)?'#2d6550':'#617572'},geometry:site.key==='clock'?{type:'Polygon',coordinates:[purunRect(site,0,CLOCK_LAYOUT.grassCentre,CLOCK_LAYOUT.grassWidth,CLOCK_LAYOUT.grassDepth)]}:site.key==='sea'?{type:'Polygon',coordinates:[purunRect(site,0,0,92,40)]}:site.feature.geometry}));
  map.addSource('purun-grounds',{type:'geojson',data:{type:'FeatureCollection',features:grounds},attribution:'© OpenStreetMap contributors (ODbL); illustrative landmark models'});
  map.addLayer({id:'purun-grounds',type:'fill',source:'purun-grounds',minzoom:13,paint:{'fill-color':['get','colour'],'fill-opacity':1}},'route-halo');
  map.addSource('purun-buildings',{type:'geojson',data:purunStructures()});map.addLayer({id:'purun-buildings',type:'fill-extrusion',source:'purun-buildings',minzoom:13.5,paint:{'fill-extrusion-color':['get','colour'],'fill-extrusion-height':['get','height'],'fill-extrusion-base':0,'fill-extrusion-opacity':1}});

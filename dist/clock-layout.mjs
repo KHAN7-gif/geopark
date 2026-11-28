@@ -1,0 +1,4 @@
+// The coordinate remains the mapped monument pin until a precise replacement
+// pin is supplied. Photo-based entrance arrangement faces Jalan Tanjung Purun.
+const centre=[115.2548312,5.2757129],road=[[115.254754,5.2762985],[115.2550742,5.2763291]],sx=111320*Math.cos(centre[1]*Math.PI/180),local=p=>[(p[0]-centre[0])*sx,(p[1]-centre[1])*111320],a=local(road[0]),b=local(road[1]),d=[b[0]-a[0],b[1]-a[1]],t=Math.max(0,Math.min(1,-(a[0]*d[0]+a[1]*d[1])/(d[0]*d[0]+d[1]*d[1]))),near=[a[0]+d[0]*t,a[1]+d[1]*t],distance=Math.hypot(...near),front=near.map(v=>v/distance);
+export const CLOCK_LAYOUT={centre,road,roadOSM:'way/675125857',u:[front[1],-front[0]],v:front,roadDistance:distance,grassWidth:36,grassDepth:80,grassCentre:22,pathWidth:3.2,pathEnd:60.5,viewBearing:(Math.atan2(-front[0],-front[1])*180/Math.PI+360)%360};

@@ -1,5 +1,6 @@
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=clocksite-20261128';
 import * as THREE from './vendor/three.module.js';
-import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=purun-20261128';
+import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=clocksite-20261128';
 // Photo-based food court; other details are architectural game illustrations
 // anchored inside the source OSM sites, rather than surveyed building outlines.
 export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){
@@ -23,8 +24,22 @@ export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){
    for(const side of [-1,1])for(let n=-3;n<=3;n++){box('#326e78',n*6,2.4,side*26.9,4.7,2.4,.16,'glass');box(n%2?'#e1aa68':'#5caaa5',n*6,4.5,side*27,5.2,.8,.24);box('#e6e3c9',n*6,1.5,side*25.7,4.7,.9,1.4)}
    for(const z of [-42,42])for(const x of [-39,-13,13,39])lamp(x,z,5.5);
   }else if(site.key==='clock'){
-   stats.purunClockTowers++;box('#d4c4ad',0,.4,0,8,.8,8);box('#e5ddce',0,4,0,4.8,7,4.8);box('#f3eee1',0,8.1,0,5.4,.45,5.4);box('#ddd5c3',0,10.5,0,4.2,4.5,4.2);box('#f2ecdc',0,13.4,0,5,.4,5);box('#e4dac4',0,15,0,4.6,2.8,4.6);box('#f0e8d4',0,16.5,0,5.4,.35,5.4);
+   stats.purunClockTowers++;stats.clockFrontFacesRoad=true;
+   // The approach ends before the mapped road, leaving its carriageway clear.
+   box('#bcb6a2',0,.045,(CLOCK_LAYOUT.pathEnd+4)/2,3.2,.09,CLOCK_LAYOUT.pathEnd-4);for(let z=6;z<CLOCK_LAYOUT.pathEnd;z+=1)box(z%2?'#aeb3a9':'#c1b7a3',0,.1,z,3.1,.035,.035);
+   for(let n=0;n<5;n++)box('#bba993',0,.08*(n+1),5.2-n*.4,3.2,.16*(n+1),.65);
+   // Hedges frame the base and keep the foreground grass open.
+   for(const side of [-1,1]){box('#61934c',side*5,.55,0,1.2,1.1,10);for(const z of [10,25,43]){box('#485754',side*3.8,.45,z,1,.9,1);for(const dx of [-.24,0,.24])solid('cylinder','metal','#b5c6c7',side*3.8+dx,2.85,z,.055,4.8,.055);solid('cylinder','metal','#344d51',side*3.8,5.25,z,.32,.18,.32);solid('cylinder','lamps','#f6e8b9',side*3.8,5.1,z,.23,.2,.23)}}
+   // Front gateway: silver uprights, cross-bars and the circular Labuan plaque.
+   for(const side of [-1,1]){box('#57625c',side*3.4,.5,7,1.1,1,1.1);for(const dx of [-.22,0,.22])solid('cylinder','metal','#b9c8c7',side*3.4+dx,3.3,7,.06,5.6,.06)}for(const y of [4,5.4])box('#b5c5c5',0,y,7,6.8,.1,.12);
+   for(let n=0;n<64;n++){const a=n*Math.PI/32,b=(n+1)*Math.PI/32;triangle('faces','#e7e9dc',point(0,4.7,7.08),point(Math.sin(a)*1.1,4.7+Math.cos(a)*1.1,7.08),point(Math.sin(b)*1.1,4.7+Math.cos(b)*1.1,7.08));quad('metal','#91a7ab',point(Math.sin(a)*1.12,4.7+Math.cos(a)*1.12,7.09),point(Math.sin(b)*1.12,4.7+Math.cos(b)*1.12,7.09),point(Math.sin(b)*1.2,4.7+Math.cos(b)*1.2,7.09),point(Math.sin(a)*1.2,4.7+Math.cos(a)*1.2,7.09))}
+   const glyphs={L:['10000','10000','10000','10000','10000','10000','11111'],A:['01110','10001','10001','11111','10001','10001','10001'],B:['11110','10001','10001','11110','10001','10001','11110'],U:['10001','10001','10001','10001','10001','10001','01110'],N:['10001','11001','11001','10101','10011','10011','10001']};
+   [...'LABUAN'].forEach((c,n)=>glyphs[c].forEach((line,row)=>[...line].forEach((on,col)=>{if(on==='1'){const x=-.85+n*.29+col*.05,y=4.84-row*.05;quad('metal','#243e46',point(-x,y,7.1),point(-x-.043,y,7.1),point(-x-.043,y+.043,7.1),point(-x,y+.043,7.1))}})));
+box('#d4c4ad',0,.4,0,8,.8,8);box('#e5ddce',0,4,0,4.8,7,4.8);box('#f3eee1',0,8.1,0,5.4,.45,5.4);box('#ddd5c3',0,10.5,0,4.2,4.5,4.2);box('#f2ecdc',0,13.4,0,5,.4,5);box('#e4dac4',0,15,0,4.6,2.8,4.6);box('#f0e8d4',0,16.5,0,5.4,.35,5.4);
    for(const [a,b]of [[[-3,-3],[3,-3]],[[3,-3],[3,3]],[[3,3],[-3,3]],[[-3,3],[-3,-3]]])triangle('roof','#6e5548',point(...[a[0],16.7,a[1]]),point(...[b[0],16.7,b[1]]),point(0,19,0));
+   for(const side of [-1,1])for(let y=.9;y<7.4;y+=.6){box('#9c9f97',0,y,side*2.43,4.8,.025,.025);box('#9c9f97',side*2.43,y,0,.025,.025,4.8)}
+   box('#685443',0,2.5,2.45,1.8,3.5,.035);box('#b6ac91',0,1,2.49,.055,1.7,.03);
+   for(const [y,r]of [[4.25,.9],[10.6,.55]]){const z=y>5?2.135:2.455;for(let n=0;n<24;n++){const a=n*Math.PI/24,b=(n+1)*Math.PI/24;triangle('glass','#365960',point(0,y,z),point(Math.cos(a)*r,y+Math.sin(a)*r,z),point(Math.cos(b)*r,y+Math.sin(b)*r,z))}if(y>5)box('#365960',0,y-.55,z,1.1,1.1,.035,'glass')}
    const date=new Date(),minutes=date.getUTCMinutes(),hours=(date.getUTCHours()+8)%12;
    for(let face=0;face<4;face++){const angle=face*Math.PI/2,rad=[Math.sin(angle),Math.cos(angle)],tangent=[Math.cos(angle),-Math.sin(angle)],at=(x,y,offset=2.34)=>point(rad[0]*offset+tangent[0]*x,15+y,rad[1]*offset+tangent[1]*x);
     for(let n=0;n<40;n++){const a=n*Math.PI/20,b=(n+1)*Math.PI/20;triangle('faces','#fff8df',at(0,0),at(Math.sin(a),Math.cos(a)),at(Math.sin(b),Math.cos(b)))}

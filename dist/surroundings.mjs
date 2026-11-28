@@ -1,6 +1,6 @@
-import {depthShadows} from './depth-scene.mjs?v=purun-20261128';
-import {decorateEnvironment} from './world-palette.mjs?v=purun-20261128';
-import {scenicDetails} from './scenery.mjs?v=purun-20261128';
+import {depthShadows} from './depth-scene.mjs?v=clocksite-20261128';
+import {decorateEnvironment} from './world-palette.mjs?v=clocksite-20261128';
+import {scenicDetails} from './scenery.mjs?v=clocksite-20261128';
 export const SURROUNDING_LAYERS=['purun-grounds','purun-buildings','game-building-shadows','labuan-green','labuan-buildings','labuan-trunks','labuan-canopies','labuan-roofs','labuan-crown-tops','labuan-palm-fronds','labuan-sea','labuan-shore','labuan-waves','labuan-mission-beacons'];
 export function addSurroundingLayers(map,data){
   map.addSource('labuan-surroundings',{type:'geojson',data:decorateEnvironment(data),attribution:'Environment © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)'});
