@@ -4,7 +4,7 @@ import {STADIUM_LAYOUT as layout,STADIUM_PLACE,stadiumDistance,stadiumTreeAllowe
 import {addStadium} from '../dist/stadium-model.mjs';
 const toMetres=p=>[(p[0]-layout.centre[0])*110850,(p[1]-layout.centre[1])*111320];
 test('Stadium Labuan is placed at the user-supplied map coordinates',()=>{
- assert.deepEqual(STADIUM_PLACE.geometry.coordinates,[115.2399,5.29675]);
+ assert.deepEqual(STADIUM_PLACE.geometry.coordinates,[115.23033,5.30660]);
  assert.equal(STADIUM_PLACE.properties.name,'Stadium Labuan');
  assert.equal(stadiumDistance(layout.centre),0);
 });

@@ -1,8 +1,8 @@
-// Stadium Labuan reference layout. Centre and footprint are estimated from the
-// user's map screenshots (5.29738 N, 115.23907 E view; stadium block to the
-// south-east). Track and grandstand proportions follow the user's stadium photo.
+// Stadium Labuan reference layout. Centre is the Google Places coordinate for
+// Labuan Stadium; footprint is estimated, and track and grandstand proportions
+// follow the user's stadium photo.
 export const STADIUM_LAYOUT={
- centre:[115.23990,5.29675],
+ centre:[115.23033,5.30660],
  footprint:{halfWidth:66.5,halfLength:102},
  track:{rx:48,rz:80,width:8,colour:'#b8553a'},
  field:{rx:44,rz:76,colour:'#7fb069'},

@@ -1,5 +1,5 @@
 import {merdekaTreeAllowed} from './merdeka-layout.mjs?v=seacomplex-20261129';
-import {stadiumTreeAllowed} from './stadium-layout.mjs?v=seacomplex-20261129';
+import {venueTreeAllowed} from './venues-layout.mjs?v=seacomplex-20261129';
 import {marlinTreeAllowed} from './marlin-layout.mjs?v=seacomplex-20261129';
 import {dataranTreeAllowed} from './dataran-layout.mjs?v=seacomplex-20261129';
 import {buildingStyle,buildingHeight} from './building-types.mjs?v=seacomplex-20261129';
@@ -11,7 +11,7 @@ export function shade(hex,factor){return '#'+hex.slice(1).match(/../g).map(v=>Ma
 export function treeCentre(feature){const ring=feature.geometry.coordinates[0],xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]}
 export function treeVariant(feature){const centre=treeCentre(feature),seed=hash(`${feature.properties.osm}:${centre[0].toFixed(4)}:${centre[1].toFixed(4)}`);const type=['broadleaf','dense','palm'][seed%3];return {type,colour:GREENS[seed%GREENS.length],height:type==='palm'?8.5+(seed%3)*.6:6+(seed%4)*.6,seed}}
 export function buildingPalette(osm){const id=hash(osm);return {facade:FACADES[id%FACADES.length],roof:ROOFS[Math.floor(id/8)%ROOFS.length]}}
-export function decorateEnvironment(data){return {...data,features:data.features.filter(f=>!['canopy','trunk'].includes(f.properties.kind)||dataranTreeAllowed(treeCentre(f))&&marlinTreeAllowed(treeCentre(f))&&merdekaTreeAllowed(treeCentre(f))&&stadiumTreeAllowed(treeCentre(f))).map(feature=>{
+export function decorateEnvironment(data){return {...data,features:data.features.filter(f=>!['canopy','trunk'].includes(f.properties.kind)||dataranTreeAllowed(treeCentre(f))&&marlinTreeAllowed(treeCentre(f))&&merdekaTreeAllowed(treeCentre(f))&&venueTreeAllowed(treeCentre(f))).map(feature=>{
  const p=feature.properties;
  if(p.kind==='building'){const style=buildingStyle(p);return {...feature,properties:{...p,height:buildingHeight(p),buildingType:style.kind,facadeColor:style.facade||buildingPalette(p.osm).facade}};}
  if(p.kind==='canopy'||p.kind==='trunk'){
