@@ -1,8 +1,9 @@
-import {stadiumTexture} from './stadium-materials.mjs?v=stadiumtiers-20261129';
-import {surfaceUV} from './city-materials.mjs?v=stadiumtiers-20261129';
-import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=stadiumtiers-20261129';
+import {addSprintDetails,addStadiumWings} from './stadium-details.mjs?v=stadiumlanes-20261129';
+import {stadiumTexture} from './stadium-materials.mjs?v=stadiumlanes-20261129';
+import {surfaceUV} from './city-materials.mjs?v=stadiumlanes-20261129';
+import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=stadiumlanes-20261129';
 import * as THREE from './vendor/three.module.js';
-import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=stadiumtiers-20261129';
+import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=stadiumlanes-20261129';
 // Architectural illustration anchored to OSM facility footprints; dimensions of
 // grandstand fittings follow the reference photos rather than a building survey.
 export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
@@ -30,6 +31,7 @@ export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
 
    for(let n=0;n<=8;n++){const ring=sportsOval(s,STADIUM_INNER+n*1.22).map(q=>{const r=local(q);return [r[0],ground+.10,r[1]]});for(let i=1;i<ring.length;i++)beam('#eee3d7',ring[i-1],ring[i],.09,'markings')}
    for(let n=0;n<8;n++)line(STADIUM_INNER+n*1.22,-28,STADIUM_INNER+(n+1)*1.22,-28,.12);
+   addSprintDetails({inner:STADIUM_INNER,outer:STADIUM_OUTER,point,quad,line});addStadiumWings({edge:-s.width/2,box,rod});
    stats.grandstandRoofVaults=addStadiumGrandstand({edge:-s.width/2,box,rod,quad,point});
    for(const x of [-1,1])for(const z of [-1,1])flood(x*(STADIUM_OUTER+12),z*(42.2+STADIUM_OUTER*.72));
   }else if(s.key==='synthetic'){
