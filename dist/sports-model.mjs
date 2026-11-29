@@ -1,5 +1,6 @@
+import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=stadiumcolour-20261129';
 import * as THREE from './vendor/three.module.js';
-import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=sportscampus-20261129';
+import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=stadiumcolour-20261129';
 // Architectural illustration anchored to OSM facility footprints; dimensions of
 // grandstand fittings follow the reference photos rather than a building survey.
 export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
@@ -21,9 +22,7 @@ export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
    stats.sportsStadiums=1;stats.athleticsLanes=8;football();
    for(let n=0;n<=8;n++){const ring=sportsOval(s,STADIUM_INNER+n*1.22).map(q=>{const r=local(q);return [r[0],ground+.10,r[1]]});for(let i=1;i<ring.length;i++)beam('#eee3d7',ring[i-1],ring[i],.09,'markings')}
    for(let n=0;n<8;n++)line(STADIUM_INNER+n*1.22,-28,STADIUM_INNER+(n+1)*1.22,-28,.12);
-   const edge=-s.width/2;for(let row=0;row<14;row++){const x=edge-12.5-row*.9,y=.4+row*.46;box('#c9c6b7',x,y/2,0,.94,y,104);for(let section=0;section<8;section++){const col=['#bd5150','#e3bf4b','#498ca9','#e3bf4b'][section%4];box(col,x,y+.2,-45.5+section*13,.65,.3,11.7)}}
-   // Eleven barrel vaults and exposed yellow lattice, as in the grandstand photo.
-   for(let vault=0;vault<11;vault++){stats.grandstandRoofVaults++;const z=-52.5+vault*9.55;for(let k=0;k<16;k++){const a=k*Math.PI/16,b=(k+1)*Math.PI/16,za=z+9.55*k/16,zb=z+9.55*(k+1)/16,front=edge-11,back=edge-39,ya=13+Math.sin(a)*3.2,yb=13+Math.sin(b)*3.2;quad('roof','#b7b49b',point(front,ya,za),point(back,ya+2,za),point(back,yb+2,zb),point(front,yb,zb));rod('#b56a51',front,ya,za,front,yb,zb,.17);rod('#d5b35c',back,ya+1.7,za,back,yb+1.7,zb,.14);for(const x of [front,back])rod('#d9b75c',x,ya-.5,za,x,yb-.5,zb,.1)}for(const x of [edge-12,edge-38]){rod('#c6a455',x,0,z,x,13,z,.3);rod('#d8b766',edge-12,12.5,z,edge-38,14.5,z,.15);for(let j=0;j<8;j++){const a=edge-12-j*3.25;rod('#ddbc6a',a,12.5+j*.25,z,a-3.25,13.8+j*.25,z,.09)}}}
+   stats.grandstandRoofVaults=addStadiumGrandstand({edge:-s.width/2,box,rod,quad,point});
    for(const x of [-1,1])for(const z of [-1,1])flood(x*(STADIUM_OUTER+12),z*(42.2+STADIUM_OUTER*.72));
   }else if(s.key==='synthetic'){
    stats.syntheticPitches=1;football();const w=s.width/2+1,d=s.length/2+1;for(let z=-d;z<=d;z+=6)for(const x of [-w,w])rod('#627a6c',x,0,z,x,4,z,.08);for(let x=-w;x<=w;x+=6)for(const z of [-d,d])rod('#627a6c',x,0,z,x,4,z,.08);for(const y of [1,2,3,4]){for(const x of [-w,w])rod('#859d8d',x,y,-d,x,y,d,.025);for(const z of [-d,d])rod('#859d8d',-w,y,z,w,y,z,.025)}for(const x of [-w-2,w+2])for(const z of [-d+8,d-8])flood(x,z,16);

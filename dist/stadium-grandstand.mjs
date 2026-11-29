@@ -1,0 +1,63 @@
+// Photo-based grandstand details. Shared batches keep the eleven vaulted bays
+// and their yellow lattice inexpensive to draw on phones.
+export const STADIUM_PAINT={red:'#e33136',yellow:'#ffcf24',blue:'#1575d3',white:'#f7f7ef',roof:'#e0dfcf'};
+export function addStadiumGrandstand({edge,box,rod,quad,point}){
+ const c=STADIUM_PAINT,colours=[c.red,c.yellow,c.blue,c.yellow,c.red,c.yellow,c.blue,c.red];
+ // Fourteen stepped rows with broad painted risers, seat pads and backrests.
+ for(let row=0;row<14;row++){
+  const x=edge-12.5-row*.9,y=.4+row*.46;
+  box('#d8d8ca',x,y/2,0,.94,y,104);
+  for(let section=0;section<8;section++){
+   const z=-45.5+section*13,col=colours[section];
+   box(col,x+.47,y-.10,z,.05,.44,11.7);
+   box(col,x,y+.10,z,.72,.17,11.7);
+   box(col,x-.32,y+.32,z,.10,.42,11.7);
+  }
+  // White stair aisles divide the coloured seating blocks.
+  for(let z=-52;z<=52;z+=13)box(c.white,x,y+.035,z,.9,.07,1.1);
+ }
+ // White safety rail along the track and handrails up the stair aisles.
+ for(const y of [.65,1.35])rod(c.white,edge-11.7,y,-52,edge-11.7,y,52,.10);
+ for(let z=-52;z<=52;z+=3.25)rod(c.white,edge-11.7,0,z,edge-11.7,1.35,z,.10);
+ for(let z=-52;z<=52;z+=13){
+  rod(c.white,edge-12,1.1,z,edge-24.8,7.7,z,.09);
+  for(let row=0;row<14;row+=3){const x=edge-12.5-row*.9,y=.4+row*.46;rod(c.white,x,y,z,x,y+1.1,z,.08)}
+ }
+ // The rear concourse also carries the red/yellow/blue paint scheme.
+ for(let section=0;section<8;section++){
+  const z=-45.5+section*13;
+  box(colours[section],edge-37.55,2.3,z,.10,4.6,12.8);
+  box('#294f61',edge-37.63,3,z,.08,1.1,8.5);
+  box(c.white,edge-37.72,.4,z,.12,.65,12.8);
+ }
+ // Central officials' box behind the seating, with blue glazing and yellow trim.
+ box(c.white,edge-29,7.7,0,5,3,11);
+ box(c.yellow,edge-29,9.3,0,5.5,.3,11.5);
+ box('#30576b',edge-26.45,8,0,.1,1.7,9.4);
+ for(const z of [-4.7,-2.35,0,2.35,4.7])rod(c.white,edge-26.35,7.1,z,edge-26.35,8.9,z,.10);
+ // Eleven scalloped barrel roofs: red rims, pale metal skin, yellow structure.
+ for(let vault=0;vault<11;vault++){
+  const z=-52.5+vault*9.55,front=edge-11,back=edge-39;
+  for(let k=0;k<20;k++){
+   const a=k*Math.PI/20,b=(k+1)*Math.PI/20,za=z+9.55*k/20,zb=z+9.55*(k+1)/20,ya=13+Math.sin(a)*3.2,yb=13+Math.sin(b)*3.2;
+   quad('roof',c.roof,point(front,ya,za),point(back,ya+2,za),point(back,yb+2,zb),point(front,yb,zb));
+   rod(c.red,front,ya,za,front,yb,zb,.25);
+   rod(c.red,back,ya+2,za,back,yb+2,zb,.20);
+   // Curved inner ribs repeat across the full depth of the canopy.
+   for(let x=front;x>=back;x-=4)rod(c.yellow,x,ya+(front-x)/14-.24,za,x,yb+(front-x)/14-.24,zb,.09);
+  }
+  for(const x of [edge-12,edge-38])rod(c.red,x,0,z,x,13,z,.32);
+  // Triangular truss beneath each vault valley, clearly exposed from the pitch.
+  rod(c.yellow,front,12.75,z,back,14.75,z,.18);
+  rod(c.yellow,front,11.65,z,back,13.65,z,.16);
+  for(let j=0;j<8;j++){
+   const x=front-j*3.5,y=12.75+j*.25;
+   rod(c.yellow,x,y,z,x-3.5,y-.85,z,.10);
+   rod(c.yellow,x,y-1.1,z,x-3.5,y+.25,z,.10);
+  }
+  rod(c.yellow,front,12.6,z,front,12.6,z+9.55,.13);
+ }
+ // Close the final roof edge with matching supports.
+ for(const x of [edge-12,edge-38])rod(c.red,x,0,52.55,x,13,52.55,.32);
+ return 11;
+}
