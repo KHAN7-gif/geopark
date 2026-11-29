@@ -6,7 +6,7 @@ const LIFT=1;
 function venuePoint(centre,local,heightAt,lift=LIFT){return (dx,y,dz)=>{const lon=centre[0]+dx/110850,lat=centre[1]+dz/111320,[x,z]=local([lon,lat]);return [x,(heightAt([lon,lat])||0)+lift+y,z]}}
 export function addPadang({local,heightAt,triangle,quad,stats}){
  const {centre,footprint:{halfWidth:hw,halfLength:hl},colour,line}=padang,P=venuePoint(centre,local,heightAt);
- quad('#b9b5a8',P(-hw-4,-.2,-hl-4),P(hw+4,-.2,-hl-4),P(hw+4,-.2,hl+4),P(-hw-4,-.2,hl+4));
+ quad('#5d7a6b',P(-hw-4,-.2,-hl-4),P(hw+4,-.2,-hl-4),P(hw+4,-.2,hl+4),P(-hw-4,-.2,hl+4));
  quad(colour,P(-hw,0,-hl),P(hw,0,-hl),P(hw,0,hl),P(-hw,0,hl));stats.padangPitch=1;
  const bar=(x0,z0,x1,z1,w=.35)=>{const horizontal=Math.abs(z1-z0)<1e-9,o=w/2;if(horizontal)quad(line,P(x0,.05,z0-o),P(x1,.05,z0-o),P(x1,.05,z0+o),P(x0,.05,z0+o));else quad(line,P(x0-o,.05,z0),P(x0+o,.05,z0),P(x0+o,.05,z1),P(x0-o,.05,z1))};
  bar(-hw,-hl,hw,-hl);bar(-hw,hl,hw,hl);bar(-hw,-hl,-hw,hl);bar(hw,-hl,hw,hl);bar(0,-hl,0,hl);

@@ -6,7 +6,7 @@ export const STADIUM_LAYOUT={
  footprint:{halfWidth:66.5,halfLength:102},
  track:{rx:48,rz:80,width:8,colour:'#b8553a'},
  field:{rx:44,rz:76,colour:'#7fb069'},
- grandstand:{x:54,depth:12,height:14,length:140,tiers:6,arches:7,colours:['#f2c94c','#2d6cb5','#d64545','#f2c94c','#2d6cb5','#d64545']}
+ grandstand:{x:54,depth:12,height:22,length:140,tiers:6,arches:7,colours:['#f2c94c','#2d6cb5','#d64545','#f2c94c','#2d6cb5','#d64545']}
 };
 export const STADIUM_PLACE={type:'Feature',properties:{kind:'landmark',name:'Stadium Labuan',osm:'reference/stadium-labuan',source:'User map screenshot coordinates and stadium photo'},geometry:{type:'Point',coordinates:STADIUM_LAYOUT.centre}};
 // Metres east (dx) and north (dz) of the stadium centre.

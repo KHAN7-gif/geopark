@@ -10,7 +10,7 @@ const P=(dx,y,dz)=>{const lon=cx+dx/110850,lat=cz+dz/111320,[x,z]=local([lon,lat
  const ellipse=(rx,rz,steps=96)=>Array.from({length:steps},(_,n)=>{const a=n*Math.PI*2/steps;return [Math.cos(a)*rx,Math.sin(a)*rz]});
  const {track,field,grandstand:g}=layout;
  // Concrete plinth over the whole footprint, covering the roads inside it.
- quad('#b9b5a8',P(-halfWidth,0,-halfLength),P(halfWidth,0,-halfLength),P(halfWidth,0,halfLength),P(-halfWidth,0,halfLength));stats.stadiumPlinth=1;
+ quad('#5d7a6b',P(-halfWidth,0,-halfLength),P(halfWidth,0,-halfLength),P(halfWidth,0,halfLength),P(-halfWidth,0,halfLength));stats.stadiumPlinth=1;
  // Ground: green field inside an oval red running track.
  const inner=ellipse(track.rx-track.width/2,track.rz-track.width/2),outer=ellipse(track.rx+track.width/2,track.rz+track.width/2),fieldRing=ellipse(field.rx,field.rz);
  for(let n=0;n<inner.length;n++){const a=inner[n],b=inner[(n+1)%inner.length],c=outer[(n+1)%outer.length],d=outer[n];quad(track.colour,P(a[0],.3,a[1]),P(b[0],.3,b[1]),P(c[0],.3,c[1]),P(d[0],.3,d[1]));stats.stadiumTrackSegments=(stats.stadiumTrackSegments||0)+1}
