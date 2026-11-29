@@ -1,7 +1,8 @@
-import {addSeaComplex} from './sea-complex-model.mjs?v=sealink-20261129';
-import {CLOCK_LAYOUT} from './clock-layout.mjs?v=sealink-20261129';
+import {addFoodCourtRoof} from './food-court-roof.mjs?v=foodroof-20261129';
+import {addSeaComplex} from './sea-complex-model.mjs?v=foodroof-20261129';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=foodroof-20261129';
 import * as THREE from './vendor/three.module.js';
-import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=sealink-20261129';
+import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=foodroof-20261129';
 // Photo-based food court; other details are architectural game illustrations
 // anchored inside the source OSM sites, rather than surveyed building outlines.
 export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){
@@ -12,14 +13,11 @@ export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){
  const quad=(type,c,a,b,d,e)=>{triangle(type,c,a,b,d);triangle(type,c,a,d,e)};
  function solid(form,type,c,x,y,z,w,h,d,angle=0){const geometry=forms[form],index=geometry.index,position=geometry.attributes.position,at=i=>{const v=new THREE.Vector3().fromBufferAttribute(position,index?index.getX(i):i);v.multiply(new THREE.Vector3(w,h,d));return point(x+v.x*Math.cos(angle)-v.z*Math.sin(angle),y+v.y,z+v.x*Math.sin(angle)+v.z*Math.cos(angle))};for(let i=0;i<(index?index.count:position.count);i+=3)triangle(type,c,at(i),at(i+1),at(i+2))}
  const box=(c,x,y,z,w,h,d,type='body')=>solid('box',type,c,x,y,z,w,h,d);
- function roof(x,z,w,d){box('#e7dfc8',x,3,z,w,6,d);const r=.9;quad('roof','#3a8f8c',point(x-w/2-.6,6,z-d/2-.6),point(x+w/2+.6,6,z-d/2-.6),point(x+w/2,6+r,z),point(x-w/2,6+r,z));quad('roof','#297f82',point(x-w/2,6+r,z),point(x+w/2,6+r,z),point(x+w/2+.6,6,z+d/2+.6),point(x-w/2-.6,6,z+d/2+.6))}
  function lamp(x,z,h=6){solid('cylinder','metal','#536f70',x,h/2,z,.08,h,.08);box('#f6e4b8',x,h,z,.8,.15,.5,'lamps')}
- function leaf(cx,cz,angle){const at=(t,s)=>{const width=8.4*Math.sqrt(Math.max(0,1-t*t));const x=s*width,z=t*19,y=7.2+5*(1-s*s)*Math.sqrt(Math.max(0,1-t*t))+t*.6;return point(cx+x*Math.cos(angle)-z*Math.sin(angle),y,cz+x*Math.sin(angle)+z*Math.cos(angle))};for(let j=0;j<24;j++)for(let k=0;k<12;k++){const t=-1+j/12,t2=t+1/12,s=-1+k/6,s2=s+1/6,glass=Math.abs((s+s2)/2)<.32;quad(glass?'glass':'roof',glass?'#277b92':'#326b65',at(t,s),at(t,s2),at(t2,s2),at(t2,s))}stats.purunLeafRoofs++}
  for(const current of PURUN_SITES){if(Math.hypot(...local(current.centre))>radius)continue;site=current;ground=heightAt(site.centre)||0;stats.purunSiteIds.push(site.key);
   if(site.key==='food'){
-   stats.purunFoodCourts++;const s=FOOD_SIZE,a=FOOD_WING;for(const z of [-1,1])roof(0,z*(s-a)/2,s,a);for(const x of [-1,1])roof(x*(s-a)/2,0,a,s-2*a);
+   stats.purunFoodCourts++;addFoodCourtRoof({size:FOOD_SIZE,wing:FOOD_WING,point,quad,box,stats});
    solid('cylinder','body','#c6bca7',0,.07,0,13,.14,13);for(const r of [5,9,12])for(let n=0;n<64;n++){const u=n*Math.PI/32,v=(n+1)*Math.PI/32;quad('body','#e7d4b8',point(Math.cos(u)*r,.16,Math.sin(u)*r),point(Math.cos(v)*r,.16,Math.sin(v)*r),point(Math.cos(v)*(r+.24),.16,Math.sin(v)*(r+.24)),point(Math.cos(u)*(r+.24),.16,Math.sin(u)*(r+.24)))}
-   leaf(0,-(s-a)/2,0);leaf(-(s-a)/2,0,Math.PI/2);leaf((s-a)/2,0,-Math.PI/2);
    // Open centre and two unobstructed access corridors; seating along the edges.
    for(const z of [-18,18])for(const x of [-18,-6,6,18]){solid('cylinder','metal','#728c83',x,.65,z,.08,1.3,.08);solid('cylinder','body','#e2bd76',x,1.35,z,1.35,.12,1.35);for(const side of [-1,1])solid('cylinder','body','#8db59b',x+side*2,.55,z,.42,.8,.42);stats.purunTables++}
    for(const side of [-1,1])for(let n=-3;n<=3;n++){box('#326e78',n*6,2.4,side*26.9,4.7,2.4,.16,'glass');box(n%2?'#e1aa68':'#5caaa5',n*6,4.5,side*27,5.2,.8,.24);box('#e6e3c9',n*6,1.5,side*25.7,4.7,.9,1.4)}
