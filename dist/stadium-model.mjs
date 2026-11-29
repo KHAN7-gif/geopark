@@ -3,9 +3,14 @@ import {STADIUM_LAYOUT as layout} from './stadium-layout.mjs?v=seacomplex-202611
 // geographic point to scene x/z, and `heightAt` gives the ground height there.
 export function addStadium({local,heightAt,triangle,quad,stats}){
  const [cx,cz]=layout.centre;
- const P=(dx,y,dz)=>{const lon=cx+dx/110850,lat=cz+dz/111320,[x,z]=local([lon,lat]);return [x,(heightAt([lon,lat])||0)+y,z]};
+ // Everything sits on a concrete plinth lifted above the mapped road surfaces,
+// which run through the stadium compound in the road data and would otherwise show.
+const LIFT=1,{halfWidth,halfLength}=layout.footprint;
+const P=(dx,y,dz)=>{const lon=cx+dx/110850,lat=cz+dz/111320,[x,z]=local([lon,lat]);return [x,(heightAt([lon,lat])||0)+LIFT+y,z]};
  const ellipse=(rx,rz,steps=96)=>Array.from({length:steps},(_,n)=>{const a=n*Math.PI*2/steps;return [Math.cos(a)*rx,Math.sin(a)*rz]});
  const {track,field,grandstand:g}=layout;
+ // Concrete plinth over the whole footprint, covering the roads inside it.
+ quad('#b9b5a8',P(-halfWidth,0,-halfLength),P(halfWidth,0,-halfLength),P(halfWidth,0,halfLength),P(-halfWidth,0,halfLength));stats.stadiumPlinth=1;
  // Ground: green field inside an oval red running track.
  const inner=ellipse(track.rx-track.width/2,track.rz-track.width/2),outer=ellipse(track.rx+track.width/2,track.rz+track.width/2),fieldRing=ellipse(field.rx,field.rz);
  for(let n=0;n<inner.length;n++){const a=inner[n],b=inner[(n+1)%inner.length],c=outer[(n+1)%outer.length],d=outer[n];quad(track.colour,P(a[0],.3,a[1]),P(b[0],.3,b[1]),P(c[0],.3,c[1]),P(d[0],.3,d[1]));stats.stadiumTrackSegments=(stats.stadiumTrackSegments||0)+1}
