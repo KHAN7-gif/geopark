@@ -1,5 +1,5 @@
-import {CLOCK_LAYOUT} from './clock-layout.mjs?v=clockright-20261129';
-import {PURUN_SITES,purunStructures,purunRect} from './purun-layout.mjs?v=clockright-20261129';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=flatcity-20261129';
+import {PURUN_SITES,purunStructures,purunRect} from './purun-layout.mjs?v=flatcity-20261129';
 export const PURUN_LAYERS=['purun-grounds','purun-buildings'];
 export function addPurunLayers(map){
  const grounds=PURUN_SITES.map(site=>({type:'Feature',properties:{key:site.key,colour:['bowls','clock'].includes(site.key)?'#438c65':'#c7c6b7',night:['bowls','clock'].includes(site.key)?'#2d6550':'#617572'},geometry:site.key==='clock'?{type:'Polygon',coordinates:[purunRect(site,0,CLOCK_LAYOUT.grassCentre,CLOCK_LAYOUT.grassWidth,CLOCK_LAYOUT.grassDepth)]}:site.key==='sea'?{type:'Polygon',coordinates:[purunRect(site,0,0,92,40)]}:site.feature.geometry}));

@@ -22,7 +22,7 @@ test('3D view preserves route coordinates, destination pins and teardown',async(
   class FakeMarker{
     constructor(options){this.element=options.element;nodes.push(this)}setLngLat(point){this.point=point;return this}addTo(){return this}remove(){this.removed=true}getElement(){return this.element}
   }
-  const window={innerWidth:390,maplibregl:{Map:FakeMap,Marker:FakeMarker,NavigationControl:class{},LngLatBounds:class{constructor(){this.points=[]}extend(point){this.points.push(point)}}}};
+  const window={innerWidth:390,maplibregl:{addProtocol(id,fn){window.demProtocol={id,fn}},Map:FakeMap,Marker:FakeMarker,NavigationControl:class{},LngLatBounds:class{constructor(){this.points=[]}extend(point){this.points.push(point)}}}};
   globalThis.window=window;globalThis.document=document;
   const view=await createJourney3D({element:element(),onSelect:s=>selected=s,onInteract(){interactions++},onNotice(){},onFailure:msg=>failed=msg,onBasemapChange:id=>basemapChanges.push(id),reducedMotion:true});
   try{
@@ -30,7 +30,7 @@ test('3D view preserves route coordinates, destination pins and teardown',async(
     view.sync({sites,records:{G1:{done:1}},journey:{toId:'G2',route:{path}},position:path[1],index:1,profile:{name:'Aiman',avatar:'rimba'},vehicle:'🚶'});
     view.follow(path[1],true);map.events.load();assert.equal(new Set(map.sources['purun-buildings'].data.features.map(f=>f.properties.key)).size,4);assert.ok(map.sources['marina-scenery'].data.features.filter(f=>f.properties.part==='hull').length>=6);assert.equal(map.layers['marina-parked-boats'].layout.visibility,'visible');assert.equal(map.camera.zoom,19.1);assert.equal(map.camera.pitch,67);await new Promise(resolve=>setTimeout(resolve,0));view.setSurroundings(false);assert.equal(map.layers['labuan-buildings'].visibility,'none');assert.equal(map.layers['marina-parked-boats'].layout.visibility,'visible','boats survive scenery fallback / light mode');assert.notEqual(map.layers['marina-parked-boats'].visibility,'none');view.setQuality('eco');assert.equal(map.sources['marina-scenery'].data.features.filter(f=>f.properties.part==='hull').length,6);view.setQuality('auto');view.setSurroundings(true);assert.equal(map.layers['labuan-buildings'].visibility,'visible');
     assert.equal(map.options.style.terrain.exaggeration,1);
-    assert.equal(map.options.style.sources.elevation.encoding,'terrarium');
+    assert.equal(map.options.style.sources.elevation.encoding,'terrarium');assert.equal(window.demProtocol.id,'labuan-city-dem');assert.ok(map.options.style.sources.elevation.tiles[0].startsWith('labuan-city-dem://'));
     assert.ok(TERRAIN_TILES.startsWith('https://'));
     assert.deepEqual(map.sources.route.data,routeFeature(path));
     assert.deepEqual(nodes[0].point,[115.255608,5.381444]);
