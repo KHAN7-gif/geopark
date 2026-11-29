@@ -1,8 +1,8 @@
-import {stadiumTexture} from './stadium-materials.mjs?v=stadiumhd-20261129';
-import {surfaceUV} from './city-materials.mjs?v=stadiumhd-20261129';
-import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=stadiumhd-20261129';
+import {stadiumTexture} from './stadium-materials.mjs?v=stadiumtiers-20261129';
+import {surfaceUV} from './city-materials.mjs?v=stadiumtiers-20261129';
+import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=stadiumtiers-20261129';
 import * as THREE from './vendor/three.module.js';
-import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=stadiumhd-20261129';
+import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=stadiumtiers-20261129';
 // Architectural illustration anchored to OSM facility footprints; dimensions of
 // grandstand fittings follow the reference photos rather than a building survey.
 export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
@@ -24,10 +24,9 @@ export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
   if(s.key==='stadium'){
    stats.sportsStadiums=1;stats.athleticsLanes=8;football();
    const inner=sportsOval(s,STADIUM_INNER),outer=sportsOval(s,STADIUM_OUTER),at=q=>{const v=local(q);return [v[0],ground+.045,v[1]]};for(let i=1;i<inner.length;i++)quad('track','#c5654a',at(inner[i-1]),at(inner[i]),at(outer[i]),at(outer[i-1]));
-   // Raised white kerb, corner flags and two glazed dugouts along the touchline.
+   // Raised white kerb and corner flags; the athletics lanes stay unobstructed.
    for(let i=1;i<inner.length;i++)beam('#e6dfd0',at(inner[i-1]),at(inner[i]),.18,'markings');
    for(const x of [-33,33])for(const z of [-51,51]){rod('#f8f2d5',x,0,z,x,1.6,z,.045);quad('body','#ffd72c',point(x,1.6,z),point(x,1.25,z),point(x+.5,1.25,z),point(x+.5,1.6,z))}
-   for(const z of [-18,18]){box('#315c70',-s.width/2-6,1.3,z,2.2,2.6,7);box('#d8e4e3',-s.width/2-4.85,2.8,z,2.5,.18,7.4);for(const dz of [-3.5,0,3.5])rod('#f4f1df',-s.width/2-4.8,0,z+dz,-s.width/2-4.8,2.7,z+dz,.07)}
 
    for(let n=0;n<=8;n++){const ring=sportsOval(s,STADIUM_INNER+n*1.22).map(q=>{const r=local(q);return [r[0],ground+.10,r[1]]});for(let i=1;i<ring.length;i++)beam('#eee3d7',ring[i-1],ring[i],.09,'markings')}
    for(let n=0;n<8;n++)line(STADIUM_INNER+n*1.22,-28,STADIUM_INNER+(n+1)*1.22,-28,.12);
