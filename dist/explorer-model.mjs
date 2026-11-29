@@ -1,5 +1,5 @@
-import {addVehicleLights} from './vehicle-lights.mjs?v=camerastay-20261129';
-import {journeyAt} from './travel-engine.mjs?v=camerastay-20261129';
+import {addVehicleLights} from './vehicle-lights.mjs?v=sprint110-20261129';
+import {journeyAt} from './travel-engine.mjs?v=sprint110-20261129';
 import * as THREE from './vendor/three.module.js';
 
 export function buildExplorerModel(mode='walk',avatar='rimba'){

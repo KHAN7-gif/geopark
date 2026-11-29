@@ -1,15 +1,16 @@
-import {STADIUM_DIGITS} from './stadium-glyphs.mjs?v=camerastay-20261129';
-import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=camerastay-20261129';
-import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES,outsideSprintSegments} from './stadium-track.mjs?v=camerastay-20261129';
+import {STADIUM_DIGITS} from './stadium-glyphs.mjs?v=sprint110-20261129';
+import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=sprint110-20261129';
+import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES,outsideSprintSegments} from './stadium-track.mjs?v=sprint110-20261129';
 export {STADIUM_WINGS,SPRINT_LANES};
 export function addSprintDetails({inner,outer,point,quad,line}){
  const at=(x,z)=>point(x,.075,z),end=track.finish-track.runout,start=track.start+track.runup;
  quad('track','#c5654a',at(-outer,end),at(-inner,end),at(-inner,start),at(-outer,start));
  for(let n=0;n<=8;n++)line(-inner-n*track.laneWidth,end,-inner-n*track.laneWidth,start,.08,.14);
- for(const z of [track.finish,track.finish-.25,track.start])line(-outer,z,-inner,z,.09,.13);
+ for(const z of [track.finish,track.finish-.25,track.start])line(-outer,z,-inner,z,.09,.14);
+ line(-outer,track.start100,-inner,track.start100,.05,.14,'#b0d4df');
  // Bold conventional digits at BOTH ends, oriented to face approaching runners.
  // Reverse the east/west glyph axis: geographic north maps to negative scene Z.
- for(const cz of [track.finish+3,track.start-3])for(const lane of SPRINT_LANES){
+ for(const cz of [track.finish+3,track.start+track.labelOffset])for(const lane of SPRINT_LANES){
   const cx=-inner-lane.offset,glyph=STADIUM_DIGITS[lane.number];
   for(const [x,y,X,Y]of glyph.rects){const x0=cx-(x/glyph.width-.5)*.86,x1=cx-(X/glyph.width-.5)*.86,z0=cz+(y/glyph.height-.5)*2.3,z1=cz+(Y/glyph.height-.5)*2.3;
    quad('markings','#ffffff',point(x0,.20,z0),point(x0,.20,z1),point(x1,.20,z1),point(x1,.20,z0));
