@@ -1,6 +1,6 @@
-import {seaGrounds,seaDecks} from './sea-complex-layout.mjs?v=stadiumlanes-20261129';
-import {CLOCK_LAYOUT} from './clock-layout.mjs?v=stadiumlanes-20261129';
-import {PURUN_SITES,purunStructures,purunRect} from './purun-layout.mjs?v=stadiumlanes-20261129';
+import {seaGrounds,seaDecks} from './sea-complex-layout.mjs?v=stadiumoval-20261129';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=stadiumoval-20261129';
+import {PURUN_SITES,purunStructures,purunRect} from './purun-layout.mjs?v=stadiumoval-20261129';
 export const PURUN_LAYERS=['purun-grounds','purun-buildings','purun-waterfront-decks'];
 export function addPurunLayers(map){
  const grounds=PURUN_SITES.flatMap(site=>site.key==='sea'?seaGrounds():({type:'Feature',properties:{key:site.key,colour:['bowls','clock'].includes(site.key)?'#438c65':'#c7c6b7',night:['bowls','clock'].includes(site.key)?'#2d6550':'#617572'},geometry:site.key==='clock'?{type:'Polygon',coordinates:[purunRect(site,0,CLOCK_LAYOUT.grassCentre,CLOCK_LAYOUT.grassWidth,CLOCK_LAYOUT.grassDepth)]}:site.feature.geometry}));

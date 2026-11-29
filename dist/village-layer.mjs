@@ -1,6 +1,6 @@
-import {createAnnurCycle} from './annur-cycle.mjs?v=stadiumlanes-20261129';
+import {createAnnurCycle} from './annur-cycle.mjs?v=stadiumoval-20261129';
 import * as THREE from './vendor/three.module.js';
-import {buildVillageScene} from './village-model.mjs?v=stadiumlanes-20261129';
+import {buildVillageScene} from './village-model.mjs?v=stadiumoval-20261129';
 export function createVillageLayer(gl,{data,roads,quality='balanced',onFailure=()=>{}}){
  let map,renderer,scene,camera,model,origin,enabled=false,disposed=false,anchor=null,anchorZoom=null,timer=null,ambient,sun,firstIdle=true,mood='day',nightColour='auto';
  const cycle=createAnnurCycle({apply:colour=>{model?.setNightColour(colour);map?.triggerRepaint()}});
