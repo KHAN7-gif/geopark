@@ -1,22 +1,22 @@
-import {buildSportsScene} from './sports-model.mjs?v=seafacade-20261129';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=seafacade-20261129';
-import {buildPurunScene} from './purun-model.mjs?v=seafacade-20261129';
-import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=seafacade-20261129';
-import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=seafacade-20261129';
-import {cityTexture,surfaceUV} from './city-materials.mjs?v=seafacade-20261129';
-import {addPerbadananFacades} from './perbadanan-model.mjs?v=seafacade-20261129';
-import {addMerdekaRoundabout} from './merdeka-model.mjs?v=seafacade-20261129';
-import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=seafacade-20261129';
-import {addMarlinMonument} from './marlin-model.mjs?v=seafacade-20261129';
-import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=seafacade-20261129';
-import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=seafacade-20261129';
-import {addDataranStructures} from './dataran-model.mjs?v=seafacade-20261129';
-import {TOWN_DATA} from './environment/town-data.mjs?v=seafacade-20261129';
-import {plazaCentre} from './town-scene.mjs?v=seafacade-20261129';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=seafacade-20261129';
+import {buildSportsScene} from './sports-model.mjs?v=town2storey-20261129';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=town2storey-20261129';
+import {buildPurunScene} from './purun-model.mjs?v=town2storey-20261129';
+import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=town2storey-20261129';
+import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=town2storey-20261129';
+import {cityTexture,surfaceUV} from './city-materials.mjs?v=town2storey-20261129';
+import {addPerbadananFacades} from './perbadanan-model.mjs?v=town2storey-20261129';
+import {addMerdekaRoundabout} from './merdeka-model.mjs?v=town2storey-20261129';
+import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=town2storey-20261129';
+import {addMarlinMonument} from './marlin-model.mjs?v=town2storey-20261129';
+import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=town2storey-20261129';
+import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=town2storey-20261129';
+import {addDataranStructures} from './dataran-model.mjs?v=town2storey-20261129';
+import {TOWN_DATA} from './environment/town-data.mjs?v=town2storey-20261129';
+import {plazaCentre} from './town-scene.mjs?v=town2storey-20261129';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=town2storey-20261129';
 import * as THREE from './vendor/three.module.js';
-import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=seafacade-20261129';
-import {landAt} from './marine-geometry.mjs?v=seafacade-20261129';
+import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=town2storey-20261129';
+import {landAt} from './marine-geometry.mjs?v=town2storey-20261129';
 const SY=111320;
 export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildingLimit=80,treeLimit=100,roads=null}={}){
  const sx=SY*Math.cos(anchor[1]*Math.PI/180),local=p=>[(p[0]-anchor[0])*sx,(anchor[1]-p[1])*SY],world=p=>[anchor[0]+p[0]/sx,anchor[1]-p[1]/SY];
@@ -50,7 +50,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
    const pane=(t,width,y,height,colour,offset)=>{const cx=a[0]+ux*t+nx*offset,cz=a[1]+uz*t+nz*offset;quad(colour,[cx-ux*width/2,y,cz-uz*width/2],[cx+ux*width/2,y,cz+uz*width/2],[cx+ux*width/2,y+height,cz+uz*width/2],[cx-ux*width/2,y+height,cz-uz*width/2])};
    pane(length/2,length,ground,height,style.facade||palette.facade,.025);
    if(i===frontage&&p.inTown&&bestStreet<35){const point=(t,y,offset)=>[a[0]+ux*t+nx*offset,y,a[1]+uz*t+nz*offset];addCityFacade({style,length,ground,top,pane,point,quad,stats});if(bestStreet>9)addCityFrontage({length,ground,point,quad,solid,geometries,stats,clear:p=>!buildings.some(o=>insideBuilding([p[0],p[2]],o.ring))&&streetSegments.every(([u,v,width])=>distSegment([p[0],p[2]],u,v)>width/2+.4),spaced:p=>{if(furniture.some(q=>Math.hypot(p[0]-q[0],p[2]-q[2])<24))return false;furniture.push(p);return true}})}
-   const count=Math.min(['office','mixed'].includes(style.kind)?8:5,Math.floor(length/(['office','mixed'].includes(style.kind)?2.8:3.5))),floors=Math.min(style.floors,Math.max(1,Math.floor((height-1)/3)));
+   const count=Math.min(['office','mixed'].includes(style.kind)?8:5,Math.floor(length/(['office','mixed'].includes(style.kind)?2.8:3.5))),floors=style.townFloors||Math.min(style.floors,Math.max(1,Math.floor((height-1)/3)));
    if(style.band){pane(length/2,length,ground+2.7,.55,style.band,.12);if(style.kind==='police')stats.policeBands++}
    if(['mixed','urban','office','hotel','civic','police','shop'].includes(style.kind))pane(length/2,length,top-.45,.4,style.roof,.13);
    for(let floor=0;floor<floors;floor++)for(let n=0;n<count;n++){const t=length*(n+1)/(count+1),y=ground+1.9+floor*3;const width=['office','mixed'].includes(style.kind)?Math.min(2.3,length/(count+1)-.2):1.45;pane(t,width,y,1.45,style.frame,.07);pane(t,width-.25,y+.15,1.15,style.window,.09);stats.windows++}

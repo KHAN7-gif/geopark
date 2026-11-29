@@ -1,7 +1,9 @@
-import {isPerbadanan,PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=seafacade-20261129';
+import {townTwoStoreys,isTownHeightException,TOWN_STOREYS,TOWN_STOREY_HEIGHT} from './town-height-policy.mjs?v=town2storey-20261129';
+import {isPerbadanan,PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=town2storey-20261129';
 // Function comes from OSM tags, never an arbitrary colour / random category.
 export function buildingType(properties={}){
  if(isPerbadanan(properties))return 'perbadanan';
+ if(properties.osm==='way/221570853')return 'hotel';
  if(properties.roleOverride)return properties.roleOverride;
  const t=properties.tags||{},b=t.building||'',a=t.amenity||'';
  if(a==='police')return 'police';
@@ -29,6 +31,6 @@ const STYLES={
  hotel:{facade:'#d5c1b5',roof:'#6c7d87',pitched:false,window:'#366d80',frame:'#eee5db',floors:4},
  industrial:{facade:'#bfc5bf',roof:'#849198',pitched:true,window:'#5c727c',frame:'#dfe3dc',floors:1}
 };
-export function buildingStyle(p){const kind=buildingType(p),style={kind,...STYLES[kind]},seed=[...String(p.osm||'')].reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,0);if(kind==='urban')style.facade=['#d7d3bf','#bfd0c4','#c5d1dc','#d8c1ad'][seed%4];if(kind==='shop')style.facade=['#eed0a2','#c3d8c7','#c3d7dd','#e6c7b2'][seed%4];return style}
+export function buildingStyle(p){const kind=buildingType(p),style={kind,...STYLES[kind]},seed=[...String(p.osm||'')].reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,0);if(townTwoStoreys(p)){style.floors=TOWN_STOREYS;style.townFloors=TOWN_STOREYS}else if(isTownHeightException(p)){const levels=Number(p.tags?.['building:levels']);if(Number.isFinite(levels)&&levels>0)style.floors=levels}if(kind==='urban')style.facade=['#d7d3bf','#bfd0c4','#c5d1dc','#d8c1ad'][seed%4];if(kind==='shop')style.facade=['#eed0a2','#c3d8c7','#c3d7dd','#e6c7b2'][seed%4];return style}
 
-export function buildingHeight(p){if(isPerbadanan(p))return PERBADANAN_TOWER.floors*PERBADANAN_TOWER.storeyHeight;if(p.heightSource!=='estimate')return p.height;return Math.max(p.height||6,({mixed:12,shop:8,office:12,police:9,civic:8,hotel:18,school:7,industrial:7,urban:9})[buildingType(p)]||6)}
+export function buildingHeight(p){if(isPerbadanan(p))return PERBADANAN_TOWER.floors*PERBADANAN_TOWER.storeyHeight;if(townTwoStoreys(p))return (p.base||0)+TOWN_STOREYS*TOWN_STOREY_HEIGHT;if(p.heightSource!=='estimate')return p.height;return Math.max(p.height||6,({mixed:12,shop:8,office:12,police:9,civic:8,hotel:18,school:7,industrial:7,urban:9})[buildingType(p)]||6)}
