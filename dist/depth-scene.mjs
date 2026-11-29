@@ -1,4 +1,4 @@
-import {decorateEnvironment} from './world-palette.mjs?v=town2storey-20261129';
+import {decorateEnvironment} from './world-palette.mjs?v=marinecanopy-20261129';
 // Ground shadows in metres, so orbiting/zooming cannot detach them from objects.
 // Their footprints are visual only; navigation and source geography stay intact.
 const SUN={day:{azimuth:225,altitude:42},dusk:{azimuth:245,altitude:28},night:{azimuth:145,altitude:42}};

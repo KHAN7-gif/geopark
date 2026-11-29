@@ -1,6 +1,7 @@
-import {addSeaHall} from './sea-hall-model.mjs?v=town2storey-20261129';
+import {addMarineCanopy} from './marine-canopy-model.mjs?v=marinecanopy-20261129';
+import {addSeaHall} from './sea-hall-model.mjs?v=marinecanopy-20261129';
 import * as THREE from './vendor/three.module.js';
-import {SEA_PAVILIONS,SEA_SPINE,SEA_WATERFRONT,seaPoint} from './sea-complex-layout.mjs?v=town2storey-20261129';
+import {SEA_PAVILIONS,SEA_SPINE,SEA_WATERFRONT,seaPoint} from './sea-complex-layout.mjs?v=marinecanopy-20261129';
 export function addSeaComplex({site,point,triangle,quad,solid,stats}){
  const xy=geo=>{const e=(geo[0]-site.centre[0])*site.sx,n=(geo[1]-site.centre[1])*111320;return [e*site.u[0]+n*site.u[1],e*site.v[0]+n*site.v[1]]};
  const atGeo=(p,y)=>{const q=xy(p);return point(q[0],y,q[1])},at=(part,x,y,z)=>atGeo(seaPoint(part,x,z),y);
@@ -12,7 +13,7 @@ export function addSeaComplex({site,point,triangle,quad,solid,stats}){
  function post(part,x,z,height=4){round(part,'#6c9395',x,height/2,z,.065,height,'metal');box(part,'#ffe9b4',x,height,z,.5,.16,.5,'lamps')}
  function walkway(a,b,width=4.2,y=.16){const p=xy(a),q=xy(b),dx=q[0]-p[0],dz=q[1]-p[1],length=Math.hypot(dx,dz),nx=-dz/length*width/2,nz=dx/length*width/2;quad('body','#c8c1af',point(p[0]+nx,y,p[1]+nz),point(q[0]+nx,y,q[1]+nz),point(q[0]-nx,y,q[1]-nz),point(p[0]-nx,y,p[1]-nz));return {p,q,length,nx,nz}}
  stats.seaPavilions=0;stats.seaCircularPlazas=0;stats.seaRoofVaults=0;stats.seaGlassPanels=0;stats.seaPavilionRoofBays=0;
- for(const p of SEA_PAVILIONS){stats.seaPavilions++;stats.seaCircularPlazas++;disk(p,p.inner-.15,.51,'#c9bfa7');band(p,p.inner-2,.3,.53,'#e7debf');band(p,4,.2,.53,'#9b9d8a');
+ for(const p of SEA_PAVILIONS){stats.seaPavilions++;stats.seaCircularPlazas++;if(p.kind==='tension-canopy'){addMarineCanopy({p,at,box,round,form,quad,triangle,stats});continue}disk(p,p.inner-.15,.51,'#c9bfa7');band(p,p.inner-2,.3,.53,'#e7debf');band(p,4,.2,.53,'#9b9d8a');
   const bays=Math.max(5,Math.round(p.sweep/32)),n=bays*8,roof=(angle,t)=>{const a=angle*Math.PI/180,r=p.inner+(p.outer-p.inner)*t,phase=((angle-p.start)/p.sweep*bays)%1;return at(p,Math.cos(a)*r,6.4+1.7*Math.sin(t*Math.PI)+.95*Math.sin(phase*Math.PI),Math.sin(a)*r)};stats.seaPavilionRoofBays+=bays;
   for(let i=0;i<n;i++){const a=p.start+p.sweep*i/n,b=p.start+p.sweep*(i+1)/n;
    for(let j=0;j<8;j++)quad('roof',j===0||j===7?'#6ca5b6':'#e6eeee',roof(a,j/8),roof(b,j/8),roof(b,(j+1)/8),roof(a,(j+1)/8));
@@ -28,7 +29,7 @@ export function addSeaComplex({site,point,triangle,quad,solid,stats}){
  const promenade=[[115.25368,5.27312],[115.2543766,5.2735568],[115.2549074,5.2739598],[115.25564,5.27444]];
  stats.seaPromenadeSegments=promenade.length-1;for(let i=1;i<promenade.length;i++){const path=walkway(promenade[i-1],promenade[i]);for(let t=10;t<path.length;t+=20){const q=t/path.length,p=[path.p[0]+(path.q[0]-path.p[0])*q-path.nx,path.p[1]+(path.q[1]-path.p[1])*q-path.nz];solid('cylinder','metal','#567d82',p[0],1.15,p[1],.07,2.3,.07);solid('cylinder','lamps','#ffe1aa',p[0],2.3,p[1],.2,.12,.2)}}
  // Stored kayaks beside the sports pavilion; decorative assets, not new transport.
- const sport=SEA_PAVILIONS.find(p=>p.key==='sports');for(let n=0;n<4;n++)form(sport,'sphere','body',['#d9904d','#5297ab','#b8b26d','#cf755e'][n],-10+n*5,.6,-4,.65,.32,3.1);stats.seaStoredKayaks=4;
+ const sport=SEA_PAVILIONS.find(p=>p.key==='sports');for(let n=0;n<4;n++)form(sport,'sphere','body',['#d9904d','#5297ab','#b8b26d','#cf755e'][n],-sport.outer-2,.6,-8+n*5,.65,.32,3.1);stats.seaStoredKayaks=4;
  // Ramsey Point uses its mapped observation-tower position.
  const ramsey={centre:SEA_WATERFRONT.features.find(f=>f.geometry.type==='Point').geometry.coordinates};round(ramsey,'#b3c9ca',0,6.1,0,4.4,.3,'metal');band(ramsey,4.3,.12,7.2,'#bdccca','metal');for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*4.2,z=Math.sin(a)*4.2;round(ramsey,'#ccd9d2',x,4,z,.08,8,'metal');{const b=(i+1)*Math.PI/6;quad('metal','#b5c5c3',at(ramsey,x,7.2,z),at(ramsey,Math.cos(b)*4.2,7.2,Math.sin(b)*4.2),at(ramsey,Math.cos(b)*4.2,7.27,Math.sin(b)*4.2),at(ramsey,x,7.27,z))}}stats.seaRamseyTowers=1;
  // Observation jetty decks are traced from their OSM polygons, including the

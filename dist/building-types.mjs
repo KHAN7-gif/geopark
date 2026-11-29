@@ -1,5 +1,5 @@
-import {townTwoStoreys,isTownHeightException,TOWN_STOREYS,TOWN_STOREY_HEIGHT} from './town-height-policy.mjs?v=town2storey-20261129';
-import {isPerbadanan,PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=town2storey-20261129';
+import {townTwoStoreys,isTownHeightException,TOWN_STOREYS,TOWN_STOREY_HEIGHT} from './town-height-policy.mjs?v=marinecanopy-20261129';
+import {isPerbadanan,PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=marinecanopy-20261129';
 // Function comes from OSM tags, never an arbitrary colour / random category.
 export function buildingType(properties={}){
  if(isPerbadanan(properties))return 'perbadanan';

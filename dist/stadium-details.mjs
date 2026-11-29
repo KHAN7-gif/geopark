@@ -1,6 +1,6 @@
-import {STADIUM_DIGITS} from './stadium-glyphs.mjs?v=town2storey-20261129';
-import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=town2storey-20261129';
-import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES,outsideSprintSegments} from './stadium-track.mjs?v=town2storey-20261129';
+import {STADIUM_DIGITS} from './stadium-glyphs.mjs?v=marinecanopy-20261129';
+import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=marinecanopy-20261129';
+import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES,outsideSprintSegments} from './stadium-track.mjs?v=marinecanopy-20261129';
 export {STADIUM_WINGS,SPRINT_LANES};
 export function addSprintDetails({inner,outer,point,quad,line}){
  const at=(x,z)=>point(x,.075,z),end=track.finish-track.runout,start=track.start+track.runup;
