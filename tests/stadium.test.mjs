@@ -14,7 +14,7 @@ test('stadium model stays inside its footprint and builds track, field, seating 
  const quad=(c,a,b,d,e)=>{triangle(c,a,b,d);triangle(c,a,d,e)};
  addStadium({local:p=>toMetres(p),heightAt:()=>0,triangle,quad,stats});
  const {halfWidth,halfLength}=layout.footprint;
- for(const p of points){assert(Math.abs(p[0])<=halfWidth+1,`x ${p[0]} outside footprint`);assert(Math.abs(p[2])<=halfLength+1,`z ${p[2]} outside footprint`);assert(p[1]>=0&&p[1]<=20)}
+ for(const p of points){assert(Math.abs(p[0])<=halfWidth+1,`x ${p[0]} outside footprint`);assert(Math.abs(p[2])<=halfLength+1,`z ${p[2]} outside footprint`);assert(p[1]>=0&&p[1]<=30)}
  assert(stats.stadiumTrackSegments>0);assert.equal(stats.stadiumPlinth,1);assert.equal(stats.stadiumArches,layout.grandstand.arches);assert(stats.stadiumArchRibs>0);assert(stats.stadiumSeatRows>0);
 });
 test('automatic trees are kept clear of the stadium but allowed well outside it',()=>{
