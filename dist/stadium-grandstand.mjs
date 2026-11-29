@@ -30,6 +30,9 @@ export function addStadiumGrandstand({edge,box,rod,quad,point}){
   box('#294f61',edge-37.63,3,z,.08,1.1,8.5);
   box(c.white,edge-37.72,.4,z,.12,.65,12.8);
  }
+ // Shaded rear gallery gives the open stand depth beneath its canopy.
+ box('#354451',edge-34,8.6,0,.18,3.5,103);
+ for(let z=-50;z<=50;z+=10)rod(c.white,edge-33.7,6.8,z,edge-33.7,10.4,z,.16);
  // Central officials' box behind the seating, with blue glazing and yellow trim.
  box(c.white,edge-29,7.7,0,5,3,11);
  box(c.yellow,edge-29,9.3,0,5.5,.3,11.5);
@@ -38,13 +41,19 @@ export function addStadiumGrandstand({edge,box,rod,quad,point}){
  // Eleven scalloped barrel roofs: red rims, pale metal skin, yellow structure.
  for(let vault=0;vault<11;vault++){
   const z=-52.5+vault*9.55,front=edge-11,back=edge-39;
-  for(let k=0;k<20;k++){
-   const a=k*Math.PI/20,b=(k+1)*Math.PI/20,za=z+9.55*k/20,zb=z+9.55*(k+1)/20,ya=13+Math.sin(a)*3.2,yb=13+Math.sin(b)*3.2;
-   quad('roof',c.roof,point(front,ya,za),point(back,ya+2,za),point(back,yb+2,zb),point(front,yb,zb));
+  // Twin flood lamps sit on the crown of each curved bay.
+  for(const dz of [3.2,6.35]){const y=13+Math.sin(dz*Math.PI/9.55)*3.2;rod('#636e71',front,y,z+dz,front,y+.65,z+dz,.08);box('#45555d',front+.06,y+.7,z+dz,.45,.38,.65);box('#fff4d0',front+.3,y+.7,z+dz,.04,.28,.5,'lamps')}
+  for(let k=0;k<32;k++){
+   const a=k*Math.PI/32,b=(k+1)*Math.PI/32,za=z+9.55*k/32,zb=z+9.55*(k+1)/32,ya=13+Math.sin(a)*3.2,yb=13+Math.sin(b)*3.2;
+   const normal=angle=>{const origin=point(front,0,za),u=point(back,2,za).map((v,i)=>v-origin[i]),v=point(front,Math.cos(angle)*3.2*Math.PI/9.55,za+1).map((v,i)=>v-origin[i]);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const length=Math.hypot(...n)*(n[1]<0?-1:1);return n.map(v=>v/length)};
+   quad('roof',c.roof,point(front,ya,za),point(back,ya+2,za),point(back,yb+2,zb),point(front,yb,zb),[normal(a),normal(a),normal(b),normal(b)]);
+   // A darker underside and a closed red front fascia give the roof thickness.
+   quad('body','#9e9670',point(front,ya-.16,za),point(front,yb-.16,zb),point(back,yb+1.84,zb),point(back,ya+1.84,za));
+   quad('body',c.red,point(front,ya,za),point(front,yb,zb),point(front,yb-.22,zb),point(front,ya-.22,za));
    rod(c.red,front,ya,za,front,yb,zb,.25);
    rod(c.red,back,ya+2,za,back,yb+2,zb,.20);
    // Curved inner ribs repeat across the full depth of the canopy.
-   for(let x=front;x>=back;x-=4)rod(c.yellow,x,ya+(front-x)/14-.24,za,x,yb+(front-x)/14-.24,zb,.09);
+   for(let x=front;x>=back;x-=5.6)rod(c.yellow,x,ya+(front-x)/14-.24,za,x,yb+(front-x)/14-.24,zb,.09);
   }
   for(const x of [edge-12,edge-38])rod(c.red,x,0,z,x,13,z,.32);
   // Triangular truss beneath each vault valley, clearly exposed from the pitch.
