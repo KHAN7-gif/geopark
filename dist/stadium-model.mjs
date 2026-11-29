@@ -1,0 +1,28 @@
+import {STADIUM_LAYOUT as layout} from './stadium-layout.mjs?v=seacomplex-20261129';
+// Builds the stadium from metre offsets around its centre. `local` maps a
+// geographic point to scene x/z, and `heightAt` gives the ground height there.
+export function addStadium({local,heightAt,triangle,quad,stats}){
+ const [cx,cz]=layout.centre;
+ const P=(dx,y,dz)=>{const lon=cx+dx/110850,lat=cz+dz/111320,[x,z]=local([lon,lat]);return [x,(heightAt([lon,lat])||0)+y,z]};
+ const ellipse=(rx,rz,steps=96)=>Array.from({length:steps},(_,n)=>{const a=n*Math.PI*2/steps;return [Math.cos(a)*rx,Math.sin(a)*rz]});
+ const {track,field,grandstand:g}=layout;
+ // Ground: green field inside an oval red running track.
+ const inner=ellipse(track.rx-track.width/2,track.rz-track.width/2),outer=ellipse(track.rx+track.width/2,track.rz+track.width/2),fieldRing=ellipse(field.rx,field.rz);
+ for(let n=0;n<inner.length;n++){const a=inner[n],b=inner[(n+1)%inner.length],c=outer[(n+1)%outer.length],d=outer[n];quad(track.colour,P(a[0],.3,a[1]),P(b[0],.3,b[1]),P(c[0],.3,c[1]),P(d[0],.3,d[1]));stats.stadiumTrackSegments=(stats.stadiumTrackSegments||0)+1}
+ for(let n=0;n<fieldRing.length;n++){const a=fieldRing[n],b=fieldRing[(n+1)%fieldRing.length];triangle(field.colour,P(0,.25,0),P(a[0],.25,a[1]),P(b[0],.25,b[1]))}
+ // Grandstand on the east side: stepped seating tiers under a gold-ribbed arched roof.
+ const zs=Array.from({length:g.arches},(_,i)=>-g.length/2+i*g.length/(g.arches-1));
+ const tierWidth=g.depth/g.tiers;
+ for(let k=0;k<g.tiers;k++){const x0=g.x+k*tierWidth,x1=x0+tierWidth,y=.6+k*(g.height*.5/g.tiers),c=g.colours[k];
+  for(let n=0;n<zs.length-1;n++){quad(c,P(x0,y,zs[n]),P(x1,y,zs[n]),P(x1,y,zs[n+1]),P(x0,y,zs[n+1]));stats.stadiumSeatRows=(stats.stadiumSeatRows||0)+1}
+  quad('#dfe3e6',P(x0,0,zs[0]),P(x0,y,zs[0]),P(x0,y,zs.at(-1)),P(x0,0,zs.at(-1)))}
+ const roofHeight=s=>g.height*.5+g.height*.5*Math.sin(Math.PI*s*.5),roofX=s=>g.x+s*g.depth;
+ for(let i=0;i<zs.length;i++){
+  const z=zs[i];
+  for(let j=0;j<10;j++){const s0=j/10,s1=(j+1)/10,x0=roofX(s0),x1=roofX(s1),y0=roofHeight(s0),y1=roofHeight(s1);
+   quad('#c9a24a',P(x0,y0,z-.6),P(x1,y1,z-.6),P(x1,y1,z+.6),P(x0,y0,z+.6));stats.stadiumArchRibs=(stats.stadiumArchRibs||0)+1}
+ }
+ for(let i=0;i<zs.length-1;i++)for(let j=0;j<10;j++){const s0=j/10,s1=(j+1)/10;
+  quad('#f3f1e8',P(roofX(s0),roofHeight(s0)+.25,zs[i]),P(roofX(s1),roofHeight(s1)+.25,zs[i]),P(roofX(s1),roofHeight(s1)+.25,zs[i+1]),P(roofX(s0),roofHeight(s0)+.25,zs[i+1]))}
+ stats.stadiumArches=zs.length;
+}

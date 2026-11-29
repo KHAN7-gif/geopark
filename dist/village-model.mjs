@@ -4,7 +4,9 @@ import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=seacomplex-2026
 import {cityTexture,surfaceUV} from './city-materials.mjs?v=seacomplex-20261129';
 import {addPerbadananFacades} from './perbadanan-model.mjs?v=seacomplex-20261129';
 import {addMerdekaRoundabout} from './merdeka-model.mjs?v=seacomplex-20261129';
+import {addStadium} from './stadium-model.mjs?v=seacomplex-20261129';
 import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=seacomplex-20261129';
+import {stadiumDistance,stadiumTreeAllowed} from './stadium-layout.mjs?v=seacomplex-20261129';
 import {addMarlinMonument} from './marlin-model.mjs?v=seacomplex-20261129';
 import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=seacomplex-20261129';
 import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=seacomplex-20261129';
@@ -61,7 +63,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
 
   }
  }
- function tree(point,variant,illustrative=false){if(!dataranTreeAllowed(point)||!marlinTreeAllowed(point)||!merdekaTreeAllowed(point))return;const [x,z]=local(point),g=heightAt(point)||0,h=variant.height,colour=variant.colour;
+ function tree(point,variant,illustrative=false){if(!dataranTreeAllowed(point)||!marlinTreeAllowed(point)||!merdekaTreeAllowed(point)||!stadiumTreeAllowed(point))return;const [x,z]=local(point),g=heightAt(point)||0,h=variant.height,colour=variant.colour;
   if(variant.type==='palm'){
    solid(geometries.palmTrunk,'#997146',[x,g+h/2,z],[1,h,1]);
    for(let n=0;n<7;n++){const angle=n*Math.PI*2/7+(variant.seed%10)*.1,dir=[Math.cos(angle),Math.sin(angle)],side=[-dir[1],dir[0]],at=(r,w,y)=>[x+dir[0]*r+side[0]*w,g+h+y,z+dir[1]*r+side[1]*w];quad(colour,at(0,.1,0),at(2.2,.6,.5),at(4.3,0,-.8),at(2.2,-.6,.5))}
@@ -71,7 +73,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
   }
   stats.trees++;if(illustrative)stats.illustrativeRoadTrees++;
  }
- const trees=data.features.filter(f=>f.properties.kind==='canopy').map(f=>({f,p:treeCentre(f)})).map(o=>({...o,d:Math.hypot(...local(o.p))})).filter(o=>o.d<radius&&dataranTreeAllowed(o.p)&&marlinTreeAllowed(o.p)&&merdekaTreeAllowed(o.p)).sort((a,b)=>a.d-b.d);
+ const trees=data.features.filter(f=>f.properties.kind==='canopy').map(f=>({f,p:treeCentre(f)})).map(o=>({...o,d:Math.hypot(...local(o.p))})).filter(o=>o.d<radius&&dataranTreeAllowed(o.p)&&marlinTreeAllowed(o.p)&&merdekaTreeAllowed(o.p)&&stadiumTreeAllowed(o.p)).sort((a,b)=>a.d-b.d);
  for(const {f,p}of trees.slice(0,treeLimit))tree(p,treeVariant(f));
  // Additional palms are game scenery, restricted to mapped land and clear of
  // mapped building footprints / road surfaces. They are not surveyed trees.
@@ -96,6 +98,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
   for(const side of [-1,1])for(let n=0;n<28;n++){const a=n*Math.PI/14,b=(n+1)*Math.PI/14,ra=n%2?.075:.16,rb=(n+1)%2?.075:.16;triangle('#efcf4f',[x+1.15,ground+9.25,z+side*.06],[x+1.15+Math.cos(a)*ra,ground+9.25+Math.sin(a)*ra,z+side*.06],[x+1.15+Math.cos(b)*rb,ground+9.25+Math.sin(b)*rb,z+side*.06])}
  }
  if(merdekaDistance(anchor)<radius)addMerdekaRoundabout({local,heightAt,triangle,quad,stats});
+ if(stadiumDistance(anchor)<radius)addStadium({local,heightAt,triangle,quad,stats});
  if(marlinDistance(anchor)<radius)addMarlinMonument({local,heightAt,triangle,quad,stats});
  const mosque=data.features.find(f=>f.properties.osm===ANNUR_OSM);if(mosque&&Math.hypot(...local(ANNUR_PLACE.geometry.coordinates))<radius){annur=buildAnnurModel(mosque,{local,heightAt});root.add(annur.root);Object.assign(stats,annur.stats)}
  purun=buildPurunScene({local,heightAt,radius});if(purun.stats.purunSiteIds.length){root.add(purun.root);Object.assign(stats,purun.stats)}
