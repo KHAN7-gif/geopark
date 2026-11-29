@@ -1,12 +1,12 @@
-import {addSeaComplex} from './sea-complex-model.mjs?v=sprint110-20261129';
-import {CLOCK_LAYOUT} from './clock-layout.mjs?v=sprint110-20261129';
+import {addSeaComplex} from './sea-complex-model.mjs?v=seafacade-20261129';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=seafacade-20261129';
 import * as THREE from './vendor/three.module.js';
-import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=sprint110-20261129';
+import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=seafacade-20261129';
 // Photo-based food court; other details are architectural game illustrations
 // anchored inside the source OSM sites, rather than surveyed building outlines.
 export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){
  const root=new THREE.Group();root.name='tanjung-purun-landmarks';const stats={purunFoodCourts:0,purunLeafRoofs:0,purunClockTowers:0,purunSeaComplexes:0,purunBowlsArenas:0,purunRinks:0,purunTables:0,purunSiteIds:[]},batches=new Map(),materials=new Map(),forms={box:new THREE.BoxGeometry(1,1,1),cylinder:new THREE.CylinderGeometry(1,1,1,16),sphere:new THREE.SphereGeometry(1,10,6)};
- const material=type=>{if(!materials.has(type))materials.set(type,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));return materials.get(type)};
+ const material=type=>{if(!materials.has(type))materials.set(type,type==='sea-glass'?new THREE.MeshPhongMaterial({vertexColors:true,side:THREE.DoubleSide,shininess:85,specular:0x719b8c}):new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));return materials.get(type)};
  let site,ground;const point=(x,y,z)=>{const p=local(purunPoint(site,x,z));return [p[0],ground+y,p[1]]};
  function triangle(type,colour,a,b,c){if(!batches.has(type))batches.set(type,{points:[],colours:[]});const batch=batches.get(type),col=new THREE.Color(colour);batch.points.push(...a,...b,...c);for(let i=0;i<3;i++)batch.colours.push(col.r,col.g,col.b)}
  const quad=(type,c,a,b,d,e)=>{triangle(type,c,a,b,d);triangle(type,c,a,d,e)};
@@ -57,5 +57,5 @@ box('#d4c4ad',0,.4,0,8,.8,8);box('#e5ddce',0,4,0,4.8,7,4.8);box('#f3eee1',0,8.1,
   }
  }
  for(const [type,batch]of batches){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(batch.points,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(batch.colours,3));geometry.computeVertexNormals();const mesh=new THREE.Mesh(geometry,material(type));mesh.name='purun-'+type;mesh.frustumCulled=false;root.add(mesh)}for(const g of Object.values(forms))g.dispose();
- return {root,stats,setMood(id){for(const [type,m]of materials){m.emissive.set(id==='night'?(type==='glass'?0x138eaf:type==='lamps'?0xffe2a2:type==='faces'?0xffebbc:0):0);m.emissiveIntensity=type==='glass'?.7:1}},dispose(){for(const mesh of root.children)mesh.geometry.dispose();for(const m of materials.values())m.dispose();root.clear()}};
+ return {root,stats,setMood(id){for(const [type,m]of materials){m.emissive.set(id==='night'?(type==='sea-glass'?0x12583f:type==='glass'?0x138eaf:type==='lamps'?0xffe2a2:type==='faces'?0xffebbc:0):0);m.emissiveIntensity=type==='sea-glass'?.35:type==='glass'?.7:1}},dispose(){for(const mesh of root.children)mesh.geometry.dispose();for(const m of materials.values())m.dispose();root.clear()}};
 }
