@@ -1,7 +1,7 @@
-import {addSeaComplex} from './sea-complex-model.mjs?v=marinecanopy-20261129';
-import {CLOCK_LAYOUT} from './clock-layout.mjs?v=marinecanopy-20261129';
+import {addSeaComplex} from './sea-complex-model.mjs?v=sealink-20261129';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=sealink-20261129';
 import * as THREE from './vendor/three.module.js';
-import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=marinecanopy-20261129';
+import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=sealink-20261129';
 // Photo-based food court; other details are architectural game illustrations
 // anchored inside the source OSM sites, rather than surveyed building outlines.
 export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){

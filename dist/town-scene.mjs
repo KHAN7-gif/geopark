@@ -1,12 +1,12 @@
-import {MARINE_CANOPY_PLACE} from './sea-complex-layout.mjs?v=marinecanopy-20261129';
-import {SPORTS_PLACES} from './sports-layout.mjs?v=marinecanopy-20261129';
-import {PURUN_PLACES} from './purun-layout.mjs?v=marinecanopy-20261129';
-import {ANNUR_PLACE} from './annur-layout.mjs?v=marinecanopy-20261129';
-import {PERBADANAN_PLACE} from './perbadanan-layout.mjs?v=marinecanopy-20261129';
-import {MERDEKA_PLACE} from './merdeka-layout.mjs?v=marinecanopy-20261129';
-import {MARLIN_PLACE} from './marlin-layout.mjs?v=marinecanopy-20261129';
-import {dataranForecourt} from './dataran-layout.mjs?v=marinecanopy-20261129';
-import {TOWN_DATA} from './environment/town-data.mjs?v=marinecanopy-20261129';
+import {MARINE_CANOPY_PLACE} from './sea-complex-layout.mjs?v=sealink-20261129';
+import {SPORTS_PLACES} from './sports-layout.mjs?v=sealink-20261129';
+import {PURUN_PLACES} from './purun-layout.mjs?v=sealink-20261129';
+import {ANNUR_PLACE} from './annur-layout.mjs?v=sealink-20261129';
+import {PERBADANAN_PLACE} from './perbadanan-layout.mjs?v=sealink-20261129';
+import {MERDEKA_PLACE} from './merdeka-layout.mjs?v=sealink-20261129';
+import {MARLIN_PLACE} from './marlin-layout.mjs?v=sealink-20261129';
+import {dataranForecourt} from './dataran-layout.mjs?v=sealink-20261129';
+import {TOWN_DATA} from './environment/town-data.mjs?v=sealink-20261129';
 export const TOWN_LAYERS=['town-square-grass','town-square-path','town-square-plinth'];
 export const TOWN_PLACES=[...TOWN_DATA.features.filter(f=>f.geometry.type==='Point'),MARLIN_PLACE,MERDEKA_PLACE,PERBADANAN_PLACE,ANNUR_PLACE,...PURUN_PLACES,...SPORTS_PLACES,MARINE_CANOPY_PLACE];
 export function plazaCentre(ring){const p=ring.slice(0,-1);return p.reduce((sum,q)=>[sum[0]+q[0]/p.length,sum[1]+q[1]/p.length],[0,0])}

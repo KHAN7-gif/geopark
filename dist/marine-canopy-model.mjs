@@ -1,7 +1,7 @@
 // Photo-based tension canopy, with open sides and a curved radial ceiling.
 export function canopyHeight(radius,angle=0){const edge=5.1+.18*Math.cos(angle*12);return edge+(17.4-edge)*Math.pow(Math.max(0,1-radius/23),1.7)}
 export function addMarineCanopy({p,at,box,round,form,quad,triangle,stats}){
- const R=23,N=96,steps=20,rad=(a,r,y)=>at(p,Math.cos(a)*r,y,Math.sin(a)*r),roof=(a,r,offset=0)=>rad(a,r,canopyHeight(r,a)+offset);
+ const R=23,N=96,steps=20,rad=(a,r,y)=>at(p,Math.cos(a)*r,y,Math.sin(a)*r),roof=(a,r,offset=0)=>rad(a,r*(1-.035*(1-Math.cos(a*12))/2),canopyHeight(r,a)+offset);
  stats.seaTensionCanopies=1;stats.seaCanopyMasts=1;stats.seaCanopyRibs=48;stats.seaCanopyStages=1;stats.seaCanopyFans=3;
  // Paved circular floor with alternating stone panels, kept fully open.
  for(let i=0;i<N;i++){const a=i*Math.PI*2/N,b=(i+1)*Math.PI*2/N;triangle('body',i%8<4?'#bcb295':'#c9bea1',at(p,0,.23,0),rad(a,R,.23),rad(b,R,.23));

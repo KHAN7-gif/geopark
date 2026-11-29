@@ -1,4 +1,4 @@
-import {SPORTS_CAMPUS_RING} from './sports-layout.mjs?v=marinecanopy-20261129';
+import {SPORTS_CAMPUS_RING} from './sports-layout.mjs?v=sealink-20261129';
 // Bounded terrain correction for Victoria town and the inland sports campus.
 // Each area blends back to source elevation across its surrounding 180 metres.
 export const CITY_FLAT_RING=[[115.232,5.267],[115.2588,5.267],[115.2603,5.278],[115.2545,5.2895],[115.235,5.291],[115.229,5.282],[115.232,5.267]];

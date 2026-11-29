@@ -25,20 +25,50 @@ export function addSeaHall({s,at,box,round,form,quad,triangle,post,stats}){
  }
  stats.seaEntranceColumns=0;
  for(const a of [-Math.PI/2,-Math.PI/6,Math.PI/6,Math.PI/2]){const x=Math.sin(a)*12.35,z=-30-Math.cos(a)*5.75;box(s,white,x,6.8,z,.52,13.6,.55);stats.seaEntranceColumns++}
- // Three vaulted roofs have green glazed gables and thick white/blue curved rims.
+ // Six short roof bays replace the uninterrupted tubes. Three cross-width
+ // vaults retain the scalloped entrance silhouette seen in the street photos.
+ const roofStart=-36.5,roofEnd=30,bays=6,span=(roofEnd-roofStart)/bays;
+ const roofY=(x,z,rise)=>13.55+rise*Math.sqrt(Math.max(0,1-(x/4.2)**2))+.32*Math.sin(Math.PI*((z-roofStart)/span%1));
+ stats.seaHallRoofPanels=0;
  for(const x of [-8,0,8]){
-  stats.seaRoofVaults++;const rise=x===0?4.6:3.4,roof=(t,z,offset=0)=>at(s,x+t*4.2,13.55+rise*Math.sqrt(Math.max(0,1-t*t))+offset,z);
-  for(let i=0;i<40;i++){
-   const a=-1+i/20,b=a+.05;
-   quad('roof','#e8ece5',roof(a,-36.5),roof(b,-36.5),roof(b,30),roof(a,30));
-   quad('body','#cdd9d7',roof(a,-36.5,-.18),roof(a,30,-.18),roof(b,30,-.18),roof(b,-36.5,-.18));
-   quad('metal',blue,roof(a,-36.65,.08),roof(b,-36.65,.08),roof(b,-36.65,-.13),roof(a,-36.65,-.13));
-   quad('body',white,roof(a,-36.6,-.13),roof(b,-36.6,-.13),roof(b,-36.6,-.3),roof(a,-36.6,-.3));
-   quad('sea-glass','#246c60',at(s,x+a*4.2,13.55,-36.34),at(s,x+b*4.2,13.55,-36.34),roof(b,-36.34,-.22),roof(a,-36.34,-.22));
+  stats.seaRoofVaults++;const rise=x===0?4.6:3.4,roof=(t,z,offset=0)=>at(s,x+t*4.2,roofY(t*4.2,z,rise)+offset,z);
+  for(let bay=0;bay<bays;bay++){
+   const z0=roofStart+bay*span,z1=z0+span;stats.seaHallRoofPanels++;
+   for(let k=0;k<24;k++)for(let j=0;j<4;j++){
+    const a=-1+k/12,b=a+1/12,z=z0+(z1-z0)*j/4,Z=z0+(z1-z0)*(j+1)/4;
+    quad('roof',bay%2?'#e8ece6':'#f0f1e9',roof(a,z),roof(b,z),roof(b,Z),roof(a,Z));
+    quad('body','#d3ded8',roof(a,z,-.16),roof(a,Z,-.16),roof(b,Z,-.16),roof(b,z,-.16));
+   }
+   // Narrow radial seams separate the white panel bays, rather than adding
+   // tall walls or changing the building's mapped ground outline.
+   for(let k=0;k<32;k++){const a=-1+k/16,b=a+1/16;quad('metal','#a5bab9',roof(a,z0,.035),roof(b,z0,.035),roof(b,z0+.12,.035),roof(a,z0+.12,.035))}
   }
-  for(const dx of [-2,0,2]){const top=13.55+rise*Math.sqrt(1-(dx/4.2)**2)-.3;box(s,'#23564e',x+dx,(13.55+top)/2,-36.37,.06,Math.max(.1,top-13.55),.05,'metal')}
+  for(const z of [roofStart,roofEnd])for(let k=0;k<40;k++){
+   const a=-1+k/20,b=a+.05;
+   quad('metal',blue,roof(a,z,.08),roof(b,z,.08),roof(b,z,-.13),roof(a,z,-.13));
+   quad('body',white,roof(a,z,-.13),roof(b,z,-.13),roof(b,z,-.3),roof(a,z,-.3));
+   quad('sea-glass','#286d61',at(s,x+a*4.2,13.55,z),at(s,x+b*4.2,13.55,z),roof(b,z,-.22),roof(a,z,-.22));
+  }
  }
- for(const z of [-15,0,15])for(let n=0;n<8;n++){const x=-1.4+n*.35,X=x+.35,p=(u,v)=>at(s,u,13.59+4.6*Math.sqrt(1-(u/4.2)**2),v);quad('sea-glass','#2b746b',p(x,z-3),p(X,z-3),p(X,z+3),p(x,z+3))}stats.seaSkylights=3;
+ // Broad dark skylights and their mullions match the three patches in plan view.
+ for(const z of [-14,0,14]){
+  const glass=(x,Z)=>at(s,x,roofY(x,Z,4.6)+.075,Z);
+  for(let n=0;n<16;n++)for(let j=0;j<8;j++){const x=-3+n*.375,X=x+.375,Z=z-4+j;quad('sea-glass','#284b4c',glass(x,Z),glass(X,Z),glass(X,Z+1),glass(x,Z+1))}
+  for(const x of [-3,-1.5,0,1.5,3])for(let j=0;j<8;j++){const Z=z-4+j;quad('metal','#a0b1ae',glass(x-.035,Z),glass(x+.035,Z),glass(x+.035,Z+1),glass(x-.035,Z+1))}
+  for(const Z of [z-4,z,z+4])for(let n=0;n<16;n++){const x=-3+n*.375,X=x+.375;quad('metal','#a0b1ae',glass(x,Z-.035),glass(X,Z-.035),glass(X,Z+.035),glass(x,Z+.035))}
+ }stats.seaSkylights=3;
+ // A glazed rear elevation and rounded low foyer join the hall to the canopy.
+ for(let n=0;n<12;n++){const x=-12+n*2;for(let row=0;row<3;row++){const y=.9+row*4.1;quad('sea-glass',green[(n+row)%4],at(s,x,y,30.06),at(s,x+2,y,30.06),at(s,x+2,y+4.05,30.06),at(s,x,y+4.05,30.06));stats.seaGlassPanels++}box(s,'#28524e',x,6.8,30.12,.07,12.8,.07,'metal')}
+ box(s,white,0,13.3,30.2,25,.4,.5);box(s,white,0,4,30.2,25,.4,.5);
+ const foyer=(angle,y,extra=0)=>at(s,Math.sin(angle)*(9+extra),y,30+Math.cos(angle)*(7+extra));
+ for(let n=0;n<48;n++){
+  const a=-Math.PI/2+n*Math.PI/48,b=a+Math.PI/48;
+  quad('sea-glass','#287969',foyer(a,.25),foyer(b,.25),foyer(b,4.7),foyer(a,4.7));
+  quad('body',white,foyer(a,4.8,.4),foyer(b,4.8,.4),foyer(b,5.2,.4),foyer(a,5.2,.4));
+  triangle('roof','#e9ece4',at(s,0,6.8,30),foyer(a,5.2,.4),foyer(b,5.2,.4));
+  if(n%4===0){const x=Math.sin(a)*9.15,z=30+Math.cos(a)*7.15;round(s,white,x,2.5,z,.13,5,'metal')}
+ }
+ box(s,'#c5c7b7',0,.16,33.5,19,.32,9);stats.seaCanopyLinks=1;
  // Low scalloped entrance galleries connect the central hall to the wings.
  stats.seaLowerCanopies=0;
  for(const side of [-1,1])for(let bay=0;bay<2;bay++){
