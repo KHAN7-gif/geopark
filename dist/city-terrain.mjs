@@ -1,9 +1,11 @@
-// Visual terrain correction for Victoria town. Roads, coastlines, mission
-// coordinates and the source heights beyond this small city zone are unchanged.
+import {SPORTS_CAMPUS_RING} from './sports-layout.mjs?v=sportscampus-20261129';
+// Bounded terrain correction for Victoria town and the inland sports campus.
+// Each area blends back to source elevation across its surrounding 180 metres.
 export const CITY_FLAT_RING=[[115.232,5.267],[115.2588,5.267],[115.2603,5.278],[115.2545,5.2895],[115.235,5.291],[115.229,5.282],[115.232,5.267]];
 export const CITY_TERRAIN_PROTOCOL='labuan-city-dem';
-const bounds={west:115.227,east:115.263,south:5.265,north:5.293},origin=[115.245,5.28],sx=111320*Math.cos(origin[1]*Math.PI/180),xy=p=>[(p[0]-origin[0])*sx,(p[1]-origin[1])*111320],ring=CITY_FLAT_RING.map(xy),registered=new WeakSet();
-export function cityTerrainWeight(point){
+const origin=[115.245,5.28],sx=111320*Math.cos(origin[1]*Math.PI/180),xy=p=>[(p[0]-origin[0])*sx,(p[1]-origin[1])*111320],registered=new WeakSet();
+const regions=[CITY_FLAT_RING,SPORTS_CAMPUS_RING].map(points=>({ring:points.map(xy),bounds:{west:Math.min(...points.map(p=>p[0]))-180/sx,east:Math.max(...points.map(p=>p[0]))+180/sx,south:Math.min(...points.map(p=>p[1]))-180/111320,north:Math.max(...points.map(p=>p[1]))+180/111320}}));
+function regionWeight(point,{ring,bounds}){
  if(point[0]<bounds.west||point[0]>bounds.east||point[1]<bounds.south||point[1]>bounds.north)return 0;
  const [x,y]=xy(point);let inside=false,distanceSq=Infinity;
  for(let i=1;i<ring.length;i++){const a=ring[i-1],b=ring[i];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
@@ -11,10 +13,11 @@ export function cityTerrainWeight(point){
  }
  if(inside)return 1;if(distanceSq>=180*180)return 0;const t=Math.sqrt(distanceSq)/180;return 1-t*t*(3-2*t);
 }
+export function cityTerrainWeight(point){return Math.max(...regions.map(region=>regionWeight(point,region)))}
 const latitude=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
-export function cityDemTile(z,x,y){const n=2**z,west=x/n*360-180,east=(x+1)/n*360-180,north=latitude(y/n),south=latitude((y+1)/n);return west<bounds.east&&east>bounds.west&&south<bounds.north&&north>bounds.south}
+export function cityDemTile(z,x,y){const n=2**z,west=x/n*360-180,east=(x+1)/n*360-180,north=latitude(y/n),south=latitude((y+1)/n);return regions.some(({bounds})=>west<bounds.east&&east>bounds.west&&south<bounds.north&&north>bounds.south)}
 export function flattenCityDem(data,width,height,{z,x,y}){
- const n=2**z;for(let py=0;py<height;py++){const lat=latitude((y+(py+.5)/height)/n);if(lat<bounds.south||lat>bounds.north)continue;for(let px=0;px<width;px++){
+ const n=2**z;for(let py=0;py<height;py++){const lat=latitude((y+(py+.5)/height)/n);if(!regions.some(({bounds})=>lat>=bounds.south&&lat<=bounds.north))continue;for(let px=0;px<width;px++){
   const offset=(py*width+px)*4;if(data[offset+3]===0)continue;const lng=(x+(px+.5)/width)/n*360-180,weight=cityTerrainWeight([lng,lat]);if(!weight)continue;
   const elevation=data[offset]*256+data[offset+1]+data[offset+2]/256-32768,encoded=Math.max(0,Math.min(16777215,Math.round((elevation*(1-weight)+32768)*256)));
   data[offset]=encoded>>>16;data[offset+1]=(encoded>>>8)&255;data[offset+2]=encoded&255;

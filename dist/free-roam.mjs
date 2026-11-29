@@ -1,9 +1,9 @@
-import {landAt,toXY,fromXY,inPolygon,metres} from './marine-geometry.mjs?v=seacomplex-20261129';
+import {landAt,toXY,fromXY,inPolygon,metres} from './marine-geometry.mjs?v=sportscampus-20261129';
 export const ROAM_START=[5.27625,115.2449];
 export function joystickVector(x,y,radius=48){const length=Math.hypot(x,y),amount=Math.min(1,length/radius);if(amount<.14)return {x:0,y:0};const gain=(amount-.14)/.86;return {x:x/length*gain,y:y/length*gain}}
 export function createWalkingWorld(data){
  const grid=new Map(),size=80;
- for(const f of data?.features||[]){if(f.properties?.kind!=='building'||!['Polygon','MultiPolygon'].includes(f.geometry?.type))continue;
+ for(const f of data?.features||[]){if(!['building','water'].includes(f.properties?.kind)||!['Polygon','MultiPolygon'].includes(f.geometry?.type))continue;
   for(const rings of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates){const points=rings[0].map(([lng,lat])=>toXY([lat,lng])),polygon={points,minX:Math.min(...points.map(p=>p[0])),maxX:Math.max(...points.map(p=>p[0])),minY:Math.min(...points.map(p=>p[1])),maxY:Math.max(...points.map(p=>p[1])),holes:rings.slice(1).map(r=>{const points=r.map(([lng,lat])=>toXY([lat,lng]));return {points,minX:-Infinity,maxX:Infinity,minY:-Infinity,maxY:Infinity}})};
    for(let x=Math.floor(polygon.minX/size);x<=Math.floor(polygon.maxX/size);x++)for(let y=Math.floor(polygon.minY/size);y<=Math.floor(polygon.maxY/size);y++){const key=x+','+y;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(polygon)}
   }

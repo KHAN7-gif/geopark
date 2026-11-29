@@ -1,22 +1,24 @@
-import {registerCityTerrain} from './city-terrain.mjs?v=seacomplex-20261129';
-import {addPurunLayers,paintPurun} from './purun-map.mjs?v=seacomplex-20261129';
-import {addMarinaLayers,setMarinaQuality} from './marina-map.mjs?v=seacomplex-20261129';
-import {createAmbientMap} from './ambient-scene.mjs?v=seacomplex-20261129';
-import {captureMapPhoto} from './game-camera.mjs?v=seacomplex-20261129';
-import {createTownInteractions} from './town-interactions.mjs?v=seacomplex-20261129';
-import {createWalkingWorld,walkingSpawn,walkStep} from './free-roam.mjs?v=seacomplex-20261129';
-import {TOWN_PLACES} from './town-scene.mjs?v=seacomplex-20261129';
-import {addGameWorld,paintGameWorld} from './game-world.mjs?v=seacomplex-20261129';
-import {viewerPreferences,applyViewerLayers} from './map-viewer.mjs?v=seacomplex-20261129';
-import {MARINE_DATA} from './marine-data.mjs?v=seacomplex-20261129';
-import {jettyFeatures} from './jetty-scene.mjs?v=seacomplex-20261129';
-import {applyWeatherScene} from './weather-scene.mjs?v=seacomplex-20261129';
-import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=seacomplex-20261129';
-import {createCameraDirector} from './camera-director.mjs?v=seacomplex-20261129';
-import {SCENE_LOOKS,applySceneLook,missionBeacons,addCoastalScenery} from './scenery.mjs?v=seacomplex-20261129';
-import {navigationHUD} from './navigation-hud.mjs?v=seacomplex-20261129';
-import {paintDepthShadows} from './depth-scene.mjs?v=seacomplex-20261129';
-import {addSurroundingLayers,setSurroundingsVisible} from './surroundings.mjs?v=seacomplex-20261129';
+import {addSportsLayers,paintSports} from './sports-map.mjs?v=sportscampus-20261129';
+import {sportsWalkingData} from './sports-layout.mjs?v=sportscampus-20261129';
+import {registerCityTerrain} from './city-terrain.mjs?v=sportscampus-20261129';
+import {addPurunLayers,paintPurun} from './purun-map.mjs?v=sportscampus-20261129';
+import {addMarinaLayers,setMarinaQuality} from './marina-map.mjs?v=sportscampus-20261129';
+import {createAmbientMap} from './ambient-scene.mjs?v=sportscampus-20261129';
+import {captureMapPhoto} from './game-camera.mjs?v=sportscampus-20261129';
+import {createTownInteractions} from './town-interactions.mjs?v=sportscampus-20261129';
+import {createWalkingWorld,walkingSpawn,walkStep} from './free-roam.mjs?v=sportscampus-20261129';
+import {TOWN_PLACES} from './town-scene.mjs?v=sportscampus-20261129';
+import {addGameWorld,paintGameWorld} from './game-world.mjs?v=sportscampus-20261129';
+import {viewerPreferences,applyViewerLayers} from './map-viewer.mjs?v=sportscampus-20261129';
+import {MARINE_DATA} from './marine-data.mjs?v=sportscampus-20261129';
+import {jettyFeatures} from './jetty-scene.mjs?v=sportscampus-20261129';
+import {applyWeatherScene} from './weather-scene.mjs?v=sportscampus-20261129';
+import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=sportscampus-20261129';
+import {createCameraDirector} from './camera-director.mjs?v=sportscampus-20261129';
+import {SCENE_LOOKS,applySceneLook,missionBeacons,addCoastalScenery} from './scenery.mjs?v=sportscampus-20261129';
+import {navigationHUD} from './navigation-hud.mjs?v=sportscampus-20261129';
+import {paintDepthShadows} from './depth-scene.mjs?v=sportscampus-20261129';
+import {addSurroundingLayers,setSurroundingsVisible} from './surroundings.mjs?v=sportscampus-20261129';
 // All geographic data uses WGS84 coordinates. No invented coastlines or roads.
 export const TERRAIN_TILES='https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
 export const BASEMAP_TILES='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -45,7 +47,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   });
   let townInteractions=createTownInteractions(TOWN_PLACES);
   let ambientMap=createAmbientMap(null);
-  let roaming=null,walkingWorld=createWalkingWorld(null);
+  let roaming=null,walkingWorld=createWalkingWorld(sportsWalkingData(null));
   let townLife=null,townLifeLoading=false,townLifeEnabled=true;
   let environmentData=null,roadData=null,village=null,villageLoading=false,villageFailed=false;
   let landmarkColour='auto',weatherState=null,visibleLayers=viewerPreferences({layers}).layers;
@@ -79,7 +81,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
     map.addLayer({id:'route-halo',type:'line',source:'route',paint:{'line-color':'#fff9e8','line-width':9}});
     map.addLayer({id:'route-line',type:'line',source:'route',paint:{'line-color':'#315d3d','line-width':5,'line-dasharray':[2,1]}});
     map.addLayer({id:'travelled-line',type:'line',source:'travelled',paint:{'line-color':'#a46b32','line-width':5}});
-    addMarinaLayers(map,graphics.level);addPurunLayers(map);paintWorldLook();
+    addMarinaLayers(map,graphics.level);addPurunLayers(map);addSportsLayers(map);paintWorldLook();
     if(pending){sync(pending);if(!following&&!previewRequested&&!cityRequested&&!placeRequested)fit(pending.journey?.route.path||pending.sites.map(s=>[s.lat,s.lng]))}
     loadSurroundings();loadCoast();loadRoads();loadExplorer();reportViewport();if(roaming)paintRoaming(true);if(placeRequested)focusPlace(placeRequested,placeZoom,placeView);else if(previewRequested)previewVillage();if(cityRequested)previewCity();refreshTownLabels();
   });
@@ -134,7 +136,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
       const response=await fetch(new URL('environment/labuan.geojson?v=town-20261127',import.meta.url),{signal:environmentAbort.signal});
       if(!response.ok)throw Error('Environment unavailable');const data=await response.json();if(destroyed)return;
       if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('Invalid environment');
-      environmentData=data;ambientMap=createAmbientMap(data);townInteractions=createTownInteractions(TOWN_PLACES,data);walkingWorld=createWalkingWorld(data);if(roaming&&!walkingWorld.walkable(roaming.position)){roaming.position=walkingSpawn(roaming.position,walkingWorld);paintRoaming(true)}addSurroundingLayers(map,data);environmentReady=true;setSurroundingsVisible(map,surroundings);applyAdvancedQuality(map,graphics,surroundings);paintWorldLook();ensureVillage();ensureTownLife();
+      environmentData=data;ambientMap=createAmbientMap(data);townInteractions=createTownInteractions(TOWN_PLACES,data);walkingWorld=createWalkingWorld(sportsWalkingData(data));if(roaming&&!walkingWorld.walkable(roaming.position)){roaming.position=walkingSpawn(roaming.position,walkingWorld);paintRoaming(true)}addSurroundingLayers(map,data);environmentReady=true;setSurroundingsVisible(map,surroundings);applyAdvancedQuality(map,graphics,surroundings);paintWorldLook();ensureVillage();ensureTownLife();
       onEnvironment('Dunia game berpandukan jalan, pantai dan tapak bangunan OSM. Bumbung cerun, tingkap, warna dan pokok tepi jalan ialah ilustrasi. Liputan bangunan OSM belum lengkap; kawasan tanpa data tidak ditambah rumah rekaan.');
     }catch(error){if(!destroyed&&error.name!=='AbortError')onEnvironment('Bangunan dan tumbuhan belum dimuatkan. Peta dan perjalanan kekal tersedia.')}
   }
@@ -151,12 +153,12 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   }
   async function ensureVillage(){
     if(village){applyVillageState();return}if(villageLoading||!environmentData||!roadData||basemapId!=='game'||destroyed)return;villageLoading=true;
-    try{const {createVillageLayer}=await import('./village-layer.mjs?v=seacomplex-20261129');if(destroyed)return;village=createVillageLayer(gl,{data:environmentData,roads:roadData,quality:graphics.level,onFailure:()=>{villageFailed=true;applyVillageState();onNotice('Perincian kampung tidak tersedia. Bangunan asas dan peta dikekalkan.')}});map.addLayer(village.layer);applyVillageState()}
+    try{const {createVillageLayer}=await import('./village-layer.mjs?v=sportscampus-20261129');if(destroyed)return;village=createVillageLayer(gl,{data:environmentData,roads:roadData,quality:graphics.level,onFailure:()=>{villageFailed=true;applyVillageState();onNotice('Perincian kampung tidak tersedia. Bangunan asas dan peta dikekalkan.')}});map.addLayer(village.layer);applyVillageState()}
     catch{villageFailed=true;onNotice('Bangunan asas digunakan pada peranti ini.')}
   }
-  async function ensureTownLife(){if(townLife||townLifeLoading||!roadData||destroyed)return;townLifeLoading=true;try{const {createTownLifeLayer}=await import('./town-life-layer.mjs?v=seacomplex-20261129');if(destroyed)return;townLife=createTownLifeLayer(gl,{roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>onNotice('Suasana bandar tidak tersedia pada peranti ini. Peta dan joystick kekal tersedia.')});map.addLayer(townLife.layer);townLife.setMood(lookId);applyVillageState()}catch{if(!destroyed)onNotice('Suasana bandar belum dimuatkan. Peta dan joystick kekal tersedia.')}}
+  async function ensureTownLife(){if(townLife||townLifeLoading||!roadData||destroyed)return;townLifeLoading=true;try{const {createTownLifeLayer}=await import('./town-life-layer.mjs?v=sportscampus-20261129');if(destroyed)return;townLife=createTownLifeLayer(gl,{roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>onNotice('Suasana bandar tidak tersedia pada peranti ini. Peta dan joystick kekal tersedia.')});map.addLayer(townLife.layer);townLife.setMood(lookId);applyVillageState()}catch{if(!destroyed)onNotice('Suasana bandar belum dimuatkan. Peta dan joystick kekal tersedia.')}}
   async function loadExplorer(){
-    try{const {createExplorerLayer}=await import('./explorer-model.mjs?v=seacomplex-20261129');if(destroyed)return;
+    try{const {createExplorerLayer}=await import('./explorer-model.mjs?v=sportscampus-20261129');if(destroyed)return;
       explorer=createExplorerLayer(gl,{reducedMotion,onFailure:()=>{element.classList.remove('has-explorer-model');onNotice('Model penjelajah tidak tersedia. Penanda avatar digunakan.') }});
       map.addLayer(explorer.layer);explorer.setMood?.(lookId);explorer.setFrameRate?.(graphics.fps);element.classList.add('has-explorer-model');if(pending)sync(pending);if(roaming)paintRoaming(true);reportViewport();
     }catch{if(!destroyed){explorer=null;element.classList.remove('has-explorer-model');onNotice('Penanda avatar digunakan pada peranti ini.')}}
@@ -164,7 +166,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   async function loadCoast(){
     try{const response=await fetch(new URL('environment/shoreline.geojson',import.meta.url),{signal:environmentAbort.signal});if(!response.ok)throw Error('Coast unavailable');const data=await response.json();if(destroyed)return;if(data.type!=='FeatureCollection')throw Error('Invalid coast');addCoastalScenery(map,data);setSurroundingsVisible(map,surroundings);applyAdvancedQuality(map,graphics,surroundings);paintWorldLook();applyVillageState();refreshWaves()}catch(error){if(!destroyed&&error.name!=='AbortError')onNotice('Kesan laut belum dimuatkan. Garis pantai peta asal dikekalkan.')}
   }
-  function paintWorldLook(){paintPurun(map,lookId);paintDepthShadows(map,environmentData,lookId,weatherState);applySceneLook(map,lookId);paintGameWorld(map,lookId);applyWeatherScene(map,lookId,weatherState);village?.setMood(lookId);village?.setNightColour(landmarkColour);townLife?.setMood(lookId)}
+  function paintWorldLook(){paintPurun(map,lookId);paintSports(map,lookId);paintDepthShadows(map,environmentData,lookId,weatherState);applySceneLook(map,lookId);paintGameWorld(map,lookId);applyWeatherScene(map,lookId,weatherState);village?.setMood(lookId);village?.setNightColour(landmarkColour);townLife?.setMood(lookId)}
   function refreshWaves(){clearInterval(waveTimer);waveTimer=null;if(!surroundings||graphics.level==='eco'||reducedMotion||destroyed||!map.getLayer('labuan-waves'))return;waveTimer=setInterval(()=>{if(typeof document!=='undefined'&&document.hidden)return;wavePhase=(wavePhase+1)%64;map.setPaintProperty('labuan-waves','fill-translate',[0,-wavePhase])},weatherState?.windKmh>20?115:160)}
   function chase(position,close=false){director.follow(position,heading)}
   return {ambientScene(position){return ambientMap.at(position)},capturePhoto(title){return captureMapPhoto(map,{title,attribution:basemapId==='satellite'?'Imagery © Esri, Vantor, Earthstar Geographics, GIS User Community · © OpenStreetMap contributors':'© OpenStreetMap contributors · Terrain Mapzen/AWS'})},photoView(){const c=map.getCenter();return {lng:c.lng,lat:c.lat,zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}},nearbyTown,setTownLife(value){townLifeEnabled=!!value;if(loaded)applyVillageState()},setLandmarkColour(id){landmarkColour=['auto','cyan','blue','red','green'].includes(id)?id:'auto';village?.setNightColour(landmarkColour)},sync,fit,previewVillage,previewCity,focusPlace,startFreeRoam,stopFreeRoam,getBearing(){return map.getBearing()},moveFreeRoam(input,seconds){if(!roaming)return null;roaming=walkStep(roaming,input,seconds,walkingWorld);paintRoaming();return {...roaming}},setLayers(value){visibleLayers=viewerPreferences({layers:value}).layers;if(loaded){applyViewerLayers(map,markers,visibleLayers);refreshTownLabels()}},follow(position,close=false){following=true;if(loaded)chase(position,close)},setFollowing(value){following=!!value;director.setFollowing(value)},setCameraMode(id){cameraMode=id;director.setMode(id);if(roaming)paintRoaming(true)},setBasemap(id){basemapId=['game','street','satellite'].includes(id)?id:'game';satelliteErrors=0;if(loaded){switchBasemap(map,basemapId);ensureVillage();applyVillageState()}},setQuality(id){graphics=qualityProfile(id,device);director.setFrameRate(graphics.fps);explorer?.setFrameRate?.(graphics.fps);if(loaded){applyAdvancedQuality(map,graphics,surroundings);setMarinaQuality(map,graphics.level);village?.setQuality(graphics.level);townLife?.setQuality(graphics.level);applyVillageState()}refreshWaves()},setWeather(data){weatherState=data;if(loaded){paintWorldLook();refreshWaves()}},setLook(id){lookId=SCENE_LOOKS[id]?id:'dusk';if(loaded){paintWorldLook();explorer?.setMood?.(lookId)}},setSurroundings(value){surroundings=!!value;if(loaded){setSurroundingsVisible(map,surroundings);applyAdvancedQuality(map,graphics,surroundings);applyVillageState()}refreshWaves()},resize(){map.resize()},destroy(){destroyed=true;container?.removeEventListener('pointerdown',beforeNavigation,true);container?.removeEventListener('click',beforeNavigation,true);director.destroy();clearInterval(waveTimer);environmentAbort.abort();element.classList.remove('has-explorer-model');clearTimeout(timeout);map.remove()}};

@@ -1,7 +1,7 @@
-import {depthShadows} from './depth-scene.mjs?v=seacomplex-20261129';
-import {decorateEnvironment} from './world-palette.mjs?v=seacomplex-20261129';
-import {scenicDetails} from './scenery.mjs?v=seacomplex-20261129';
-export const SURROUNDING_LAYERS=['purun-waterfront-decks','purun-grounds','purun-buildings','game-building-shadows','labuan-green','labuan-buildings','labuan-trunks','labuan-canopies','labuan-roofs','labuan-crown-tops','labuan-palm-fronds','labuan-sea','labuan-shore','labuan-waves','labuan-mission-beacons'];
+import {depthShadows} from './depth-scene.mjs?v=sportscampus-20261129';
+import {decorateEnvironment} from './world-palette.mjs?v=sportscampus-20261129';
+import {scenicDetails} from './scenery.mjs?v=sportscampus-20261129';
+export const SURROUNDING_LAYERS=['sports-campus-ground','sports-campus-buildings','purun-waterfront-decks','purun-grounds','purun-buildings','game-building-shadows','labuan-green','labuan-buildings','labuan-trunks','labuan-canopies','labuan-roofs','labuan-crown-tops','labuan-palm-fronds','labuan-sea','labuan-shore','labuan-waves','labuan-mission-beacons'];
 export function addSurroundingLayers(map,data){
   map.addSource('labuan-surroundings',{type:'geojson',data:decorateEnvironment(data),attribution:'Environment © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)'});
   map.addLayer({id:'labuan-green',type:'fill',source:'labuan-surroundings',minzoom:12,filter:['==',['get','kind'],'green'],paint:{'fill-color':'#688a53','fill-opacity':.35}},map.getLayer('town-square-grass')?'town-square-grass':map.getLayer('game-road-edge')?'game-road-edge':'route-halo');
