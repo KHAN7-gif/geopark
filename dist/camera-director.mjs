@@ -1,12 +1,13 @@
-import {journeyAt} from './travel-engine.mjs?v=stadiumclear-20261129';
-import {navigationHUD} from './navigation-hud.mjs?v=stadiumclear-20261129';
-import {CAMERA_MODES,cameraPose} from './advanced-map.mjs?v=stadiumclear-20261129';
+import {journeyAt} from './travel-engine.mjs?v=camerastay-20261129';
+import {navigationHUD} from './navigation-hud.mjs?v=camerastay-20261129';
+import {CAMERA_MODES,cameraPose} from './advanced-map.mjs?v=camerastay-20261129';
 
 export function createCameraDirector(map,{getState,isReady,reducedMotion=false,frameRate=30}){
- let enabled=false,disposed=false,frame=null,last=0,angle=0,mode='close',fallbackPosition=null,fallbackHeading=0,fps=frameRate;
+ let enabled=false,disposed=false,frame=null,last=0,angle=0,mode='close',fallbackPosition=null,fallbackHeading=0,fps=frameRate,anchor=null,anchorHeading=0;
  const raf=typeof window!=='undefined'&&typeof window.requestAnimationFrame==='function'?window.requestAnimationFrame.bind(window):null;
  const cancel=typeof window!=='undefined'&&typeof window.cancelAnimationFrame==='function'?window.cancelAnimationFrame.bind(window):null;
  function pose(){
+  if(anchor){const next=cameraPose({mode,position:anchor,heading:anchorHeading,currentBearing:map.getBearing(),orbitDegrees:angle,reducedMotion,width:typeof window!=='undefined'?window.innerWidth:1024});if(map.getPadding)next.padding=map.getPadding();return next}
   const state=getState(),live=state?.journey?.startedAt&&state.journey.route?.segmentSeconds?journeyAt(state.journey):null,position=live?.position||state?.position||fallbackPosition;
   if(!position)return null;
   const heading=live?navigationHUD(state.journey,live).heading?.degrees??fallbackHeading:fallbackHeading;
@@ -18,7 +19,7 @@ export function createCameraDirector(map,{getState,isReady,reducedMotion=false,f
   if(isReady()&&!(typeof document!=='undefined'&&document.hidden)&&time-last>=1000/fps){const delta=last?Math.min(time-last,250):0;last=time;if(mode==='orbit')angle=(angle+delta*.006)%360;update(true,delta)}
   if(enabled&&!disposed)frame=raf(tick);
  }
- function start(){if(!raf||reducedMotion||frame!==null||disposed||!enabled)return;last=0;frame=raf(tick)}
- function stop(){enabled=false;if(frame!==null)cancel?.(frame);frame=null;last=0}
- return {follow(position,heading){fallbackPosition=position;fallbackHeading=heading;enabled=true;if(!frame)update();start()},setMode(id){mode=CAMERA_MODES[id]?id:'close';angle=0;update();start()},setFrameRate(rate){fps=rate},setFollowing(value){if(!value)stop();else{enabled=true;update();start()}},destroy(){disposed=true;stop()}};
+ function start(){if(!raf||reducedMotion||frame!==null||disposed||!enabled||anchor&&mode!=='orbit')return;last=0;frame=raf(tick)}
+ function stop(){enabled=false;anchor=null;if(frame!==null)cancel?.(frame);frame=null;last=0}
+ return {follow(position,heading){anchor=null;fallbackPosition=position;fallbackHeading=heading;enabled=true;if(!frame)update();start()},setMode(id,{preserveLocation=false}={}){mode=CAMERA_MODES[id]?id:'close';angle=0;if(preserveLocation){stop();map.stop?.();const centre=map.getCenter?.();if(!centre)return;anchor=[centre.lat,centre.lng];anchorHeading=map.getBearing()-(mode==='village'?25:mode==='orbit'&&reducedMotion?35:0);enabled=true}update();start()},setFrameRate(rate){fps=rate},setFollowing(value){if(!value)stop();else{anchor=null;enabled=true;update();start()}},destroy(){disposed=true;stop()}};
 }

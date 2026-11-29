@@ -43,3 +43,15 @@ test('reduced motion keeps orbit static and does not start an animation loop',()
  const director=createCameraDirector({getBearing:()=>0,easeTo:v=>last=v},{getState:()=>({position:[5.3,115.23]}),isReady:()=>true,reducedMotion:true});
  try{director.setMode('orbit');director.follow([5.3,115.23],90);assert.equal(frames,0);assert.equal(last.duration,0);assert.equal(last.bearing,125)}finally{director.destroy();globalThis.window=previous}
 });
+
+test('manual camera changes and orbit remain anchored to the viewed location instead of the distant player',()=>{
+ const previous=globalThis.window,frames=new Map(),selected={lng:115.23108,lat:5.30668},state={position:[5.27625,115.2449]},before=JSON.stringify(state),views=[];let seq=0,bearing=211;
+ globalThis.window={innerWidth:390,requestAnimationFrame:cb=>{frames.set(++seq,cb);return seq},cancelAnimationFrame:id=>frames.delete(id)};
+ const padding={top:0,right:0,bottom:100,left:0},map={getCenter:()=>selected,getBearing:()=>bearing,getPadding:()=>padding,easeTo:v=>{views.push(v);bearing=v.bearing},jumpTo:v=>{views.push(v);bearing=v.bearing},stop(){}};
+ const director=createCameraDirector(map,{getState:()=>state,isReady:()=>true});
+ try{
+  for(const mode of ['village','close','street','drone','orbit']){director.setFollowing(false);director.setMode(mode,{preserveLocation:true});const v=views.at(-1);assert.deepEqual(v.center,[selected.lng,selected.lat]);assert.equal(v.bearing,211);assert.deepEqual(v.padding,padding)}
+  assert.equal(frames.size,1);for(const time of [1000,1200]){const [id,cb]=frames.entries().next().value;frames.delete(id);cb(time)}assert.ok(views.at(-1).bearing>211);assert.ok(views.every(v=>v.center[0]===selected.lng&&v.center[1]===selected.lat));assert.equal(JSON.stringify(state),before);
+  director.setFollowing(false);assert.equal(frames.size,0);director.follow(state.position,0);assert.deepEqual(views.at(-1).center,[state.position[1],state.position[0]]);
+ }finally{director.destroy();globalThis.window=previous}
+});

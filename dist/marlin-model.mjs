@@ -1,4 +1,4 @@
-import {MARLIN_MONUMENT} from './marlin-layout.mjs?v=stadiumclear-20261129';
+import {MARLIN_MONUMENT} from './marlin-layout.mjs?v=camerastay-20261129';
 // Faceted sculpture, not a photogrammetric or measured replica.
 export function addMarlinMonument({local,heightAt,triangle,quad,stats}){
  const [cx,cz]=local(MARLIN_MONUMENT.centre),ground=heightAt(MARLIN_MONUMENT.centre)||0;
