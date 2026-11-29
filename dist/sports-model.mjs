@@ -1,10 +1,10 @@
-import {STADIUM_TRACK} from './stadium-track.mjs?v=stadiumoval-20261129';
-import {addSprintDetails,addStadiumWings} from './stadium-details.mjs?v=stadiumoval-20261129';
-import {stadiumTexture} from './stadium-materials.mjs?v=stadiumoval-20261129';
-import {surfaceUV} from './city-materials.mjs?v=stadiumoval-20261129';
-import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=stadiumoval-20261129';
+import {STADIUM_TRACK,trackLanePoints,outsideSprintSegments} from './stadium-track.mjs?v=stadiumclear-20261129';
+import {addSprintDetails,addStadiumWings} from './stadium-details.mjs?v=stadiumclear-20261129';
+import {stadiumTexture} from './stadium-materials.mjs?v=stadiumclear-20261129';
+import {surfaceUV} from './city-materials.mjs?v=stadiumclear-20261129';
+import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=stadiumclear-20261129';
 import * as THREE from './vendor/three.module.js';
-import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=stadiumoval-20261129';
+import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=stadiumclear-20261129';
 // Architectural illustration anchored to OSM facility footprints; dimensions of
 // grandstand fittings follow the reference photos rather than a building survey.
 export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
@@ -30,7 +30,7 @@ export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){
    for(let i=1;i<inner.length;i++)beam('#e6dfd0',at(inner[i-1]),at(inner[i]),.18,'markings');
    for(const x of [-33,33])for(const z of [-51,51]){rod('#f8f2d5',x,0,z,x,1.6,z,.045);quad('body','#ffd72c',point(x,1.6,z),point(x,1.25,z),point(x+.5,1.25,z),point(x+.5,1.6,z))}
 
-   for(let n=0;n<=8;n++){const ring=sportsOval(s,STADIUM_INNER+n*1.22).map(q=>{const r=local(q);return [r[0],ground+.10,r[1]]});for(let i=1;i<ring.length;i++)beam('#eee3d7',ring[i-1],ring[i],.09,'markings')}
+   for(let n=0;n<=8;n++){const ring=trackLanePoints(STADIUM_INNER+n*STADIUM_TRACK.laneWidth);for(let i=1;i<ring.length;i++)for(const [a,b]of outsideSprintSegments(ring[i-1],ring[i]))line(a[0],a[1],b[0],b[1],.07,.13)}
    addSprintDetails({inner:STADIUM_INNER,outer:STADIUM_OUTER,point,quad,line});addStadiumWings({edge:-s.width/2,box,rod});
    stats.grandstandRoofVaults=addStadiumGrandstand({edge:-s.width/2,box,rod,quad,point});
    for(const x of [-1,1])for(const z of [-1,1])flood(x*(STADIUM_OUTER+12),z*(STADIUM_TRACK.halfStraight+STADIUM_OUTER*.72));

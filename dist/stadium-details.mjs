@@ -1,16 +1,22 @@
-import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=stadiumoval-20261129';
-import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES} from './stadium-track.mjs?v=stadiumoval-20261129';
+import {STADIUM_DIGITS} from './stadium-glyphs.mjs?v=stadiumclear-20261129';
+import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=stadiumclear-20261129';
+import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES,outsideSprintSegments} from './stadium-track.mjs?v=stadiumclear-20261129';
 export {STADIUM_WINGS,SPRINT_LANES};
 export function addSprintDetails({inner,outer,point,quad,line}){
  const at=(x,z)=>point(x,.075,z),end=track.finish-track.runout,start=track.start+track.runup;
  quad('track','#c5654a',at(-outer,end),at(-inner,end),at(-inner,start),at(-outer,start));
  for(let n=0;n<=8;n++)line(-inner-n*track.laneWidth,end,-inner-n*track.laneWidth,start,.08,.14);
  for(const z of [track.finish,track.finish-.25,track.start])line(-outer,z,-inner,z,.09,.13);
- // Seven-segment ground glyphs stay sharp at close zoom without font downloads.
- const digits={1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgecd',7:'abc',8:'abcdefg'},segments={a:[-.28,-.78,.28,-.78],b:[.28,-.78,.28,0],c:[.28,0,.28,.78],d:[-.28,.78,.28,.78],e:[-.28,0,-.28,.78],f:[-.28,-.78,-.28,0],g:[-.28,0,.28,0]};
- for(const lane of SPRINT_LANES){const cx=-inner-lane.offset,cz=track.finish+3;for(const segment of digits[lane.number]){const [x,z,X,Z]=segments[segment],w=.095;const a=x===X?[x-w/2,z,x+w/2,Z]:[x,z-w/2,X,Z+w/2];quad('markings','#fff9e8',point(cx+a[0],.17,cz+a[1]),point(cx+a[2],.17,cz+a[1]),point(cx+a[2],.17,cz+a[3]),point(cx+a[0],.17,cz+a[3]))}}
+ // Bold conventional digits at BOTH ends, oriented to face approaching runners.
+ // Reverse the east/west glyph axis: geographic north maps to negative scene Z.
+ for(const cz of [track.finish+3,track.start-3])for(const lane of SPRINT_LANES){
+  const cx=-inner-lane.offset,glyph=STADIUM_DIGITS[lane.number];
+  for(const [x,y,X,Y]of glyph.rects){const x0=cx-(x/glyph.width-.5)*.86,x1=cx-(X/glyph.width-.5)*.86,z0=cz+(y/glyph.height-.5)*2.3,z1=cz+(Y/glyph.height-.5)*2.3;
+   quad('markings','#ffffff',point(x0,.20,z0),point(x0,.20,z1),point(x1,.20,z1),point(x1,.20,z0));
+  }
+ }
  // Staggered lap starts follow the bend; the sprint finish remains common.
- for(const lane of SPRINT_LANES){const r=inner+lane.offset,a=Math.PI+(lane.number-1)*2*Math.PI*track.laneWidth/r;const radius=[inner+(lane.number-1)*track.laneWidth,inner+lane.number*track.laneWidth];line(Math.cos(a)*radius[0],-track.halfStraight+Math.sin(a)*radius[0],Math.cos(a)*radius[1],-track.halfStraight+Math.sin(a)*radius[1],.09,.17)}
+ for(const lane of SPRINT_LANES){const r=inner+lane.offset,a=Math.PI+(lane.number-1)*2*Math.PI*track.laneWidth/r;const radius=[inner+(lane.number-1)*track.laneWidth,inner+lane.number*track.laneWidth];for(const [p,q]of outsideSprintSegments([Math.cos(a)*radius[0],-track.halfStraight+Math.sin(a)*radius[0]],[Math.cos(a)*radius[1],-track.halfStraight+Math.sin(a)*radius[1]]))line(p[0],p[1],q[0],q[1],.07,.17)}
 }
 export function addStadiumWings({edge,box,rod}){
  const c=STADIUM_PAINT;

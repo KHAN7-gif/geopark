@@ -12,3 +12,9 @@ test('both uncovered seating slabs join every lower-tier row and the middle circ
  const main=[],wings=[],args={edge:0,rod(){},quad(){},point:(...p)=>p};addStadiumGrandstand({...args,box:(...a)=>main.push(a)});addStadiumWings({...args,box:(...a)=>wings.push(a)});
  for(const wing of STADIUM_WINGS){const end=wing.centre<0?wing.centre+wing.length/2:wing.centre-wing.length/2;assert.ok(Math.abs(end)<52&&Math.abs(end)>51.8);const slabs=wings.filter(b=>b[0]==='#e1e1d2'&&b[3]===wing.centre);assert.equal(slabs.length,7);for(const slab of slabs){const row=main.find(b=>b[0]==='#d8d8ca'&&b[1]===slab[1]);assert.ok(row);assert.equal(slab[2],row[2]);assert.equal(slab[5],row[5])}assert.ok(wings.some(b=>b[1]===-19.7&&b[2]===1.825&&b[3]===wing.centre&&b[5]===3.65))}
 });
+test('sprint paint has clear numbers in all eight lanes at both ends and no curved lines through its corridor',async()=>{
+ const {outsideSprintSegments,SPRINT_LANES}=await import('../dist/stadium-track.mjs');const {addSprintDetails}=await import('../dist/stadium-details.mjs');const inner=track.radius,outer=inner+8*track.laneWidth,paint=[];
+ addSprintDetails({inner,outer,point:(...p)=>p,line(){},quad:(type,c,...p)=>{if(type==='markings')paint.push(p)}});
+ for(const z of [track.finish+3,track.start-3])for(const lane of SPRINT_LANES){const x=-inner-lane.offset;const glyph=paint.filter(p=>p.every(q=>Math.abs(q[0]-x)<=.44&&Math.abs(q[2]-z)<=1.16));assert.ok(glyph.length>5);assert.ok(glyph.flat().every(p=>p[1]>.17))}
+ const segments=outsideSprintSegments([-outer-2,0],[-inner+2,0]);assert.equal(segments.length,2);assert.ok(Math.abs(segments[0][1][0]+outer)<1e-8);assert.ok(Math.abs(segments[1][0][0]+inner)<1e-8);
+});
