@@ -1,5 +1,5 @@
-import {addVehicleLights} from './vehicle-lights.mjs?v=flatcity-20261129';
-import {journeyAt} from './travel-engine.mjs?v=flatcity-20261129';
+import {addVehicleLights} from './vehicle-lights.mjs?v=seacomplex-20261129';
+import {journeyAt} from './travel-engine.mjs?v=seacomplex-20261129';
 import * as THREE from './vendor/three.module.js';
 
 export function buildExplorerModel(mode='walk',avatar='rimba'){

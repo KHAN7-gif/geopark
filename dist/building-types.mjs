@@ -1,4 +1,4 @@
-import {isPerbadanan,PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=flatcity-20261129';
+import {isPerbadanan,PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=seacomplex-20261129';
 // Function comes from OSM tags, never an arbitrary colour / random category.
 export function buildingType(properties={}){
  if(isPerbadanan(properties))return 'perbadanan';

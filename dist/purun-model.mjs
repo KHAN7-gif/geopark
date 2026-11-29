@@ -1,6 +1,7 @@
-import {CLOCK_LAYOUT} from './clock-layout.mjs?v=flatcity-20261129';
+import {addSeaComplex} from './sea-complex-model.mjs?v=seacomplex-20261129';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=seacomplex-20261129';
 import * as THREE from './vendor/three.module.js';
-import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=flatcity-20261129';
+import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=seacomplex-20261129';
 // Photo-based food court; other details are architectural game illustrations
 // anchored inside the source OSM sites, rather than surveyed building outlines.
 export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){
@@ -47,11 +48,7 @@ box('#d4c4ad',0,.4,0,8,.8,8);box('#e5ddce',0,4,0,4.8,7,4.8);box('#f3eee1',0,8.1,
     for(const [a,r]of [[minutes*Math.PI/30,.75],[(hours+minutes/60)*Math.PI/6,.52]])triangle('metal','#253b43',at(-.045,0,2.38),at(.045,0,2.38),at(Math.sin(a)*r,Math.cos(a)*r,2.38));
    }for(const x of [-3,3])lamp(x,3,2.3);
   }else if(site.key==='sea'){
-   stats.purunSeaComplexes++;box('#e4dcd0',0,3.5,0,80,7,28);box('#e4dcd0',0,7.2,0,66,1.1,24);box('#438b9b',0,5.4,14.08,74,2.1,.12,'glass');box('#438b9b',0,5.4,-14.08,74,2.1,.12,'glass');
-   for(const side of [-1,1])for(let n=0;n<40;n++){const x=-42+n*2.1,x2=x+2.1,y=8+5*Math.sin((x+42)/84*Math.PI),y2=8+5*Math.sin((x2+42)/84*Math.PI);quad('roof',side<0?'#4b9c9b':'#36868d',point(x,y,0),point(x2,y2,0),point(x2,y2-1.5,side*18),point(x,y-1.5,side*18))}
-   // Bow tips and portholes echo the documented ship-inspired architecture.
-   for(const side of [-1,1]){triangle('body','#d4d6c8',point(side*40,.3,-14),point(side*40,.3,14),point(side*49,3,0));triangle('body','#d4d6c8',point(side*40,7,-14),point(side*40,7,14),point(side*49,7,0));for(const z of [-13,13])box('#f1ede0',side*35,4,z,.5,8,.5)}
-   for(const x of [-36,-24,-12,0,12,24,36]){solid('sphere','glass','#306b81',x,2.5,14.15,.85,.85,.1);lamp(x,-21,5)}
+   stats.purunSeaComplexes++;addSeaComplex({site,point,triangle,quad,solid,stats});
   }else{
    stats.purunBowlsArenas++;box('#2f865d',0,.1,0,44,.2,44);for(const z of [-23,23])box('#d5d9c6',0,.08,z,47,.16,1.2);for(const x of [-23,23])box('#d5d9c6',x,.08,0,1.2,.16,47);
    for(let n=0;n<8;n++){const x=-19.25+n*5.5;stats.purunRinks++;for(const z of [-21.7,21.7]){box('#f0e5bc',x,.18,z,.18,.2,.3);solid('sphere','body','#222e30',x+.55,.26,z*.55,.22,.22,.22)}solid('sphere','body','#f5f3dc',x,.21,10,.09,.09,.09)}
