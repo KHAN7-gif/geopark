@@ -1,7 +1,7 @@
-import {MARINE_DATA} from './marine-data.mjs?v=chimney-20261202';
-import {pathMetres,metres} from './marine-geometry.mjs?v=chimney-20261202';
-import {modeDuration} from './transport-shop.mjs?v=chimney-20261202';
-import {validateRoute,combineRouteLegs,normaliseRoadResponse,routeURL} from './travel-engine.mjs?v=chimney-20261202';
+import {MARINE_DATA} from './marine-data.mjs?v=chimney-20261202b';
+import {pathMetres,metres} from './marine-geometry.mjs?v=chimney-20261202b';
+import {modeDuration} from './transport-shop.mjs?v=chimney-20261202b';
+import {validateRoute,combineRouteLegs,normaliseRoadResponse,routeURL} from './travel-engine.mjs?v=chimney-20261202b';
 export {MARINE_DATA};
 const key=(a,b)=>[a,b].sort().join(':');
 function corridor(a,b,collection){const r=collection[key(a,b)];if(!r)throw Error('Corridor unavailable');return r.from===a?r.path:[...r.path].reverse()}

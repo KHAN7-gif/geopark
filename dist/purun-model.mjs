@@ -1,8 +1,8 @@
-import {addFoodCourtRoof} from './food-court-roof.mjs?v=chimney-20261202';
-import {addSeaComplex} from './sea-complex-model.mjs?v=chimney-20261202';
-import {CLOCK_LAYOUT} from './clock-layout.mjs?v=chimney-20261202';
+import {addFoodCourtRoof} from './food-court-roof.mjs?v=chimney-20261202b';
+import {addSeaComplex} from './sea-complex-model.mjs?v=chimney-20261202b';
+import {CLOCK_LAYOUT} from './clock-layout.mjs?v=chimney-20261202b';
 import * as THREE from './vendor/three.module.js';
-import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=chimney-20261202';
+import {PURUN_SITES,purunPoint,FOOD_SIZE,FOOD_WING} from './purun-layout.mjs?v=chimney-20261202b';
 // Photo-based food court; other details are architectural game illustrations
 // anchored inside the source OSM sites, rather than surveyed building outlines.
 export function buildPurunScene({local,heightAt=()=>0,radius=420}={}){
