@@ -1,4 +1,4 @@
-import {movementTimes,routeMileage,validateMileage,distanceTotals} from './mileage-engine.mjs?v=birdpark-life-20261202';
+import {movementTimes,routeMileage,validateMileage,distanceTotals} from './mileage-engine.mjs?v=birdpark-sign-20261202';
 export {distanceTotals};
 export const REWARD_INTERVAL_MS=300000,REWARD_XP=10;
 export function defaultRewards(){return{version:1,entries:{}}}

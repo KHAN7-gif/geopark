@@ -1,3 +1,3 @@
-import {chimneyBasic} from './chimney-layout.mjs?v=birdpark-life-20261202';
+import {chimneyBasic} from './chimney-layout.mjs?v=birdpark-sign-20261202';
 export function addChimneyLayers(map){map.addSource('chimney-tower',{type:'geojson',data:chimneyBasic(),attribution:'Chimney location © OpenStreetMap contributors (ODbL); architectural details follow photo references'});map.addLayer({id:'chimney-tower-basic',type:'fill-extrusion',source:'chimney-tower',minzoom:12,paint:{'fill-extrusion-color':['get','colour'],'fill-extrusion-base':['get','base'],'fill-extrusion-height':['get','height'],'fill-extrusion-opacity':1}})}
 export function paintChimney(map,look){if(map.getLayer('chimney-tower-basic'))map.setPaintProperty?.('chimney-tower-basic','fill-extrusion-color',['get',look==='night'?'night':'colour'])}
