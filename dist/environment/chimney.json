@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "source": "https://api.openstreetmap.org/api/0.6/node/317159844",
+  "retrieved": "2026-12-02",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm": "node/317159844",
+        "osmVersion": 2,
+        "osmTimestamp": "2008-12-11T00:25:14Z",
+        "tags": {
+          "historic": "monument",
+          "name": "The Chimney",
+          "tourism": "attraction"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.2488915,
+          5.3806645
+        ]
+      }
+    }
+  ]
+}

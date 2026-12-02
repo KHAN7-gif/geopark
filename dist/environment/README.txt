@@ -14,3 +14,11 @@ and lane fittings are architectural game illustrations based on supplied photos;
 their dimensions are illustrative. Pool visuals do not represent operating status.
 Only Victoria town and the mapped inland sports campus receive the bounded,
 zero-metre terrain correction; the transition outside each region spans 180 m.
+
+chimney.json: OpenStreetMap monument node 317159844, retrieved 2026-12-02.
+The node version, timestamp and original tags are retained. chimney-layout.mjs
+embeds the same snapshot for immediate rendering. The 32.5 m tower height follows
+Jabatan Muzium Malaysia (https://www.jmm.gov.my/ms/content/muzium-chimney-0).
+Brick texture is procedural; base dimensions, arches, bands and crown are
+architectural game illustrations based on supplied photographs. The monument
+retains the surrounding rural terrain and is separate from the C3 museum mission.

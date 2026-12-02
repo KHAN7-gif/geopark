@@ -1,3 +1,4 @@
+import {CHIMNEY_PLACE} from '../dist/chimney-layout.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createJourney3D,routeFeature,TERRAIN_TILES} from '../dist/journey-3d.mjs';
@@ -54,6 +55,7 @@ test('3D view preserves route coordinates, destination pins and teardown',async(
     }
     view.focusPlace([115.24334281764924,5.277003319599451],19.1);assert.equal(map.camera.zoom,19.1);assert.deepEqual(map.sources.route.data,routeFeature(path));
     view.focusPlace([115.2548312,5.2757129],18.6,{bearing:174.5,pitch:62});assert.equal(map.camera.bearing,174.5);assert.deepEqual(map.sources.route.data,routeFeature(path));
+    const chimney=CHIMNEY_PLACE;view.focusPlace(chimney.geometry.coordinates,chimney.properties.viewZoom,{bearing:chimney.properties.viewBearing,pitch:chimney.properties.viewPitch});assert.deepEqual(map.camera.center,chimney.geometry.coordinates);assert.ok(map.layers['chimney-tower-basic']);assert.equal(Math.max(...map.sources['chimney-tower'].data.features.map(f=>f.properties.height)),32.5);const chimneyView=map.camera;view.sync(state);assert.equal(map.camera,chimneyView);assert.deepEqual(map.sources.route.data,routeFeature(path));
     view.previewCity();assert.equal(map.camera.pitch,75);assert.equal(map.camera.zoom,19.6);assert.deepEqual(map.sources.route.data,routeFeature(path));
     view.previewVillage();assert.equal(map.camera.pitch,62);assert.equal(map.camera.zoom,18.7);assert.deepEqual(map.camera.center,[115.246,5.284]);assert.deepEqual(map.sources.route.data,routeFeature(path));
     const before=interactions;controlEvents.get('pointerdown')({target:{closest:()=>null}});assert.equal(interactions,before);

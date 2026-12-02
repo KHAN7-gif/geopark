@@ -1,26 +1,28 @@
-import {buildSportsScene} from './sports-model.mjs?v=foodroof-20261129';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=foodroof-20261129';
-import {buildPurunScene} from './purun-model.mjs?v=foodroof-20261129';
-import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=foodroof-20261129';
-import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=foodroof-20261129';
-import {cityTexture,surfaceUV} from './city-materials.mjs?v=foodroof-20261129';
-import {addPerbadananFacades} from './perbadanan-model.mjs?v=foodroof-20261129';
-import {addMerdekaRoundabout} from './merdeka-model.mjs?v=foodroof-20261129';
-import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=foodroof-20261129';
-import {addMarlinMonument} from './marlin-model.mjs?v=foodroof-20261129';
-import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=foodroof-20261129';
-import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=foodroof-20261129';
-import {addDataranStructures} from './dataran-model.mjs?v=foodroof-20261129';
-import {TOWN_DATA} from './environment/town-data.mjs?v=foodroof-20261129';
-import {plazaCentre} from './town-scene.mjs?v=foodroof-20261129';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=foodroof-20261129';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=chimney-20261202';
+import {buildChimneyModel} from './chimney-model.mjs?v=chimney-20261202';
+import {buildSportsScene} from './sports-model.mjs?v=chimney-20261202';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=chimney-20261202';
+import {buildPurunScene} from './purun-model.mjs?v=chimney-20261202';
+import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=chimney-20261202';
+import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=chimney-20261202';
+import {cityTexture,surfaceUV} from './city-materials.mjs?v=chimney-20261202';
+import {addPerbadananFacades} from './perbadanan-model.mjs?v=chimney-20261202';
+import {addMerdekaRoundabout} from './merdeka-model.mjs?v=chimney-20261202';
+import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=chimney-20261202';
+import {addMarlinMonument} from './marlin-model.mjs?v=chimney-20261202';
+import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=chimney-20261202';
+import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=chimney-20261202';
+import {addDataranStructures} from './dataran-model.mjs?v=chimney-20261202';
+import {TOWN_DATA} from './environment/town-data.mjs?v=chimney-20261202';
+import {plazaCentre} from './town-scene.mjs?v=chimney-20261202';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=chimney-20261202';
 import * as THREE from './vendor/three.module.js';
-import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=foodroof-20261129';
-import {landAt} from './marine-geometry.mjs?v=foodroof-20261129';
+import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=chimney-20261202';
+import {landAt} from './marine-geometry.mjs?v=chimney-20261202';
 const SY=111320;
 export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildingLimit=80,treeLimit=100,roads=null}={}){
  const sx=SY*Math.cos(anchor[1]*Math.PI/180),local=p=>[(p[0]-anchor[0])*sx,(anchor[1]-p[1])*SY],world=p=>[anchor[0]+p[0]/sx,anchor[1]-p[1]/SY];
- let annur=null,purun=null,sports=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
+ let annur=null,purun=null,sports=null,chimney=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
  const batch=colour=>{if(!batches.has(colour))batches.set(colour,[]);return batches.get(colour)};
  const triangle=(colour,a,b,c)=>batch(colour).push(...a,...b,...c);
  const quad=(colour,a,b,c,d)=>{triangle(colour,a,b,c);triangle(colour,a,c,d)};
@@ -63,7 +65,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
 
   }
  }
- function tree(point,variant,illustrative=false){if(!dataranTreeAllowed(point)||!marlinTreeAllowed(point)||!merdekaTreeAllowed(point)||!sportsTreeAllowed(point))return;const [x,z]=local(point),g=heightAt(point)||0,h=variant.height,colour=variant.colour;
+ function tree(point,variant,illustrative=false){if(!dataranTreeAllowed(point)||!marlinTreeAllowed(point)||!merdekaTreeAllowed(point)||!sportsTreeAllowed(point)||!chimneyTreeAllowed(point))return;const [x,z]=local(point),g=heightAt(point)||0,h=variant.height,colour=variant.colour;
   if(variant.type==='palm'){
    solid(geometries.palmTrunk,'#997146',[x,g+h/2,z],[1,h,1]);
    for(let n=0;n<7;n++){const angle=n*Math.PI*2/7+(variant.seed%10)*.1,dir=[Math.cos(angle),Math.sin(angle)],side=[-dir[1],dir[0]],at=(r,w,y)=>[x+dir[0]*r+side[0]*w,g+h+y,z+dir[1]*r+side[1]*w];quad(colour,at(0,.1,0),at(2.2,.6,.5),at(4.3,0,-.8),at(2.2,-.6,.5))}
@@ -73,7 +75,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
   }
   stats.trees++;if(illustrative)stats.illustrativeRoadTrees++;
  }
- const trees=data.features.filter(f=>f.properties.kind==='canopy').map(f=>({f,p:treeCentre(f)})).map(o=>({...o,d:Math.hypot(...local(o.p))})).filter(o=>o.d<radius&&dataranTreeAllowed(o.p)&&marlinTreeAllowed(o.p)&&merdekaTreeAllowed(o.p)&&sportsTreeAllowed(o.p)).sort((a,b)=>a.d-b.d);
+ const trees=data.features.filter(f=>f.properties.kind==='canopy').map(f=>({f,p:treeCentre(f)})).map(o=>({...o,d:Math.hypot(...local(o.p))})).filter(o=>o.d<radius&&dataranTreeAllowed(o.p)&&marlinTreeAllowed(o.p)&&merdekaTreeAllowed(o.p)&&sportsTreeAllowed(o.p)&&chimneyTreeAllowed(o.p)).sort((a,b)=>a.d-b.d);
  for(const {f,p}of trees.slice(0,treeLimit))tree(p,treeVariant(f));
  // Additional palms are game scenery, restricted to mapped land and clear of
  // mapped building footprints / road surfaces. They are not surveyed trees.
@@ -101,6 +103,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  if(marlinDistance(anchor)<radius)addMarlinMonument({local,heightAt,triangle,quad,stats});
  const mosque=data.features.find(f=>f.properties.osm===ANNUR_OSM);if(mosque&&Math.hypot(...local(ANNUR_PLACE.geometry.coordinates))<radius){annur=buildAnnurModel(mosque,{local,heightAt});root.add(annur.root);Object.assign(stats,annur.stats)}
  sports=buildSportsScene({local,heightAt,radius});if(sports.root.children.length){root.add(sports.root);Object.assign(stats,sports.stats)}
+ chimney=buildChimneyModel({local,heightAt,radius});if(chimney.stats.chimneyTowers){root.add(chimney.root);Object.assign(stats,chimney.stats)}
  purun=buildPurunScene({local,heightAt,radius});if(purun.stats.purunSiteIds.length){root.add(purun.root);Object.assign(stats,purun.stats)}
  const roofTexture=cityTexture('roof'),wallTexture=cityTexture('plaster');
  // Vertex colours combine hundreds of architectural colours into three draw
@@ -110,5 +113,5 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  for(const [type,{positions,colours}]of surfaces){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(surfaceUV(positions),2));geometry.computeVertexNormals();const material=new THREE.MeshLambertMaterial({vertexColors:true,map:type==='roof'?roofTexture:type==='wall'?wallTexture:null,side:THREE.DoubleSide,flatShading:true}),mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;root.add(mesh)}
  stats.drawCalls=surfaces.size;
  for(const geometry of Object.values(geometries))geometry.dispose();
- return {root,stats,setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
+ return {root,stats,setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
 }
