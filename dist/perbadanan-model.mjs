@@ -1,6 +1,6 @@
-import {addPerbadananSign} from './perbadanan-sign.mjs?v=perbadanan-facades-20261202';
+import {addPerbadananSign} from './perbadanan-sign.mjs?v=foodcourt-align-20261202';
 import * as THREE from './vendor/three.module.js';
-import {PERBADANAN_TOWER as tower,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=perbadanan-facades-20261202';
+import {PERBADANAN_TOWER as tower,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=foodcourt-align-20261202';
 export function buildPerbadananModel({ring,center,ground=0}){
  const root=new THREE.Group();root.name='menara-perbadanan';const stats={perbadananTowers:1,perbadananFloors:tower.floors,perbadananGlassBands:0,perbadananBandsByFloor:Array(tower.floors).fill(0),perbadananBlankFacades:1,perbadananOfficeFloor:9,perbadananDesks:0,perbadananMeetingSeats:6},batches=new Map();let part='lower',emblem=null;
  const area=ring.reduce((sum,a,i)=>{const b=ring[(i+1)%ring.length];return sum+a[0]*b[1]-b[0]*a[1]},0),sign=area>=0?1:-1,height=tower.floors*tower.storeyHeight,top=ground+height,ninth=(PERBADANAN_OFFICE_FLOOR-1)*tower.storeyHeight;

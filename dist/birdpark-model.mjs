@@ -1,6 +1,6 @@
-import {buildBirdparkLife} from './birdpark-life.mjs?v=perbadanan-facades-20261202';
+import {buildBirdparkLife} from './birdpark-life.mjs?v=foodcourt-align-20261202';
 import * as THREE from './vendor/three.module.js';
-import {BIRDPARK,BIRDPARK_PLACE,BIRDPARK_TUNNELS,birdparkPoint,birdparkTreeAllowed,birdparkContains} from './birdpark-layout.mjs?v=perbadanan-facades-20261202';
+import {BIRDPARK,BIRDPARK_PLACE,BIRDPARK_TUNNELS,birdparkPoint,birdparkTreeAllowed,birdparkContains} from './birdpark-layout.mjs?v=foodcourt-align-20261202';
 const LETTERS={A:['01110','10001','10001','11111','10001','10001','10001'],B:['11110','10001','10001','11110','10001','10001','11110'],G:['01111','10000','10000','10111','10001','10001','01111'],L:['10000','10000','10000','10000','10000','10000','11111'],M:['10001','11011','10101','10101','10001','10001','10001'],N:['10001','11001','10101','10011','10001','10001','10001'],R:['11110','10001','10001','11110','10100','10010','10001'],T:['11111','00100','00100','00100','00100','00100','00100'],U:['10001','10001','10001','10001','10001','10001','01110']};
 export function buildBirdparkModel({local,heightAt=()=>0,radius=420}={}){
  const root=new THREE.Group();root.name='labuan-birdpark';const stats={birdParks:0,birdAviaries:0,birdTunnels:0,birdGateTowers:0,birdGazebos:0,birdFigures:0},origin=local(BIRDPARK_PLACE.geometry.coordinates);if(Math.hypot(...origin)>radius)return {root,stats,setMood(){},dispose(){root.clear()}};

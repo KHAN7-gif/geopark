@@ -1,29 +1,29 @@
-import {PERBADANAN_TOWER,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=perbadanan-facades-20261202';
-import {addBirdparkLayers,paintBirdpark} from './birdpark-map.mjs?v=perbadanan-facades-20261202';
-import {birdparkWalkingData} from './birdpark-layout.mjs?v=perbadanan-facades-20261202';
-import {addChimneyLayers,paintChimney} from './chimney-map.mjs?v=perbadanan-facades-20261202';
-import {chimneyWalkingData} from './chimney-layout.mjs?v=perbadanan-facades-20261202';
-import {addSportsLayers,paintSports} from './sports-map.mjs?v=perbadanan-facades-20261202';
-import {sportsWalkingData} from './sports-layout.mjs?v=perbadanan-facades-20261202';
-import {registerCityTerrain} from './city-terrain.mjs?v=perbadanan-facades-20261202';
-import {addPurunLayers,paintPurun} from './purun-map.mjs?v=perbadanan-facades-20261202';
-import {addMarinaLayers,setMarinaQuality} from './marina-map.mjs?v=perbadanan-facades-20261202';
-import {createAmbientMap} from './ambient-scene.mjs?v=perbadanan-facades-20261202';
-import {captureMapPhoto} from './game-camera.mjs?v=perbadanan-facades-20261202';
-import {createTownInteractions} from './town-interactions.mjs?v=perbadanan-facades-20261202';
-import {createWalkingWorld,walkingSpawn,walkStep} from './free-roam.mjs?v=perbadanan-facades-20261202';
-import {TOWN_PLACES} from './town-scene.mjs?v=perbadanan-facades-20261202';
-import {addGameWorld,paintGameWorld} from './game-world.mjs?v=perbadanan-facades-20261202';
-import {viewerPreferences,applyViewerLayers} from './map-viewer.mjs?v=perbadanan-facades-20261202';
-import {MARINE_DATA} from './marine-data.mjs?v=perbadanan-facades-20261202';
-import {jettyFeatures} from './jetty-scene.mjs?v=perbadanan-facades-20261202';
-import {applyWeatherScene} from './weather-scene.mjs?v=perbadanan-facades-20261202';
-import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=perbadanan-facades-20261202';
-import {createCameraDirector} from './camera-director.mjs?v=perbadanan-facades-20261202';
-import {SCENE_LOOKS,applySceneLook,missionBeacons,addCoastalScenery} from './scenery.mjs?v=perbadanan-facades-20261202';
-import {navigationHUD} from './navigation-hud.mjs?v=perbadanan-facades-20261202';
-import {paintDepthShadows} from './depth-scene.mjs?v=perbadanan-facades-20261202';
-import {addSurroundingLayers,setSurroundingsVisible} from './surroundings.mjs?v=perbadanan-facades-20261202';
+import {PERBADANAN_TOWER,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=foodcourt-align-20261202';
+import {addBirdparkLayers,paintBirdpark} from './birdpark-map.mjs?v=foodcourt-align-20261202';
+import {birdparkWalkingData} from './birdpark-layout.mjs?v=foodcourt-align-20261202';
+import {addChimneyLayers,paintChimney} from './chimney-map.mjs?v=foodcourt-align-20261202';
+import {chimneyWalkingData} from './chimney-layout.mjs?v=foodcourt-align-20261202';
+import {addSportsLayers,paintSports} from './sports-map.mjs?v=foodcourt-align-20261202';
+import {sportsWalkingData} from './sports-layout.mjs?v=foodcourt-align-20261202';
+import {registerCityTerrain} from './city-terrain.mjs?v=foodcourt-align-20261202';
+import {addPurunLayers,paintPurun} from './purun-map.mjs?v=foodcourt-align-20261202';
+import {addMarinaLayers,setMarinaQuality} from './marina-map.mjs?v=foodcourt-align-20261202';
+import {createAmbientMap} from './ambient-scene.mjs?v=foodcourt-align-20261202';
+import {captureMapPhoto} from './game-camera.mjs?v=foodcourt-align-20261202';
+import {createTownInteractions} from './town-interactions.mjs?v=foodcourt-align-20261202';
+import {createWalkingWorld,walkingSpawn,walkStep} from './free-roam.mjs?v=foodcourt-align-20261202';
+import {TOWN_PLACES} from './town-scene.mjs?v=foodcourt-align-20261202';
+import {addGameWorld,paintGameWorld} from './game-world.mjs?v=foodcourt-align-20261202';
+import {viewerPreferences,applyViewerLayers} from './map-viewer.mjs?v=foodcourt-align-20261202';
+import {MARINE_DATA} from './marine-data.mjs?v=foodcourt-align-20261202';
+import {jettyFeatures} from './jetty-scene.mjs?v=foodcourt-align-20261202';
+import {applyWeatherScene} from './weather-scene.mjs?v=foodcourt-align-20261202';
+import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=foodcourt-align-20261202';
+import {createCameraDirector} from './camera-director.mjs?v=foodcourt-align-20261202';
+import {SCENE_LOOKS,applySceneLook,missionBeacons,addCoastalScenery} from './scenery.mjs?v=foodcourt-align-20261202';
+import {navigationHUD} from './navigation-hud.mjs?v=foodcourt-align-20261202';
+import {paintDepthShadows} from './depth-scene.mjs?v=foodcourt-align-20261202';
+import {addSurroundingLayers,setSurroundingsVisible} from './surroundings.mjs?v=foodcourt-align-20261202';
 // All geographic data uses WGS84 coordinates. No invented coastlines or roads.
 export const TERRAIN_TILES='https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
 export const BASEMAP_TILES='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -160,12 +160,12 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   }
   async function ensureVillage(){
     if(village){applyVillageState();return}if(villageLoading||!environmentData||!roadData||basemapId!=='game'||destroyed)return;villageLoading=true;
-    try{const {createVillageLayer}=await import('./village-layer.mjs?v=perbadanan-facades-20261202');if(destroyed)return;village=createVillageLayer(gl,{data:environmentData,roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>{villageFailed=true;applyVillageState();onNotice('Perincian kampung tidak tersedia. Bangunan asas dan peta dikekalkan.')}});map.addLayer(village.layer);applyVillageState()}
+    try{const {createVillageLayer}=await import('./village-layer.mjs?v=foodcourt-align-20261202');if(destroyed)return;village=createVillageLayer(gl,{data:environmentData,roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>{villageFailed=true;applyVillageState();onNotice('Perincian kampung tidak tersedia. Bangunan asas dan peta dikekalkan.')}});map.addLayer(village.layer);applyVillageState()}
     catch{villageFailed=true;onNotice('Bangunan asas digunakan pada peranti ini.')}
   }
-  async function ensureTownLife(){if(townLife||townLifeLoading||!roadData||destroyed)return;townLifeLoading=true;try{const {createTownLifeLayer}=await import('./town-life-layer.mjs?v=perbadanan-facades-20261202');if(destroyed)return;townLife=createTownLifeLayer(gl,{roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>onNotice('Suasana bandar tidak tersedia pada peranti ini. Peta dan joystick kekal tersedia.')});map.addLayer(townLife.layer);townLife.setMood(lookId);applyVillageState()}catch{if(!destroyed)onNotice('Suasana bandar belum dimuatkan. Peta dan joystick kekal tersedia.')}}
+  async function ensureTownLife(){if(townLife||townLifeLoading||!roadData||destroyed)return;townLifeLoading=true;try{const {createTownLifeLayer}=await import('./town-life-layer.mjs?v=foodcourt-align-20261202');if(destroyed)return;townLife=createTownLifeLayer(gl,{roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>onNotice('Suasana bandar tidak tersedia pada peranti ini. Peta dan joystick kekal tersedia.')});map.addLayer(townLife.layer);townLife.setMood(lookId);applyVillageState()}catch{if(!destroyed)onNotice('Suasana bandar belum dimuatkan. Peta dan joystick kekal tersedia.')}}
   async function loadExplorer(){
-    try{const {createExplorerLayer}=await import('./explorer-model.mjs?v=perbadanan-facades-20261202');if(destroyed)return;
+    try{const {createExplorerLayer}=await import('./explorer-model.mjs?v=foodcourt-align-20261202');if(destroyed)return;
       explorer=createExplorerLayer(gl,{reducedMotion,onFailure:()=>{element.classList.remove('has-explorer-model');onNotice('Model penjelajah tidak tersedia. Penanda avatar digunakan.') }});
       map.addLayer(explorer.layer);explorer.setMood?.(lookId);explorer.setFrameRate?.(graphics.fps);element.classList.add('has-explorer-model');if(pending)sync(pending);if(roaming)paintRoaming(true);reportViewport();
     }catch{if(!destroyed){explorer=null;element.classList.remove('has-explorer-model');onNotice('Penanda avatar digunakan pada peranti ini.')}}

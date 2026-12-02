@@ -1,6 +1,6 @@
-// Three pointed leaf roofs arranged around one corner, interpreted from the
-// supplied aerial photograph. The central courtyard stays open.
-export const FOOD_LEAVES=[{x:-30,z:-30,angle:-Math.PI/4,half:22},{x:-33,z:-3,angle:-Math.PI/2,half:19},{x:-3,z:-33,angle:0,half:19}];
+// Three pointed leaf roofs arranged at the northwest corner and on the north / west wings,
+// aligned to the supplied site diagrams and aerial reference. The central courtyard stays open.
+export const FOOD_LEAVES=[{x:-27,z:-27,angle:-Math.PI/4,half:22},{x:-33,z:10,angle:-Math.PI/2,half:19},{x:10,z:-33,angle:0,half:19}];
 export function addFoodCourtRoof({size,wing,point,quad,box,stats}){
  const outer=size/2+.6,inner=size/2-wing-.6,ridge=(size-wing)/2;
  for(const z of [-1,1])box('#e7dfc8',0,3,z*(size-wing)/2,size,6,wing);

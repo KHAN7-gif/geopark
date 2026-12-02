@@ -1,6 +1,6 @@
-import {birdparkOpenAt} from './birdpark-hours.mjs?v=perbadanan-facades-20261202';
+import {birdparkOpenAt} from './birdpark-hours.mjs?v=foodcourt-align-20261202';
 import * as THREE from './vendor/three.module.js';
-import {BIRDPARK,birdparkPoint} from './birdpark-layout.mjs?v=perbadanan-facades-20261202';
+import {BIRDPARK,birdparkPoint} from './birdpark-layout.mjs?v=foodcourt-align-20261202';
 const path=[[-3.3,4],[-3.3,10],[0,10],[0,32],[44,32],[0,32],[0,10],[-3.3,10]];
 function pathPose(distance){const lengths=path.map((a,i)=>Math.hypot(path[(i+1)%path.length][0]-a[0],path[(i+1)%path.length][1]-a[1])),total=lengths.reduce((a,b)=>a+b,0);let d=((distance%total)+total)%total;for(let i=0;i<path.length;i++){if(d<=lengths[i]){const a=path[i],b=path[(i+1)%path.length],t=d/lengths[i];return {x:a[0]+(b[0]-a[0])*t,z:a[1]+(b[1]-a[1])*t,yaw:Math.atan2(a[0]-b[0],a[1]-b[1])}}d-=lengths[i]}return {x:0,z:10,yaw:0}}
 export const BIRDPARK_ACTORS=[

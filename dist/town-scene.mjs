@@ -1,14 +1,14 @@
-import {BIRDPARK_PLACE} from './birdpark-layout.mjs?v=perbadanan-facades-20261202';
-import {CHIMNEY_PLACE} from './chimney-layout.mjs?v=perbadanan-facades-20261202';
-import {MARINE_CANOPY_PLACE} from './sea-complex-layout.mjs?v=perbadanan-facades-20261202';
-import {SPORTS_PLACES} from './sports-layout.mjs?v=perbadanan-facades-20261202';
-import {PURUN_PLACES} from './purun-layout.mjs?v=perbadanan-facades-20261202';
-import {ANNUR_PLACE} from './annur-layout.mjs?v=perbadanan-facades-20261202';
-import {PERBADANAN_PLACE} from './perbadanan-layout.mjs?v=perbadanan-facades-20261202';
-import {MERDEKA_PLACE} from './merdeka-layout.mjs?v=perbadanan-facades-20261202';
-import {MARLIN_PLACE} from './marlin-layout.mjs?v=perbadanan-facades-20261202';
-import {dataranForecourt} from './dataran-layout.mjs?v=perbadanan-facades-20261202';
-import {TOWN_DATA} from './environment/town-data.mjs?v=perbadanan-facades-20261202';
+import {BIRDPARK_PLACE} from './birdpark-layout.mjs?v=foodcourt-align-20261202';
+import {CHIMNEY_PLACE} from './chimney-layout.mjs?v=foodcourt-align-20261202';
+import {MARINE_CANOPY_PLACE} from './sea-complex-layout.mjs?v=foodcourt-align-20261202';
+import {SPORTS_PLACES} from './sports-layout.mjs?v=foodcourt-align-20261202';
+import {PURUN_PLACES} from './purun-layout.mjs?v=foodcourt-align-20261202';
+import {ANNUR_PLACE} from './annur-layout.mjs?v=foodcourt-align-20261202';
+import {PERBADANAN_PLACE} from './perbadanan-layout.mjs?v=foodcourt-align-20261202';
+import {MERDEKA_PLACE} from './merdeka-layout.mjs?v=foodcourt-align-20261202';
+import {MARLIN_PLACE} from './marlin-layout.mjs?v=foodcourt-align-20261202';
+import {dataranForecourt} from './dataran-layout.mjs?v=foodcourt-align-20261202';
+import {TOWN_DATA} from './environment/town-data.mjs?v=foodcourt-align-20261202';
 export const TOWN_LAYERS=['town-square-grass','town-square-path','town-square-plinth'];
 export const TOWN_PLACES=[...TOWN_DATA.features.filter(f=>f.geometry.type==='Point'),MARLIN_PLACE,MERDEKA_PLACE,PERBADANAN_PLACE,ANNUR_PLACE,...PURUN_PLACES,...SPORTS_PLACES,MARINE_CANOPY_PLACE,CHIMNEY_PLACE,BIRDPARK_PLACE];
 export function plazaCentre(ring){const p=ring.slice(0,-1);return p.reduce((sum,q)=>[sum[0]+q[0]/p.length,sum[1]+q[1]/p.length],[0,0])}

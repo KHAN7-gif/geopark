@@ -50,3 +50,7 @@ The referenced tower side facades have been swapped: the former plain southeast
 side is glazed and the opposite northwest side is plain. The entrance name now
 uses bevelled extruded DejaVu lettering and the original Perbadanan Labuan emblem
 on a raised oval plaque; see ../branding/README.txt for source and attribution.
+Medan Selera orientation: the food-court artwork uses southward local x and
+eastward local z. Its three pointed roofs occupy the northwest corner, north wing
+and west wing toward the parking area, as corrected from the supplied site views.
+The mapped site centre, OSM boundary and neighbouring landmarks are retained.
