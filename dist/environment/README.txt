@@ -46,3 +46,7 @@ desks, chairs, computers, meeting furniture and plants are an illustrative offic
 not a surveyed interior plan. At zoom 19.4 or above with the map centre inside the
 tower, upper floors are hidden for a cutaway and the camera aims at floor nine.
 Zooming out restores the full exterior and the ground-level camera target.
+The referenced tower side facades have been swapped: the former plain southeast
+side is glazed and the opposite northwest side is plain. The entrance name now
+uses bevelled extruded DejaVu lettering and the original Perbadanan Labuan emblem
+on a raised oval plaque; see ../branding/README.txt for source and attribution.

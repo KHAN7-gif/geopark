@@ -1,6 +1,6 @@
 // Earlier photo-based prototype retained for reference; the live campus uses sports-model.mjs.
-import {PADANG_LAYOUT as padang,POOL_LAYOUT as pool,LAKE_LAYOUT as lake,VENUES,venueOffset} from './venues-layout.mjs?v=perbadanan-office-20261202';
-import {addStadium} from './stadium-model.mjs?v=perbadanan-office-20261202';
+import {PADANG_LAYOUT as padang,POOL_LAYOUT as pool,LAKE_LAYOUT as lake,VENUES,venueOffset} from './venues-layout.mjs?v=perbadanan-facades-20261202';
+import {addStadium} from './stadium-model.mjs?v=perbadanan-facades-20261202';
 // Builds a venue from metre offsets around its centre. Surfaces are lifted above
 // the mapped road surfaces, which run through these compounds in the road data.
 const LIFT=1;
