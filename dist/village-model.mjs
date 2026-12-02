@@ -1,26 +1,26 @@
-import {buildBirdparkModel} from './birdpark-model.mjs?v=birdpark-20261202';
-import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=birdpark-20261202';
-import {chimneyTreeAllowed} from './chimney-layout.mjs?v=birdpark-20261202';
-import {buildChimneyModel} from './chimney-model.mjs?v=birdpark-20261202';
-import {buildSportsScene} from './sports-model.mjs?v=birdpark-20261202';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=birdpark-20261202';
-import {buildPurunScene} from './purun-model.mjs?v=birdpark-20261202';
-import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=birdpark-20261202';
-import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=birdpark-20261202';
-import {cityTexture,surfaceUV} from './city-materials.mjs?v=birdpark-20261202';
-import {addPerbadananFacades} from './perbadanan-model.mjs?v=birdpark-20261202';
-import {addMerdekaRoundabout} from './merdeka-model.mjs?v=birdpark-20261202';
-import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=birdpark-20261202';
-import {addMarlinMonument} from './marlin-model.mjs?v=birdpark-20261202';
-import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=birdpark-20261202';
-import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=birdpark-20261202';
-import {addDataranStructures} from './dataran-model.mjs?v=birdpark-20261202';
-import {TOWN_DATA} from './environment/town-data.mjs?v=birdpark-20261202';
-import {plazaCentre} from './town-scene.mjs?v=birdpark-20261202';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=birdpark-20261202';
+import {buildBirdparkModel} from './birdpark-model.mjs?v=birdpark-life-20261202';
+import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=birdpark-life-20261202';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=birdpark-life-20261202';
+import {buildChimneyModel} from './chimney-model.mjs?v=birdpark-life-20261202';
+import {buildSportsScene} from './sports-model.mjs?v=birdpark-life-20261202';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=birdpark-life-20261202';
+import {buildPurunScene} from './purun-model.mjs?v=birdpark-life-20261202';
+import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=birdpark-life-20261202';
+import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=birdpark-life-20261202';
+import {cityTexture,surfaceUV} from './city-materials.mjs?v=birdpark-life-20261202';
+import {addPerbadananFacades} from './perbadanan-model.mjs?v=birdpark-life-20261202';
+import {addMerdekaRoundabout} from './merdeka-model.mjs?v=birdpark-life-20261202';
+import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=birdpark-life-20261202';
+import {addMarlinMonument} from './marlin-model.mjs?v=birdpark-life-20261202';
+import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=birdpark-life-20261202';
+import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=birdpark-life-20261202';
+import {addDataranStructures} from './dataran-model.mjs?v=birdpark-life-20261202';
+import {TOWN_DATA} from './environment/town-data.mjs?v=birdpark-life-20261202';
+import {plazaCentre} from './town-scene.mjs?v=birdpark-life-20261202';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=birdpark-life-20261202';
 import * as THREE from './vendor/three.module.js';
-import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=birdpark-20261202';
-import {landAt} from './marine-geometry.mjs?v=birdpark-20261202';
+import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=birdpark-life-20261202';
+import {landAt} from './marine-geometry.mjs?v=birdpark-life-20261202';
 const SY=111320;
 export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildingLimit=80,treeLimit=100,roads=null}={}){
  const sx=SY*Math.cos(anchor[1]*Math.PI/180),local=p=>[(p[0]-anchor[0])*sx,(anchor[1]-p[1])*SY],world=p=>[anchor[0]+p[0]/sx,anchor[1]-p[1]/SY];
@@ -116,5 +116,5 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  for(const [type,{positions,colours}]of surfaces){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(surfaceUV(positions),2));geometry.computeVertexNormals();const material=new THREE.MeshLambertMaterial({vertexColors:true,map:type==='roof'?roofTexture:type==='wall'?wallTexture:null,side:THREE.DoubleSide,flatShading:true}),mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;root.add(mesh)}
  stats.drawCalls=surfaces.size;
  for(const geometry of Object.values(geometries))geometry.dispose();
- return {root,stats,setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
+ return {root,stats,animate(time){birdpark?.animate?.(time)},setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
 }

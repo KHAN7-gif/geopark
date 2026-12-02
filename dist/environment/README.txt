@@ -30,3 +30,6 @@ The three aviary domes, blue covered connectors, yellow entrance towers, red-roo
 hall, pond, pavilions and planted trees are photo-based game illustrations inside
 the park. Their internal positions and dimensions are illustrative, not surveyed.
 Source boundary and original environment data remain unchanged.
+Bird Park activity: parked vehicles, adults, children, entrance queues, swimming
+ducks and flying / perched birds are original animated game scenery. They do not
+represent live visitor numbers, parking occupancy or a surveyed animal inventory.

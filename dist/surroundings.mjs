@@ -1,6 +1,6 @@
-import {depthShadows} from './depth-scene.mjs?v=birdpark-20261202';
-import {decorateEnvironment} from './world-palette.mjs?v=birdpark-20261202';
-import {scenicDetails} from './scenery.mjs?v=birdpark-20261202';
+import {depthShadows} from './depth-scene.mjs?v=birdpark-life-20261202';
+import {decorateEnvironment} from './world-palette.mjs?v=birdpark-life-20261202';
+import {scenicDetails} from './scenery.mjs?v=birdpark-life-20261202';
 export const SURROUNDING_LAYERS=['birdpark-grounds','birdpark-buildings','birdpark-mesh-basic','chimney-tower-basic','sports-campus-ground','sports-campus-buildings','purun-waterfront-decks','purun-grounds','purun-buildings','game-building-shadows','labuan-green','labuan-buildings','labuan-trunks','labuan-canopies','labuan-roofs','labuan-crown-tops','labuan-palm-fronds','labuan-sea','labuan-shore','labuan-waves','labuan-mission-beacons'];
 export function addSurroundingLayers(map,data){
   map.addSource('labuan-surroundings',{type:'geojson',data:decorateEnvironment(data),attribution:'Environment © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)'});
