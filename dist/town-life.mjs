@@ -1,5 +1,5 @@
-import {DATARAN_RING} from './dataran-layout.mjs?v=chimney-20261202b';
-import {toXY,fromXY,landAt} from './marine-geometry.mjs?v=chimney-20261202b';
+import {DATARAN_RING} from './dataran-layout.mjs?v=birdpark-20261202';
+import {toXY,fromXY,landAt} from './marine-geometry.mjs?v=birdpark-20261202';
 const metres=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 const town=([lng,lat])=>lng>115.235&&lng<115.258&&lat>5.268&&lat<5.289;
 export const LIFE_LIMITS={eco:12,balanced:24,high:36};

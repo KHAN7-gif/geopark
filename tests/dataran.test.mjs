@@ -13,7 +13,7 @@ test('Dataran open field excludes automatic trees in basic and detailed renderer
  for(const [u,v]of [[60,-45],[112,-45],[170,-45],[100,-20],[100,-70]]){const p=dataranPoint(u,v);assert(insideDataran(p));assert.equal(dataranTreeAllowed(p),false)}
  const removed=environment.features.filter(f=>f.properties.kind==='canopy'&&!dataranTreeAllowed(treeCentre(f)));assert.equal(removed.length,29);
  for(const f of decorated.features.filter(f=>['canopy','trunk'].includes(f.properties.kind)))assert(dataranTreeAllowed(treeCentre(f)));
- const tops=details.features.filter(f=>f.properties.kind==='crown-top');assert.equal(tops.length,501);assert.equal(JSON.stringify(environment),before);
+ const tops=details.features.filter(f=>f.properties.kind==='crown-top');assert.equal(tops.length,decorated.features.filter(f=>f.properties.kind==='canopy').length);assert.equal(JSON.stringify(environment),before);
  assert.equal(dataranTreeAllowed([115.23,5.3]),true);
 });
 test('monument and flag are at the western end, grandstand is at the southern side, and no central plinth remains',()=>{

@@ -1,10 +1,11 @@
-import {chimneyTreeAllowed} from './chimney-layout.mjs?v=chimney-20261202b';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=chimney-20261202b';
-import {merdekaTreeAllowed} from './merdeka-layout.mjs?v=chimney-20261202b';
-import {marlinTreeAllowed} from './marlin-layout.mjs?v=chimney-20261202b';
-import {dataranTreeAllowed} from './dataran-layout.mjs?v=chimney-20261202b';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=chimney-20261202b';
-import {buildingPalette,treeVariant,treeCentre,shade} from './world-palette.mjs?v=chimney-20261202b';
+import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=birdpark-20261202';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=birdpark-20261202';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=birdpark-20261202';
+import {merdekaTreeAllowed} from './merdeka-layout.mjs?v=birdpark-20261202';
+import {marlinTreeAllowed} from './marlin-layout.mjs?v=birdpark-20261202';
+import {dataranTreeAllowed} from './dataran-layout.mjs?v=birdpark-20261202';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=birdpark-20261202';
+import {buildingPalette,treeVariant,treeCentre,shade} from './world-palette.mjs?v=birdpark-20261202';
 // Visual presets, not live weather or time of day.
 export const SCENE_LOOKS={
  day:{name:'Siang',sky:'#78bce8',horizon:'#e0eee1',fog:'#d4e4d3',light:'#fff4d6',intensity:.68,sun:[1.5,225,48],water:'#27c4be',shore:'#d4f6dd',green:'#789b55',brightness:1,saturation:.08},
@@ -36,7 +37,7 @@ export function scenicDetails(data){
   if(p.kind==='building'){
    const palette=buildingPalette(p.osm),style=buildingStyle(p),height=buildingHeight(p);palette.roof=style.roof||palette.roof;
    features.push({type:'Feature',properties:{kind:'roof',height:height+.55,base:height,roofColor:palette.roof,roofNightColor:shade(palette.roof,.82)},geometry:{type:'Polygon',coordinates:[insetRing(ring,.94)]}});
-  }else if(p.kind==='canopy'&&dataranTreeAllowed(treeCentre(feature))&&marlinTreeAllowed(treeCentre(feature))&&merdekaTreeAllowed(treeCentre(feature))&&sportsTreeAllowed(treeCentre(feature))&&chimneyTreeAllowed(treeCentre(feature))){
+  }else if(p.kind==='canopy'&&dataranTreeAllowed(treeCentre(feature))&&marlinTreeAllowed(treeCentre(feature))&&merdekaTreeAllowed(treeCentre(feature))&&sportsTreeAllowed(treeCentre(feature))&&chimneyTreeAllowed(treeCentre(feature))&&birdparkTreeAllowed(treeCentre(feature))){
    const tree=treeVariant(feature),height=tree.height;
    features.push({type:'Feature',properties:{kind:'crown-top',height:height+(tree.type==='dense'?1.8:.8),base:height-.5,colour:tree.colour,nightColor:shade(tree.colour,.8)},geometry:{type:'Polygon',coordinates:[insetRing(ring,tree.type==='palm'?.38:tree.type==='dense'?.55:.75)]}});
    if(tree.type==='palm'){

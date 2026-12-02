@@ -1,4 +1,4 @@
-import {MERDEKA_LAYOUT as layout} from './merdeka-layout.mjs?v=chimney-20261202b';
+import {MERDEKA_LAYOUT as layout} from './merdeka-layout.mjs?v=birdpark-20261202';
 // Original reference-based geometry: open lattice bowls, spotted columns and
 // a small central fountain. No measured-architecture claim is made.
 export function addMerdekaRoundabout({local,heightAt,triangle,quad,stats}){

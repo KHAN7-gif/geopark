@@ -22,3 +22,11 @@ Jabatan Muzium Malaysia (https://www.jmm.gov.my/ms/content/muzium-chimney-0).
 Brick texture is procedural; base dimensions, arches, bands and crown are
 architectural game illustrations based on supplied photographs. The monument
 retains the surrounding rural terrain and is separate from the C3 museum mission.
+
+birdpark.json: Labuan Bird Park boundary (way 28847516) and three mapped access /
+parking aisles from OpenStreetMap, retrieved 2026-12-02. Versions, timestamps and
+original tags are retained, and birdpark-layout.mjs embeds the identical snapshot.
+The three aviary domes, blue covered connectors, yellow entrance towers, red-roofed
+hall, pond, pavilions and planted trees are photo-based game illustrations inside
+the park. Their internal positions and dimensions are illustrative, not surveyed.
+Source boundary and original environment data remain unchanged.

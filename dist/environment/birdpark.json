@@ -1,0 +1,191 @@
+{
+  "type": "FeatureCollection",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "source": "https://api.openstreetmap.org/api/0.6/way/28847516/full",
+  "retrieved": "2026-12-02",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm": "way/28847516",
+        "osmVersion": 4,
+        "osmTimestamp": "2020-12-26T16:12:50Z",
+        "tags": {
+          "addr:city": "Wilayah Persekutuan Labuan",
+          "addr:housenumber": "Labuan Bird Park",
+          "addr:postcode": "87000",
+          "addr:street": "Jalan Tanjung Kubong",
+          "email": "labuanbirdpark@gmail.com",
+          "leisure": "park",
+          "name": "Labuan Bird Park",
+          "opening_hours": "Tu-Su 09:00-16:30 , Mo 14:00-14:30",
+          "phone": "+60 87-463 544",
+          "website": "https://www.facebook.com/Labuan-Bird-Park-1413559352215984/"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.2460793,
+              5.3818038
+            ],
+            [
+              115.2479376,
+              5.3813267
+            ],
+            [
+              115.2478244,
+              5.3805918
+            ],
+            [
+              115.247329,
+              5.3799507
+            ],
+            [
+              115.2462555,
+              5.3798095
+            ],
+            [
+              115.2458999,
+              5.3808081
+            ],
+            [
+              115.2460793,
+              5.3818038
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm": "way/738222796",
+        "osmVersion": 1,
+        "osmTimestamp": "2019-10-24T12:24:19Z",
+        "tags": {
+          "highway": "service",
+          "service": "parking_aisle"
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.2470378,
+            5.3816445
+          ],
+          [
+            115.2469685,
+            5.3813777
+          ],
+          [
+            115.2461866,
+            5.3815945
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm": "way/738222797",
+        "osmVersion": 2,
+        "osmTimestamp": "2019-11-15T01:34:56Z",
+        "tags": {
+          "highway": "service",
+          "service": "parking_aisle"
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.2470151,
+            5.3813379
+          ],
+          [
+            115.2474205,
+            5.381224
+          ],
+          [
+            115.2474377,
+            5.3812092
+          ],
+          [
+            115.2474461,
+            5.3811876
+          ],
+          [
+            115.2474205,
+            5.3811035
+          ],
+          [
+            115.2473996,
+            5.3810892
+          ],
+          [
+            115.2473735,
+            5.3810843
+          ],
+          [
+            115.2469985,
+            5.381203
+          ],
+          [
+            115.2469755,
+            5.3812204
+          ],
+          [
+            115.2469629,
+            5.3812439
+          ],
+          [
+            115.2469622,
+            5.3812616
+          ],
+          [
+            115.2469785,
+            5.3813236
+          ],
+          [
+            115.246996,
+            5.3813349
+          ],
+          [
+            115.2470151,
+            5.3813379
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm": "way/738222798",
+        "osmVersion": 1,
+        "osmTimestamp": "2019-10-24T12:24:19Z",
+        "tags": {
+          "highway": "service",
+          "service": "parking_aisle"
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.2469685,
+            5.3813777
+          ],
+          [
+            115.246996,
+            5.3813349
+          ]
+        ]
+      }
+    }
+  ]
+}
