@@ -1,7 +1,7 @@
-import {MARINE_DATA} from './marine-data.mjs?v=foodcourt-align-20261202';
-import {pathMetres,metres} from './marine-geometry.mjs?v=foodcourt-align-20261202';
-import {modeDuration} from './transport-shop.mjs?v=foodcourt-align-20261202';
-import {validateRoute,combineRouteLegs,normaliseRoadResponse,routeURL} from './travel-engine.mjs?v=foodcourt-align-20261202';
+import {MARINE_DATA} from './marine-data.mjs?v=metmalaysia-20261202';
+import {pathMetres,metres} from './marine-geometry.mjs?v=metmalaysia-20261202';
+import {modeDuration} from './transport-shop.mjs?v=metmalaysia-20261202';
+import {validateRoute,combineRouteLegs,normaliseRoadResponse,routeURL} from './travel-engine.mjs?v=metmalaysia-20261202';
 export {MARINE_DATA};
 const key=(a,b)=>[a,b].sort().join(':');
 function corridor(a,b,collection){const r=collection[key(a,b)];if(!r)throw Error('Corridor unavailable');return r.from===a?r.path:[...r.path].reverse()}

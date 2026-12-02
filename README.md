@@ -95,6 +95,8 @@ Penukar snapshot: `python3 scripts/prepare-environment.py /path/to/overpass.json
 
 ## Kemas kini cuaca
 
+Ramalan rasmi 7 hari MET Malaysia dibaca daripada `https://api.data.gov.my/weather/forecast?contains=St503@location__location_id&limit=14` untuk WP Labuan (`St503`). API menyokong CORS dan tidak memerlukan kunci. Menu cuaca memaparkan tarikh, ramalan pagi / petang / malam serta suhu minimum–maksimum; ramalan tidak dianggap sebagai pemerhatian cuaca semasa atau digunakan untuk mendakwa hujan sedang berlaku. Semakan automatik setiap jam, butang kemas kini manual dan cache setempat maksimum 24 jam disediakan. Tarikh tamat ditapis mengikut UTC+08:00, dan masa pengambilan cache tidak diperbaharui ketika luar talian. Sumber: [dokumentasi data.gov.my](https://developer.data.gov.my/realtime-api/weather), MET Malaysia, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pautan `?view=weather` membuka panel cuaca terus.
+
 `.github/workflows/weather.yml` mengambil laporan WBKL setiap 15 minit (jadual GitHub boleh lewat) dan menerbitkan `weather.json` pada cabang berasingan `weather-data`. Kod aplikasi serta rekod pemain tidak diubah. Klien membaca snapshot itu dengan CORS dan mencuba API Open-Meteo jika snapshot tiada / lewat. Cache cuaca dikemas kini berkala; laporan lama tidak dipaparkan sebagai hujan atau ribut semasa.
 
 Skrip pengumpul menggunakan Python urllib untuk sambungan HTTP dan modul JavaScript yang sama untuk pengesahan laporan. Keadaan stesen mewakili lapangan terbang / kawasan Labuan; ia tidak menjamin cuaca seragam di setiap tapak. Ombak, warna laut, spesies pokok dan kilatan visual ialah ilustrasi permainan, bukan ukuran laut atau pengesan petir.
