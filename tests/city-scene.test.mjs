@@ -8,7 +8,7 @@ const data=JSON.parse(await readFile(new URL('../dist/environment/labuan.geojson
 test('town details follow source buildings, retain landmarks and release shared textures',()=>{
  const before=JSON.stringify(data),roadsBefore=JSON.stringify(roads),model=buildVillageScene(data,[115.24275,5.27724],{roads,buildingLimit:75,treeLimit:40}),textures=new Set();let textureDisposals=0;
  assert.ok(model.stats.cityFacades>40);assert.ok(model.stats.cityCanopies>20);assert.ok(model.stats.pavements>0);assert.ok(model.stats.streetLamps>0);assert.ok(model.stats.airConditioners>0);assert.equal(model.stats.merdekaUmbrellas,4);assert.equal(model.stats.perbadananFloors,11);assert.ok(model.stats.drawCalls<=3);
- for(const mesh of model.root.children){assert.equal(mesh.geometry.attributes.uv.count,mesh.geometry.attributes.position.count);assert.equal(mesh.geometry.attributes.color.count,mesh.geometry.attributes.position.count);assert.ok([...mesh.geometry.attributes.uv.array].every(Number.isFinite));if(mesh.material.map)textures.add(mesh.material.map)}
+ for(const mesh of model.root.children.filter(o=>o.isMesh)){assert.equal(mesh.geometry.attributes.uv.count,mesh.geometry.attributes.position.count);assert.equal(mesh.geometry.attributes.color.count,mesh.geometry.attributes.position.count);assert.ok([...mesh.geometry.attributes.uv.array].every(Number.isFinite));if(mesh.material.map)textures.add(mesh.material.map)}
  assert.equal(textures.size,2);for(const texture of textures)texture.addEventListener('dispose',()=>textureDisposals++);
  model.dispose();assert.equal(textureDisposals,2);assert.equal(model.root.children.length,0);assert.equal(JSON.stringify(data),before);assert.equal(JSON.stringify(roads),roadsBefore);
 });

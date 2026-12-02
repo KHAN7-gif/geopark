@@ -2,7 +2,7 @@
 // Sports venues around Kompleks Sukan Labuan. Centres are Google Places
 // coordinates; footprints and proportions are estimates from the user's photos
 // and map screenshots.
-import {STADIUM_LAYOUT} from './stadium-layout.mjs?v=birdpark-hours-20261202';
+import {STADIUM_LAYOUT} from './stadium-layout.mjs?v=perbadanan-office-20261202';
 export const PADANG_LAYOUT={centre:[115.23037,5.30930],footprint:{halfWidth:50,halfLength:30},colour:'#3f9e5a',line:'#f4f4ee'};
 export const POOL_LAYOUT={centre:[115.22956,5.30720],footprint:{halfWidth:25,halfLength:12},water:'#3aa0c8',deck:'#e6e3d6',lanes:5};
 // Tasik beside the synthetic pitch: centre estimated from the user's map view, not a Places coordinate.

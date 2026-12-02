@@ -1,6 +1,6 @@
-import {STADIUM_DIGITS} from './stadium-glyphs.mjs?v=birdpark-hours-20261202';
-import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=birdpark-hours-20261202';
-import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES,outsideSprintSegments} from './stadium-track.mjs?v=birdpark-hours-20261202';
+import {STADIUM_DIGITS} from './stadium-glyphs.mjs?v=perbadanan-office-20261202';
+import {STADIUM_PAINT} from './stadium-grandstand.mjs?v=perbadanan-office-20261202';
+import {STADIUM_TRACK as track,STADIUM_WINGS,SPRINT_LANES,outsideSprintSegments} from './stadium-track.mjs?v=perbadanan-office-20261202';
 export {STADIUM_WINGS,SPRINT_LANES};
 export function addSprintDetails({inner,outer,point,quad,line}){
  const at=(x,z)=>point(x,.075,z),end=track.finish-track.runout,start=track.start+track.runup;

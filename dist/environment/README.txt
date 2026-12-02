@@ -38,3 +38,11 @@ Labuan (UTC+08:00), independently of visual lighting or the animation clock.
 Outside those hours the entrance gate closes, visitors and visitor vehicles are
 hidden, birds rest on branches and ducks remain still. Generic street actors are
 also excluded inside the closed park; public roads outside it remain active.
+
+Menara Perbadanan Labuan: the existing OSM footprint and eleven-storey height
+policy are retained. Silver panel joints, dark ribbon windows, entrance columns
+and building-name lettering follow the supplied exterior reference. Ninth-floor
+desks, chairs, computers, meeting furniture and plants are an illustrative office,
+not a surveyed interior plan. At zoom 19.4 or above with the map centre inside the
+tower, upper floors are hidden for a cutaway and the camera aims at floor nine.
+Zooming out restores the full exterior and the ground-level camera target.

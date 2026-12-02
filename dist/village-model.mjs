@@ -1,30 +1,30 @@
-import {buildBirdparkModel} from './birdpark-model.mjs?v=birdpark-hours-20261202';
-import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=birdpark-hours-20261202';
-import {chimneyTreeAllowed} from './chimney-layout.mjs?v=birdpark-hours-20261202';
-import {buildChimneyModel} from './chimney-model.mjs?v=birdpark-hours-20261202';
-import {buildSportsScene} from './sports-model.mjs?v=birdpark-hours-20261202';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=birdpark-hours-20261202';
-import {buildPurunScene} from './purun-model.mjs?v=birdpark-hours-20261202';
-import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=birdpark-hours-20261202';
-import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=birdpark-hours-20261202';
-import {cityTexture,surfaceUV} from './city-materials.mjs?v=birdpark-hours-20261202';
-import {addPerbadananFacades} from './perbadanan-model.mjs?v=birdpark-hours-20261202';
-import {addMerdekaRoundabout} from './merdeka-model.mjs?v=birdpark-hours-20261202';
-import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=birdpark-hours-20261202';
-import {addMarlinMonument} from './marlin-model.mjs?v=birdpark-hours-20261202';
-import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=birdpark-hours-20261202';
-import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=birdpark-hours-20261202';
-import {addDataranStructures} from './dataran-model.mjs?v=birdpark-hours-20261202';
-import {TOWN_DATA} from './environment/town-data.mjs?v=birdpark-hours-20261202';
-import {plazaCentre} from './town-scene.mjs?v=birdpark-hours-20261202';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=birdpark-hours-20261202';
+import {buildBirdparkModel} from './birdpark-model.mjs?v=perbadanan-office-20261202';
+import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=perbadanan-office-20261202';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=perbadanan-office-20261202';
+import {buildChimneyModel} from './chimney-model.mjs?v=perbadanan-office-20261202';
+import {buildSportsScene} from './sports-model.mjs?v=perbadanan-office-20261202';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=perbadanan-office-20261202';
+import {buildPurunScene} from './purun-model.mjs?v=perbadanan-office-20261202';
+import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=perbadanan-office-20261202';
+import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=perbadanan-office-20261202';
+import {cityTexture,surfaceUV} from './city-materials.mjs?v=perbadanan-office-20261202';
+import {buildPerbadananModel} from './perbadanan-model.mjs?v=perbadanan-office-20261202';
+import {addMerdekaRoundabout} from './merdeka-model.mjs?v=perbadanan-office-20261202';
+import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=perbadanan-office-20261202';
+import {addMarlinMonument} from './marlin-model.mjs?v=perbadanan-office-20261202';
+import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=perbadanan-office-20261202';
+import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=perbadanan-office-20261202';
+import {addDataranStructures} from './dataran-model.mjs?v=perbadanan-office-20261202';
+import {TOWN_DATA} from './environment/town-data.mjs?v=perbadanan-office-20261202';
+import {plazaCentre} from './town-scene.mjs?v=perbadanan-office-20261202';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=perbadanan-office-20261202';
 import * as THREE from './vendor/three.module.js';
-import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=birdpark-hours-20261202';
-import {landAt} from './marine-geometry.mjs?v=birdpark-hours-20261202';
+import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=perbadanan-office-20261202';
+import {landAt} from './marine-geometry.mjs?v=perbadanan-office-20261202';
 const SY=111320;
 export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildingLimit=80,treeLimit=100,roads=null}={}){
  const sx=SY*Math.cos(anchor[1]*Math.PI/180),local=p=>[(p[0]-anchor[0])*sx,(anchor[1]-p[1])*SY],world=p=>[anchor[0]+p[0]/sx,anchor[1]-p[1]/SY];
- let annur=null,purun=null,sports=null,chimney=null,birdpark=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
+ let annur=null,purun=null,sports=null,chimney=null,birdpark=null,perbadanan=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
  const batch=colour=>{if(!batches.has(colour))batches.set(colour,[]);return batches.get(colour)};
  const triangle=(colour,a,b,c)=>batch(colour).push(...a,...b,...c);
  const quad=(colour,a,b,c,d)=>{triangle(colour,a,b,c);triangle(colour,a,c,d)};
@@ -38,10 +38,10 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  const distSegment=(p,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz)};
  const streetSegments=(roads?.features||[]).filter(f=>!f.properties.foot).flatMap(f=>{const line=f.geometry.coordinates.map(local);return line.slice(1).map((b,i)=>[line[i],b,f.properties.width||6]).filter(([a,b])=>Math.hypot((a[0]+b[0])/2,(a[1]+b[1])/2)<radius+200)});
 
- for(const {f,ring,center,distance}of buildings){if(distance>radius||stats.buildings>=buildingLimit)break;stats.buildings++;
+ const towerSite=buildings.find(b=>b.f.properties.osm==='way/1412136971'&&b.distance<=radius);if(towerSite){perbadanan=buildPerbadananModel({ring:towerSite.ring,center:towerSite.center,ground:heightAt(world(towerSite.center))||0});root.add(perbadanan.root);Object.assign(stats,perbadanan.stats)}
+ for(const {f,ring,center,distance}of buildings){if(f.properties.osm==='way/1412136971')continue;if(distance>radius||stats.buildings>=buildingLimit)break;stats.buildings++;
   if(f.properties.osm===ANNUR_OSM)continue;
   const p=f.properties,style=buildingStyle(p),height=buildingHeight(p),ground=heightAt(world(center))||0,top=ground+height+.08,palette=buildingPalette(p.osm);palette.roof=style.roof||palette.roof;roofColours.add(palette.roof);facadeColours.add(style.facade||palette.facade);stats.byType[style.kind]=(stats.byType[style.kind]||0)+1;
-  if(style.kind==='perbadanan'){addPerbadananFacades({ring,center,ground,triangle,quad,stats});continue}
   if(style.pitched&&ring.length===4&&height<=14){let longest=0;for(let i=1;i<4;i++)if(Math.hypot(...ring[(i+1)%4].map((v,j)=>v-ring[i][j]))>Math.hypot(...ring[(longest+1)%4].map((v,j)=>v-ring[longest][j])))longest=i;
    const [a,b,c,d]=Array.from({length:4},(_,i)=>ring[(i+longest)%4]),mid=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2],ad=mid(a,d),bc=mid(b,c),rise=Math.min(3,Math.max(.9,Math.hypot(a[0]-d[0],a[1]-d[1])*.28)),point=(q,y)=>[q[0],y,q[1]];
    quad(palette.roof,point(a,top),point(b,top),point(bc,top+rise),point(ad,top+rise));quad(palette.roof,point(d,top),point(c,top),point(bc,top+rise),point(ad,top+rise));triangle('#f0dfba',point(a,top),point(d,top),point(ad,top+rise));triangle('#f0dfba',point(b,top),point(c,top),point(bc,top+rise));stats.pitchedRoofs++;
@@ -116,5 +116,5 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  for(const [type,{positions,colours}]of surfaces){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(surfaceUV(positions),2));geometry.computeVertexNormals();const material=new THREE.MeshLambertMaterial({vertexColors:true,map:type==='roof'?roofTexture:type==='wall'?wallTexture:null,side:THREE.DoubleSide,flatShading:true}),mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;root.add(mesh)}
  stats.drawCalls=surfaces.size;
  for(const geometry of Object.values(geometries))geometry.dispose();
- return {root,stats,animate(time,now){return birdpark?.animate?.(time,now)},setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
+ return {root,stats,setView(point,zoom){perbadanan?.setView(point,zoom)},animate(time,now){return birdpark?.animate?.(time,now)},setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(perbadanan){root.remove(perbadanan.root);perbadanan.dispose()}if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
 }

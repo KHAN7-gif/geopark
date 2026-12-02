@@ -1,11 +1,11 @@
-import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=birdpark-hours-20261202';
-import {chimneyTreeAllowed} from './chimney-layout.mjs?v=birdpark-hours-20261202';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=birdpark-hours-20261202';
-import {merdekaTreeAllowed} from './merdeka-layout.mjs?v=birdpark-hours-20261202';
-import {marlinTreeAllowed} from './marlin-layout.mjs?v=birdpark-hours-20261202';
-import {dataranTreeAllowed} from './dataran-layout.mjs?v=birdpark-hours-20261202';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=birdpark-hours-20261202';
-import {buildingPalette,treeVariant,treeCentre,shade} from './world-palette.mjs?v=birdpark-hours-20261202';
+import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=perbadanan-office-20261202';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=perbadanan-office-20261202';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=perbadanan-office-20261202';
+import {merdekaTreeAllowed} from './merdeka-layout.mjs?v=perbadanan-office-20261202';
+import {marlinTreeAllowed} from './marlin-layout.mjs?v=perbadanan-office-20261202';
+import {dataranTreeAllowed} from './dataran-layout.mjs?v=perbadanan-office-20261202';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=perbadanan-office-20261202';
+import {buildingPalette,treeVariant,treeCentre,shade} from './world-palette.mjs?v=perbadanan-office-20261202';
 // Visual presets, not live weather or time of day.
 export const SCENE_LOOKS={
  day:{name:'Siang',sky:'#78bce8',horizon:'#e0eee1',fog:'#d4e4d3',light:'#fff4d6',intensity:.68,sun:[1.5,225,48],water:'#27c4be',shore:'#d4f6dd',green:'#789b55',brightness:1,saturation:.08},
