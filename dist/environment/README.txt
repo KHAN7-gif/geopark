@@ -33,3 +33,8 @@ Source boundary and original environment data remain unchanged.
 Bird Park activity: parked vehicles, adults, children, entrance queues, swimming
 ducks and flying / perched birds are original animated game scenery. They do not
 represent live visitor numbers, parking occupancy or a surveyed animal inventory.
+Bird Park visitor hours follow the user's game schedule: open 07:00–18:00 in
+Labuan (UTC+08:00), independently of visual lighting or the animation clock.
+Outside those hours the entrance gate closes, visitors and visitor vehicles are
+hidden, birds rest on branches and ducks remain still. Generic street actors are
+also excluded inside the closed park; public roads outside it remain active.

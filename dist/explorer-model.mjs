@@ -1,5 +1,5 @@
-import {addVehicleLights} from './vehicle-lights.mjs?v=birdpark-sign-20261202';
-import {journeyAt} from './travel-engine.mjs?v=birdpark-sign-20261202';
+import {addVehicleLights} from './vehicle-lights.mjs?v=birdpark-hours-20261202';
+import {journeyAt} from './travel-engine.mjs?v=birdpark-hours-20261202';
 import * as THREE from './vendor/three.module.js';
 
 export function buildExplorerModel(mode='walk',avatar='rimba'){

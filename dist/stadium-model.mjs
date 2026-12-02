@@ -1,5 +1,5 @@
 // Earlier photo-based prototype retained for reference; the live campus uses sports-model.mjs.
-import {STADIUM_LAYOUT as layout} from './stadium-layout.mjs?v=birdpark-sign-20261202';
+import {STADIUM_LAYOUT as layout} from './stadium-layout.mjs?v=birdpark-hours-20261202';
 // Builds the stadium from metre offsets around its centre, following the user's
 // reference photo: a straight home-straight track, a tall arched grandstand with
 // gold ribs and coloured seating bands, a white front rail and floodlight masts.
