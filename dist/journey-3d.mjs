@@ -1,29 +1,29 @@
-import {PERBADANAN_TOWER,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=metmalaysia-20261202';
-import {addBirdparkLayers,paintBirdpark} from './birdpark-map.mjs?v=metmalaysia-20261202';
-import {birdparkWalkingData} from './birdpark-layout.mjs?v=metmalaysia-20261202';
-import {addChimneyLayers,paintChimney} from './chimney-map.mjs?v=metmalaysia-20261202';
-import {chimneyWalkingData} from './chimney-layout.mjs?v=metmalaysia-20261202';
-import {addSportsLayers,paintSports} from './sports-map.mjs?v=metmalaysia-20261202';
-import {sportsWalkingData} from './sports-layout.mjs?v=metmalaysia-20261202';
-import {registerCityTerrain} from './city-terrain.mjs?v=metmalaysia-20261202';
-import {addPurunLayers,paintPurun} from './purun-map.mjs?v=metmalaysia-20261202';
-import {addMarinaLayers,setMarinaQuality} from './marina-map.mjs?v=metmalaysia-20261202';
-import {createAmbientMap} from './ambient-scene.mjs?v=metmalaysia-20261202';
-import {captureMapPhoto} from './game-camera.mjs?v=metmalaysia-20261202';
-import {createTownInteractions} from './town-interactions.mjs?v=metmalaysia-20261202';
-import {createWalkingWorld,walkingSpawn,walkStep} from './free-roam.mjs?v=metmalaysia-20261202';
-import {TOWN_PLACES} from './town-scene.mjs?v=metmalaysia-20261202';
-import {addGameWorld,paintGameWorld} from './game-world.mjs?v=metmalaysia-20261202';
-import {viewerPreferences,applyViewerLayers} from './map-viewer.mjs?v=metmalaysia-20261202';
-import {MARINE_DATA} from './marine-data.mjs?v=metmalaysia-20261202';
-import {jettyFeatures} from './jetty-scene.mjs?v=metmalaysia-20261202';
-import {applyWeatherScene} from './weather-scene.mjs?v=metmalaysia-20261202';
-import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=metmalaysia-20261202';
-import {createCameraDirector} from './camera-director.mjs?v=metmalaysia-20261202';
-import {SCENE_LOOKS,applySceneLook,missionBeacons,addCoastalScenery} from './scenery.mjs?v=metmalaysia-20261202';
-import {navigationHUD} from './navigation-hud.mjs?v=metmalaysia-20261202';
-import {paintDepthShadows} from './depth-scene.mjs?v=metmalaysia-20261202';
-import {addSurroundingLayers,setSurroundingsVisible} from './surroundings.mjs?v=metmalaysia-20261202';
+import {PERBADANAN_TOWER,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=mapsheet-20261202';
+import {addBirdparkLayers,paintBirdpark} from './birdpark-map.mjs?v=mapsheet-20261202';
+import {birdparkWalkingData} from './birdpark-layout.mjs?v=mapsheet-20261202';
+import {addChimneyLayers,paintChimney} from './chimney-map.mjs?v=mapsheet-20261202';
+import {chimneyWalkingData} from './chimney-layout.mjs?v=mapsheet-20261202';
+import {addSportsLayers,paintSports} from './sports-map.mjs?v=mapsheet-20261202';
+import {sportsWalkingData} from './sports-layout.mjs?v=mapsheet-20261202';
+import {registerCityTerrain} from './city-terrain.mjs?v=mapsheet-20261202';
+import {addPurunLayers,paintPurun} from './purun-map.mjs?v=mapsheet-20261202';
+import {addMarinaLayers,setMarinaQuality} from './marina-map.mjs?v=mapsheet-20261202';
+import {createAmbientMap} from './ambient-scene.mjs?v=mapsheet-20261202';
+import {captureMapPhoto} from './game-camera.mjs?v=mapsheet-20261202';
+import {createTownInteractions} from './town-interactions.mjs?v=mapsheet-20261202';
+import {createWalkingWorld,walkingSpawn,walkStep} from './free-roam.mjs?v=mapsheet-20261202';
+import {TOWN_PLACES} from './town-scene.mjs?v=mapsheet-20261202';
+import {addGameWorld,paintGameWorld} from './game-world.mjs?v=mapsheet-20261202';
+import {viewerPreferences,applyViewerLayers} from './map-viewer.mjs?v=mapsheet-20261202';
+import {MARINE_DATA} from './marine-data.mjs?v=mapsheet-20261202';
+import {jettyFeatures} from './jetty-scene.mjs?v=mapsheet-20261202';
+import {applyWeatherScene} from './weather-scene.mjs?v=mapsheet-20261202';
+import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=mapsheet-20261202';
+import {createCameraDirector} from './camera-director.mjs?v=mapsheet-20261202';
+import {SCENE_LOOKS,applySceneLook,missionBeacons,addCoastalScenery} from './scenery.mjs?v=mapsheet-20261202';
+import {navigationHUD} from './navigation-hud.mjs?v=mapsheet-20261202';
+import {paintDepthShadows} from './depth-scene.mjs?v=mapsheet-20261202';
+import {addSurroundingLayers,setSurroundingsVisible} from './surroundings.mjs?v=mapsheet-20261202';
 // All geographic data uses WGS84 coordinates. No invented coastlines or roads.
 export const TERRAIN_TILES='https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
 export const BASEMAP_TILES='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -43,7 +43,7 @@ function loadLibrary(){
 export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{},onNotice,onFailure,onEnvironment=()=>{},onViewport=()=>{},layers=null,look='dusk',cameraMode='close',basemap='satellite',quality='auto',onBasemapChange=()=>{},reducedMotion=false}){
   const gl=await loadLibrary(),cityTerrainTiles=registerCityTerrain(gl,TERRAIN_TILES);const device={ratio:window.devicePixelRatio||1,memory:typeof navigator!=='undefined'?navigator.deviceMemory:0,cores:typeof navigator!=='undefined'?navigator.hardwareConcurrency:0};let graphics=qualityProfile(quality,device),basemapId=['game','street','satellite'].includes(basemap)?basemap:'game';
   const map=new gl.Map({container:element,center:[115.23,5.30],zoom:11.5,pitch:52,bearing:0,maxPitch:75,maxZoom:20,minZoom:8,
-    maxBounds:[[114.85,4.95],[115.65,5.7]],canvasContextAttributes:{antialias:true},
+    attributionControl:{compact:true},maxBounds:[[114.85,4.95],[115.65,5.7]],canvasContextAttributes:{antialias:true},
     style:{version:8,sky:{'sky-color':'#80b4d6','horizon-color':'#e8e9c7','fog-color':'#d5dfcc','sky-horizon-blend':.55,'horizon-fog-blend':.6,'fog-ground-blend':.25},light:{anchor:'map',color:'#fff2d3',intensity:.45,position:[1.5,150,45]},sources:{
       basemap:{type:'raster',tiles:[BASEMAP_TILES],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
       satellite:{type:'raster',tiles:[SATELLITE_TILES],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community'},
@@ -160,12 +160,12 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   }
   async function ensureVillage(){
     if(village){applyVillageState();return}if(villageLoading||!environmentData||!roadData||basemapId!=='game'||destroyed)return;villageLoading=true;
-    try{const {createVillageLayer}=await import('./village-layer.mjs?v=metmalaysia-20261202');if(destroyed)return;village=createVillageLayer(gl,{data:environmentData,roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>{villageFailed=true;applyVillageState();onNotice('Perincian kampung tidak tersedia. Bangunan asas dan peta dikekalkan.')}});map.addLayer(village.layer);applyVillageState()}
+    try{const {createVillageLayer}=await import('./village-layer.mjs?v=mapsheet-20261202');if(destroyed)return;village=createVillageLayer(gl,{data:environmentData,roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>{villageFailed=true;applyVillageState();onNotice('Perincian kampung tidak tersedia. Bangunan asas dan peta dikekalkan.')}});map.addLayer(village.layer);applyVillageState()}
     catch{villageFailed=true;onNotice('Bangunan asas digunakan pada peranti ini.')}
   }
-  async function ensureTownLife(){if(townLife||townLifeLoading||!roadData||destroyed)return;townLifeLoading=true;try{const {createTownLifeLayer}=await import('./town-life-layer.mjs?v=metmalaysia-20261202');if(destroyed)return;townLife=createTownLifeLayer(gl,{roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>onNotice('Suasana bandar tidak tersedia pada peranti ini. Peta dan joystick kekal tersedia.')});map.addLayer(townLife.layer);townLife.setMood(lookId);applyVillageState()}catch{if(!destroyed)onNotice('Suasana bandar belum dimuatkan. Peta dan joystick kekal tersedia.')}}
+  async function ensureTownLife(){if(townLife||townLifeLoading||!roadData||destroyed)return;townLifeLoading=true;try{const {createTownLifeLayer}=await import('./town-life-layer.mjs?v=mapsheet-20261202');if(destroyed)return;townLife=createTownLifeLayer(gl,{roads:roadData,quality:graphics.level,reducedMotion,onFailure:()=>onNotice('Suasana bandar tidak tersedia pada peranti ini. Peta dan joystick kekal tersedia.')});map.addLayer(townLife.layer);townLife.setMood(lookId);applyVillageState()}catch{if(!destroyed)onNotice('Suasana bandar belum dimuatkan. Peta dan joystick kekal tersedia.')}}
   async function loadExplorer(){
-    try{const {createExplorerLayer}=await import('./explorer-model.mjs?v=metmalaysia-20261202');if(destroyed)return;
+    try{const {createExplorerLayer}=await import('./explorer-model.mjs?v=mapsheet-20261202');if(destroyed)return;
       explorer=createExplorerLayer(gl,{reducedMotion,onFailure:()=>{element.classList.remove('has-explorer-model');onNotice('Model penjelajah tidak tersedia. Penanda avatar digunakan.') }});
       map.addLayer(explorer.layer);explorer.setMood?.(lookId);explorer.setFrameRate?.(graphics.fps);element.classList.add('has-explorer-model');if(pending)sync(pending);if(roaming)paintRoaming(true);reportViewport();
     }catch{if(!destroyed){explorer=null;element.classList.remove('has-explorer-model');onNotice('Penanda avatar digunakan pada peranti ini.')}}

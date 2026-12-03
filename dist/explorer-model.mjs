@@ -1,5 +1,5 @@
-import {addVehicleLights} from './vehicle-lights.mjs?v=metmalaysia-20261202';
-import {journeyAt} from './travel-engine.mjs?v=metmalaysia-20261202';
+import {addVehicleLights} from './vehicle-lights.mjs?v=mapsheet-20261202';
+import {journeyAt} from './travel-engine.mjs?v=mapsheet-20261202';
 import * as THREE from './vendor/three.module.js';
 
 export function buildExplorerModel(mode='walk',avatar='rimba'){

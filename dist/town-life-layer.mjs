@@ -1,7 +1,7 @@
-import {birdparkAllowsActivity} from './birdpark-hours.mjs?v=metmalaysia-20261202';
+import {birdparkAllowsActivity} from './birdpark-hours.mjs?v=mapsheet-20261202';
 import * as THREE from './vendor/three.module.js';
-import {prepareTownPaths,selectTownActors,townActorState} from './town-life.mjs?v=metmalaysia-20261202';
-import {buildTownActor} from './town-life-model.mjs?v=metmalaysia-20261202';
+import {prepareTownPaths,selectTownActors,townActorState} from './town-life.mjs?v=mapsheet-20261202';
+import {buildTownActor} from './town-life-model.mjs?v=mapsheet-20261202';
 export function createTownLifeLayer(gl,{roads,quality='balanced',reducedMotion=false,onFailure=()=>{}}){
  const paths=prepareTownPaths(roads);let map,renderer,scene,camera,origin,anchor=null,selection=[],models=new Map(),ambient,sun,enabled=false,disposed=false,timer=null,fps=25,anchorZoom=null,mood='day';
  function clear(){for(const model of models.values()){scene?.remove(model.root);model.dispose()}models.clear();selection=[]}

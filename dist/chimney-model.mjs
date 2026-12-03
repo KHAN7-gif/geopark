@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {CHIMNEY} from './chimney-layout.mjs?v=metmalaysia-20261202';
+import {CHIMNEY} from './chimney-layout.mjs?v=mapsheet-20261202';
 export function chimneyBrickPixels(){const width=128,height=64,data=new Uint8Array(width*height*4);let seed=61202;for(let y=0;y<height;y++)for(let x=0;x<width;x++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const row=Math.floor(y/16),xx=(x+(row%2)*16)%128,joint=y%16<1||xx%32<1,brick=(Math.floor(xx/32)*37+row*19)%45,n=(seed>>>24)/255,colour=joint?[197,174,140]:[154+brick+n*25,85+brick*.6+n*22,57+brick*.5+n*18];if(!joint&&n>.91)for(let c=0;c<3;c++)colour[c]=colour[c]*.6+[211,191,154][c]*.4;const i=(y*width+x)*4;for(let c=0;c<3;c++)data[i+c]=colour[c];data[i+3]=255}return {width,height,data}}
 export function buildChimneyModel({local,heightAt=()=>0,radius=420}={}){
  const root=new THREE.Group();root.name='chimney-monument';const origin=local(CHIMNEY.centre),stats={chimneyTowers:0,chimneyArches:0,chimneyBands:0};if(Math.hypot(...origin)>radius)return {root,stats,setMood(){},dispose(){root.clear()}};

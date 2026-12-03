@@ -244,3 +244,11 @@ Bot dan pontun dipaparkan terus oleh lapisan `fill-extrusion` MapLibre, dimasukk
 Pontun dalaman mengikuti garis OSM `way/905756222` dan `way/905756221` yang sudah berada dalam snapshot jalan aplikasi. Kedudukan bot ialah ilustrasi suasana permainan, bukan inventori bot atau petak tambatan sebenar. Penempatan diperiksa supaya badan bot berada di air, bot tidak bertindih dan koridor keluar J3 mempunyai ruang kosong. Garis pantai, jeti perjalanan dan laluan bot sedia ada tidak diubah.
 
 Lapisan marina menggunakan sumber GeoJSON sebaris tanpa permintaan aset tambahan. Semua objek menggunakan ketinggian / tapak ekstrusi asli peta supaya sejajar dengan permukaan peta, dan dibersihkan bersama peta. Model marina lama yang terikat kepada renderer kampung telah digantikan untuk mengelakkan kehilangan semua bot apabila renderer perincian tidak tersedia.
+
+### Peta penuh skrin & panel bawah
+
+Peta memenuhi skrin. Tarik pemegang panel bawah ke atas untuk membuka misi; tarik lagi atau tekan pemegang untuk paparan penuh. Tarik ke bawah atau tekan anak panah untuk kembali ke peta. Panel tidak mengunci peta di belakangnya. Pada desktop, panel berada di penjuru kiri bawah.
+
+Carian menapis destinasi secara langsung. Tab **Misi, Peta, Pasport, Kedai dan Tetapan** mengumpulkan semua pilihan. Tab Peta menyediakan kamera, lapisan dan **Lihat seluruh Labuan**; Tetapan menyediakan profil, panduan, audio, cuaca dan mod permainan. Butang 2D/3D serta cuaca kekal mudah dicapai pada peta.
+
+Pemegang menyokong papan kekunci: anak panah atas/bawah mengubah saiz, Home merendahkan panel, End membesarkannya dan Escape menutupnya. Saiz mengikuti viewport dan safe area; animasi dikurangkan mengikut tetapan sistem. Perjalanan terus berjalan apabila panel dibuka dan boleh dijeda melalui kawalan perjalanan.
