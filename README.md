@@ -252,3 +252,6 @@ Peta memenuhi skrin. Tarik pemegang panel bawah ke atas untuk membuka misi; tari
 Carian menapis destinasi secara langsung. Tab **Misi, Peta, Pasport, Kedai dan Tetapan** mengumpulkan semua pilihan. Tab Peta menyediakan kamera, lapisan dan **Lihat seluruh Labuan**; Tetapan menyediakan profil, panduan, audio, cuaca dan mod permainan. Butang 2D/3D serta cuaca kekal mudah dicapai pada peta.
 
 Pemegang menyokong papan kekunci: anak panah atas/bawah mengubah saiz, Home merendahkan panel, End membesarkannya dan Escape menutupnya. Saiz mengikuti viewport dan safe area; animasi dikurangkan mengikut tetapan sistem. Perjalanan terus berjalan apabila panel dibuka dan boleh dijeda melalui kawalan perjalanan.
+
+### Panorama 360° Menara PL
+Pilih pin Menara Perbadanan Labuan, kemudian **Panorama 360° · Rooftop**. Pilihan sama ada di menu paparan bandar atau melalui `?view=panorama`. Kamera Rooftop, Dron dan Orbit menggunakan peta, model dan data cuaca Geopark yang sama. Mod suasana tidak mengubah tetapan biasa, kedudukan penjelajah, rekod misi atau pasport.

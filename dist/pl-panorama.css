@@ -1,0 +1,27 @@
+#plPanorama[hidden]{display:none!important}
+#plPanorama{position:absolute;inset:0;z-index:1500;color:#f3faf7;isolation:isolate;font:inherit}
+#plPanoramaSurface{position:absolute;inset:0;touch-action:none;cursor:grab}
+#plPanoramaSurface:active{cursor:grabbing}
+#plPanorama button{color:inherit;cursor:pointer;border:1px solid #a2d3cc55;background:#132e37e8;border-radius:9px;font:inherit;font-weight:690;min-height:35px;padding:4px 8px}
+#plPanorama button:focus-visible,#plPanoramaSurface:focus-visible{outline:2px solid #8ae7d4;outline-offset:2px}
+#plPanorama button[aria-pressed=true]{color:#0c2a32;background:#a9ede0;border-color:#a9ede0}
+.pl-panorama-top{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));pointer-events:none}
+.pl-panorama-top>div,.pl-panorama-side output,.pl-panorama-dock{background:#102934eb;border:1px solid #acd9ce50;border-radius:12px;box-shadow:0 5px 22px #121f2e49;color:#f3faf7}
+.pl-panorama-top>div{padding:8px 11px}
+.pl-panorama-top strong,.pl-panorama-top small{display:block}
+.pl-panorama-top small,.pl-panorama-dock small{color:#badbd4;font-size:10px}
+.pl-panorama-top button{pointer-events:auto}
+.pl-panorama-side{position:absolute;right:max(12px,env(safe-area-inset-right));top:35%;display:grid;gap:5px;justify-items:end}
+.pl-panorama-side output{font-size:11px;padding:6px 7px;white-space:nowrap}
+.pl-panorama-side button{width:38px;font-size:20px!important;line-height:1}
+.pl-panorama-dock{position:absolute;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 22px));bottom:max(10px,env(safe-area-inset-bottom));padding:8px 10px;text-align:left}
+.pl-panorama-dock>strong{display:block;font-size:13px;margin-bottom:5px}
+.pl-panorama-dock small{display:block;margin-top:4px}
+.pl-panorama-dock a{color:inherit;text-decoration:underline}
+#plPanoramaCameras,#plPanoramaWeather{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#plPanoramaWeather{margin-top:5px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#plPanoramaCameras button,#plPanoramaWeather button{font-size:11px;line-height:1.15}
+.pl-panorama-map-pin span{display:grid;place-items:center;width:100%;height:100%;border:1px solid #b5f2db;border-radius:12px;background:#183e43;color:#effcf6;font:bold 11px system-ui;box-shadow:0 3px 9px #0005}
+.journey-stage[data-pl-panorama=true] :is(.viewer-actions,.viewer-coordinates,.viewer-crosshair,.hud-display-controls,.weather-badge,.map-sheet-peek,.stage-header,.stage-arrival,.stage-brief,.navigation-hud,.stage-controls,.stage-hud,.three-d-hint){visibility:hidden!important}
+@media(max-width:620px){#plPanoramaWeather{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:491px) and (orientation:landscape){.pl-panorama-side{top:24%}.pl-panorama-side button{width:34px;min-height:30px!important}.pl-panorama-dock{width:min(720px,calc(100% - 120px));bottom:3px;padding:5px 7px}.pl-panorama-top>div{padding:5px 8px}#plPanoramaWeather{grid-template-columns:repeat(8,minmax(0,1fr))}#plPanoramaCameras button,#plPanoramaWeather button{min-height:27px;font-size:10px}}
