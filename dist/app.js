@@ -238,10 +238,11 @@ function showAnnurOrbit(){
  })().finally(()=>{annurCameraOpening=null;});
  return annurCameraOpening;
 }
-import('./annur-azan.mjs?v=jam-solat-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{
+import('./annur-azan.mjs?v=demo-azan-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{
  storage:gameStorage,audible:()=>hudPrefs.sound,
  enableSound:()=>{hudPrefs={...hudPrefs,sound:true};applyHUDPreferences();},
  clockDisplay:$('plLabuanClock'),nextDisplay:$('plNextPrayer'),
+ demoAt:new URLSearchParams(location.search).get('uji-azan')==='1'?Date.parse('2026-12-05T12:20:00+08:00'):null,
  onScheduledAzan:showAnnurOrbit,
  onScheduledEnd:async()=>{
   await annurCameraOpening;
