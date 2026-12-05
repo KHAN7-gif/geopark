@@ -1,4 +1,5 @@
-import {panoramaFrame} from './pl-panorama.mjs?v=pl-panorama-20261204';
+import {runwayGraphic,RUNWAY_SOURCE} from './panorama-flights.mjs?v=pesawat-20261205';
+import {panoramaFrame} from './pl-panorama.mjs?v=pesawat-20261205';
 import {PERBADANAN_TOWER,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=mapsheet-20261202';
 import {addBirdparkLayers,paintBirdpark} from './birdpark-map.mjs?v=mapsheet-20261202';
 import {birdparkWalkingData} from './birdpark-layout.mjs?v=mapsheet-20261202';
@@ -41,7 +42,7 @@ function loadLibrary(){
     script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('3D library unavailable'))};document.head.append(script);
   }).catch(error=>{library=null;throw error});return library;
 }
-export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{},onNotice,onFailure,onEnvironment=()=>{},onViewport=()=>{},layers=null,look='dusk',cameraMode='close',basemap='satellite',quality='auto',onBasemapChange=()=>{},reducedMotion=false}){
+export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{},onNotice,onFailure,onEnvironment=()=>{},onViewport=()=>{},layers=null,look='dusk',cameraMode='close',basemap='satellite',quality='auto',onBasemapChange=()=>{},reducedMotion=false,flightClock=null}){
   const gl=await loadLibrary(),cityTerrainTiles=registerCityTerrain(gl,TERRAIN_TILES);const device={ratio:window.devicePixelRatio||1,memory:typeof navigator!=='undefined'?navigator.deviceMemory:0,cores:typeof navigator!=='undefined'?navigator.hardwareConcurrency:0};let graphics=qualityProfile(quality,device),basemapId=['game','street','satellite'].includes(basemap)?basemap:'game';
   const map=new gl.Map({container:element,center:[115.23,5.30],zoom:11.5,pitch:52,bearing:0,maxPitch:75,maxZoom:20,minZoom:8,
     attributionControl:{compact:true},maxBounds:[[114.85,4.95],[115.65,5.7]],canvasContextAttributes:{antialias:true},
@@ -56,7 +57,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   let roaming=null,walkingWorld=createWalkingWorld(birdparkWalkingData(chimneyWalkingData(sportsWalkingData(null))));
   let townLife=null,townLifeLoading=false,townLifeEnabled=true;
   let environmentData=null,roadData=null,village=null,villageLoading=false,villageFailed=false;
-  let landmarkColour='auto',weatherState=null,panorama=null,panoramaTone=null,visibleLayers=viewerPreferences({layers}).layers;
+  let landmarkColour='auto',weatherState=null,panorama=null,panoramaTone=null,flightScene=null,flightSceneLoading=false,flightFailure=false,visibleLayers=viewerPreferences({layers}).layers;
   function reportViewport(){if(destroyed)return;const center=map.getCenter?.()||{lat:5.30,lng:115.23};onViewport({lat:center.lat,lng:center.lng,zoom:map.getZoom?.()||11.5,bearing:map.getBearing(),pitch:map.getPitch?.()||52})}
   map.on('moveend',()=>{syncOfficeCamera();reportViewport();refreshTownLabels()});
   let lookId=SCENE_LOOKS[look]?look:'dusk',waveTimer=null,wavePhase=0;
@@ -69,10 +70,36 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   // zoomstart alone may not fire again while the follow camera is already zooming.
   function releaseCamera(){following=false;director.setFollowing(false);onInteract()}
   const container=map.getContainer?.();
+  async function enableFlights(){
+    if(!panorama||destroyed||!loaded||!flightClock?.frame()||flightFailure||flightSceneLoading)return;
+    if(flightScene){flightScene.setVisible(true);return}
+    flightSceneLoading=true;
+    try{
+      const {createPanoramaFlightLayer}=await import('./panorama-flights-layer.mjs?v=pesawat-20261205');
+      if(!panorama||destroyed||!flightClock.frame())return;
+      flightScene=createPanoramaFlightLayer(gl,{clock:flightClock,reducedMotion,onFailure:()=>{flightFailure=true;onNotice('Paparan pesawat 3D tidak tersedia pada pelayar ini.')}});
+      map.addLayer(flightScene.layer);flightScene.setVisible(true);
+    }catch{flightFailure=true;onNotice('Paparan pesawat 3D tidak tersedia pada pelayar ini.');}finally{flightSceneLoading=false;}
+  }
+  function updateFlights(){
+    if(!panorama)return;
+    const frame=flightClock?.frame();
+    if(frame)void enableFlights();else flightScene?.setVisible(false);
+    if(panorama.mode==='airport'&&!reducedMotion)renderPanorama();
+  }
+  function showAirportRunway(visible){
+    if(!loaded||destroyed)return;
+    if(visible&&!map.getSource('pl-airport-runway')){
+      map.addSource('pl-airport-runway',{type:'geojson',data:runwayGraphic(),attribution:'Runway geometry: CAAM eAIP · '+RUNWAY_SOURCE});
+      map.addLayer({id:'pl-airport-surface',type:'fill',source:'pl-airport-runway',filter:['==',['get','part'],'surface'],paint:{'fill-color':'#444b57','fill-outline-color':'#c8ced3'}});
+      map.addLayer({id:'pl-airport-centre',type:'line',source:'pl-airport-runway',filter:['==',['get','part'],'centre'],paint:{'line-color':'#e8eff5','line-width':1.35,'line-dasharray':[4,5]}});
+    }
+    for(const id of ['pl-airport-surface','pl-airport-centre'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
+  }
   function renderPanorama(){
     if(!loaded||!panorama||destroyed)return;
     const ground=map.queryTerrainElevation?.(PERBADANAN_TOWER.centre)||0;
-    const f=panoramaFrame(panorama.mode,panorama.pose,ground);
+    const f=panoramaFrame(panorama.mode,panorama.pose,ground,flightClock?.frame());
     if(typeof map.calculateCameraOptionsFromTo!=='function')return;
     if(map.getVerticalFieldOfView?.()!==f.fov)map.setVerticalFieldOfView?.(f.fov);
     map.jumpTo({...map.calculateCameraOptionsFromTo(f.from,f.fromAltitude,f.to,f.toAltitude),padding:{top:0,right:0,bottom:0,left:0}});
@@ -85,12 +112,12 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
       placeRequested=null;cityRequested=false;previewRequested=false;
       map.setMaxPitch?.(85);map.setCenterClampedToGround?.(false);
     }
-    panorama.mode=mode;panorama.pose=pose;renderPanorama();
+    panorama.mode=mode;panorama.pose=pose;showAirportRunway(mode==='airport');renderPanorama();
     return map.getBearing();
   }
   function exitPanorama(){
     if(!panorama)return;
-    const p=panorama;panorama=null;panoramaTone=null;
+    const p=panorama;panorama=null;panoramaTone=null;flightScene?.setVisible(false);showAirportRunway(false);
     map.setMaxPitch?.(p.maxPitch);if(Number.isFinite(p.fov))map.setVerticalFieldOfView?.(p.fov);
     officeCamera=p.wasOffice;map.setCenterClampedToGround?.(!officeCamera);map.jumpTo(p.snapshot);
   }
@@ -115,7 +142,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
     map.addLayer({id:'travelled-line',type:'line',source:'travelled',paint:{'line-color':'#a46b32','line-width':5}});
     addMarinaLayers(map,graphics.level);addPurunLayers(map);addSportsLayers(map);addChimneyLayers(map);addBirdparkLayers(map);paintWorldLook();
     if(pending){sync(pending);if(!following&&!previewRequested&&!cityRequested&&!placeRequested)fit(pending.journey?.route.path||pending.sites.map(s=>[s.lat,s.lng]))}
-    loadSurroundings();loadCoast();loadRoads();loadExplorer();reportViewport();if(roaming)paintRoaming(true);if(placeRequested)focusPlace(placeRequested,placeZoom,placeView);else if(previewRequested)previewVillage();if(cityRequested)previewCity();refreshTownLabels();if(panorama)renderPanorama();
+    loadSurroundings();loadCoast();loadRoads();loadExplorer();reportViewport();if(roaming)paintRoaming(true);if(placeRequested)focusPlace(placeRequested,placeZoom,placeView);else if(previewRequested)previewVillage();if(cityRequested)previewCity();refreshTownLabels();if(panorama){showAirportRunway(panorama.mode==='airport');renderPanorama();}
   });
   function sync(state){
     pending=state;if(!loaded||destroyed)return;
@@ -203,5 +230,5 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   function paintWorldLook(){paintPurun(map,lookId);paintSports(map,lookId);paintChimney(map,lookId);paintBirdpark(map,lookId);paintDepthShadows(map,environmentData,lookId,weatherState);applySceneLook(map,lookId);paintGameWorld(map,lookId);applyWeatherScene(map,lookId,weatherState);if(panoramaTone){const sky=SCENE_LOOKS[lookId];map.setSky?.({'sky-color':sky.sky,'horizon-color':sky.horizon,'fog-color':sky.fog,'sky-horizon-blend':.65,'horizon-fog-blend':.6,'fog-ground-blend':.12,...panoramaTone})}village?.setMood(lookId);village?.setNightColour(landmarkColour);townLife?.setMood(lookId)}
   function refreshWaves(){clearInterval(waveTimer);waveTimer=null;if(!surroundings||graphics.level==='eco'||reducedMotion||destroyed||!map.getLayer('labuan-waves'))return;waveTimer=setInterval(()=>{if(typeof document!=='undefined'&&document.hidden)return;wavePhase=(wavePhase+1)%64;map.setPaintProperty('labuan-waves','fill-translate',[0,-wavePhase])},weatherState?.windKmh>20?115:160)}
   function chase(position,close=false){director.follow(position,heading)}
-  return {showPanorama,exitPanorama,setPanoramaWeather(look,weather,tone=null){lookId=look;weatherState=weather;panoramaTone=tone;if(loaded){paintWorldLook();refreshWaves()}},ambientScene(position){return ambientMap.at(position)},capturePhoto(title){return captureMapPhoto(map,{title,attribution:basemapId==='satellite'?'Imagery © Esri, Vantor, Earthstar Geographics, GIS User Community · © OpenStreetMap contributors':'© OpenStreetMap contributors · Terrain Mapzen/AWS'})},photoView(){const c=map.getCenter();return {lng:c.lng,lat:c.lat,zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}},nearbyTown,setTownLife(value){townLifeEnabled=!!value;if(loaded)applyVillageState()},setLandmarkColour(id){landmarkColour=['auto','cyan','blue','red','green'].includes(id)?id:'auto';village?.setNightColour(landmarkColour)},sync,fit,previewVillage,previewCity,focusPlace,startFreeRoam,stopFreeRoam,getBearing(){return map.getBearing()},moveFreeRoam(input,seconds){if(!roaming)return null;roaming=walkStep(roaming,input,seconds,walkingWorld);paintRoaming();return {...roaming}},setLayers(value){visibleLayers=viewerPreferences({layers:value}).layers;if(loaded){applyViewerLayers(map,markers,visibleLayers);refreshTownLabels()}},follow(position,close=false){following=true;if(loaded)chase(position,close)},setFollowing(value){following=!!value;director.setFollowing(value)},setCameraMode(id){cameraMode=id;following=false;director.setMode(id,{preserveLocation:true})},setBasemap(id){basemapId=['game','street','satellite'].includes(id)?id:'game';satelliteErrors=0;if(loaded){switchBasemap(map,basemapId);ensureVillage();applyVillageState();syncOfficeCamera()}},setQuality(id){graphics=qualityProfile(id,device);director.setFrameRate(graphics.fps);explorer?.setFrameRate?.(graphics.fps);if(loaded){applyAdvancedQuality(map,graphics,surroundings);setMarinaQuality(map,graphics.level);village?.setQuality(graphics.level);townLife?.setQuality(graphics.level);applyVillageState()}refreshWaves()},setWeather(data){weatherState=data;if(loaded){paintWorldLook();refreshWaves()}},setLook(id){lookId=SCENE_LOOKS[id]?id:'dusk';if(loaded){paintWorldLook();explorer?.setMood?.(lookId)}},setSurroundings(value){surroundings=!!value;if(loaded){setSurroundingsVisible(map,surroundings);applyAdvancedQuality(map,graphics,surroundings);applyVillageState();syncOfficeCamera()}refreshWaves()},resize(){map.resize();if(panorama)renderPanorama()},destroy(){destroyed=true;container?.removeEventListener('pointerdown',beforeNavigation,true);container?.removeEventListener('click',beforeNavigation,true);director.destroy();clearInterval(waveTimer);environmentAbort.abort();element.classList.remove('has-explorer-model');clearTimeout(timeout);map.remove()}};
+  return {showPanorama,exitPanorama,updateFlights,setPanoramaWeather(look,weather,tone=null){lookId=look;weatherState=weather;panoramaTone=tone;if(loaded){paintWorldLook();refreshWaves()}},ambientScene(position){return ambientMap.at(position)},capturePhoto(title){return captureMapPhoto(map,{title,attribution:basemapId==='satellite'?'Imagery © Esri, Vantor, Earthstar Geographics, GIS User Community · © OpenStreetMap contributors':'© OpenStreetMap contributors · Terrain Mapzen/AWS'})},photoView(){const c=map.getCenter();return {lng:c.lng,lat:c.lat,zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()}},nearbyTown,setTownLife(value){townLifeEnabled=!!value;if(loaded)applyVillageState()},setLandmarkColour(id){landmarkColour=['auto','cyan','blue','red','green'].includes(id)?id:'auto';village?.setNightColour(landmarkColour)},sync,fit,previewVillage,previewCity,focusPlace,startFreeRoam,stopFreeRoam,getBearing(){return map.getBearing()},moveFreeRoam(input,seconds){if(!roaming)return null;roaming=walkStep(roaming,input,seconds,walkingWorld);paintRoaming();return {...roaming}},setLayers(value){visibleLayers=viewerPreferences({layers:value}).layers;if(loaded){applyViewerLayers(map,markers,visibleLayers);refreshTownLabels()}},follow(position,close=false){following=true;if(loaded)chase(position,close)},setFollowing(value){following=!!value;director.setFollowing(value)},setCameraMode(id){cameraMode=id;following=false;director.setMode(id,{preserveLocation:true})},setBasemap(id){basemapId=['game','street','satellite'].includes(id)?id:'game';satelliteErrors=0;if(loaded){switchBasemap(map,basemapId);ensureVillage();applyVillageState();syncOfficeCamera()}},setQuality(id){graphics=qualityProfile(id,device);director.setFrameRate(graphics.fps);explorer?.setFrameRate?.(graphics.fps);if(loaded){applyAdvancedQuality(map,graphics,surroundings);setMarinaQuality(map,graphics.level);village?.setQuality(graphics.level);townLife?.setQuality(graphics.level);applyVillageState()}refreshWaves()},setWeather(data){weatherState=data;if(loaded){paintWorldLook();refreshWaves()}},setLook(id){lookId=SCENE_LOOKS[id]?id:'dusk';if(loaded){paintWorldLook();explorer?.setMood?.(lookId)}},setSurroundings(value){surroundings=!!value;if(loaded){setSurroundingsVisible(map,surroundings);applyAdvancedQuality(map,graphics,surroundings);applyVillageState();syncOfficeCamera()}refreshWaves()},resize(){map.resize();if(panorama)renderPanorama()},destroy(){destroyed=true;container?.removeEventListener('pointerdown',beforeNavigation,true);container?.removeEventListener('click',beforeNavigation,true);director.destroy();clearInterval(waveTimer);environmentAbort.abort();element.classList.remove('has-explorer-model');clearTimeout(timeout);map.remove()}};
 }

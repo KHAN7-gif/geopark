@@ -1,7 +1,8 @@
+import {createFlightClock} from './panorama-flights.mjs?v=pesawat-20261205';
 import {SEKOLAH_PLACE} from "./sekolah-annur-layout.mjs?v=sekolah-annur-20261205";
 import {SYARIAH_PLACE} from "./syariah-layout.mjs?v=mahkamah-20261205";
 import {ANNUR_VIEWS} from './annur-layout.mjs?v=annur-3sudut-20261205';
-import {mountPanorama,panoramaPlace} from './pl-panorama.mjs?v=pl-panorama-20261204';
+import {mountPanorama,panoramaPlace} from './pl-panorama.mjs?v=pesawat-20261205';
 import {createMapSheet} from './map-sheet.mjs?v=mapsheet-20261202';
 import {createMetForecastClient,renderMetForecast,validateMetForecast} from './met-malaysia.mjs?v=mapsheet-20261202';
 import {PERBADANAN_PLACE,PERBADANAN_OFFICE_PLACE} from './perbadanan-layout.mjs?v=mapsheet-20261202';
@@ -120,8 +121,8 @@ async function set3DMode(enabled){
  if(!enabled){ambientAudio.stop();stopRoam();view3D?.destroy();view3D=null;$('map3d').replaceChildren();$('threeDHint').hidden=true;map?.invalidateSize();return}
  threeDNotice('Memuatkan peta 3D…');
  try{
-  const {createJourney3D}=await import('./journey-3d.mjs?v=sekolah-annur-20261205');if(request!==threeDRequest)return;
-  const controller=await createJourney3D({element:$('map3d'),look:sceneLook,cameraMode,basemap:mapBase,quality:graphicsQuality,layers:viewerPrefs.layers,onViewport:view=>{const label=viewportLabel(view);if($('viewerCoordinates').textContent!==label)$('viewerCoordinates').textContent=label},onBasemapChange:id=>{mapBase=id;reflectAdvancedMap()},onSelect:openSite,onPlace:place=>roamActive?openRoamInteraction(place):openTownPlace(place),onInteract:()=>setStageFollow(false),onNotice:threeDNotice,onEnvironment:message=>{if(request===threeDRequest)$('environmentStatus').textContent=message+' Mod Auto mengikuti waktu tempatan Labuan; sumber cuaca dipaparkan dalam Menu.'},reducedMotion,onFailure:message=>{if(request!==threeDRequest)return;set3DMode(false);threeDNotice(message);toast(message)}});
+  const {createJourney3D}=await import('./journey-3d.mjs?v=pesawat-20261205');if(request!==threeDRequest)return;
+  const controller=await createJourney3D({element:$('map3d'),look:sceneLook,flightClock,cameraMode,basemap:mapBase,quality:graphicsQuality,layers:viewerPrefs.layers,onViewport:view=>{const label=viewportLabel(view);if($('viewerCoordinates').textContent!==label)$('viewerCoordinates').textContent=label},onBasemapChange:id=>{mapBase=id;reflectAdvancedMap()},onSelect:openSite,onPlace:place=>roamActive?openRoamInteraction(place):openTownPlace(place),onInteract:()=>setStageFollow(false),onNotice:threeDNotice,onEnvironment:message=>{if(request===threeDRequest)$('environmentStatus').textContent=message+' Mod Auto mengikuti waktu tempatan Labuan; sumber cuaca dipaparkan dalam Menu.'},reducedMotion,onFailure:message=>{if(request!==threeDRequest)return;set3DMode(false);threeDNotice(message);toast(message)}});
   if(request!==threeDRequest){controller.destroy();return}view3D=controller;sync3D();controller.resize();controller.setSurroundings?.(surroundingsEnabled);controller.setTownLife?.(townLifeEnabled);controller.setWeather?.(weatherPresentation(latestWeather));controller.setLandmarkColour?.(landmarkColour);controller.setLayers?.(viewerPrefs.layers);if(journey||gameHome&&currentSite()){const here=currentSite(),point=journey?journeyAt(journey).position:[here.lat,here.lng];setStageFollow(true);controller.follow(point,true)}
   if(sportsPreview&&!sportsViewOpened){sportsViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(sportsPreview.geometry.coordinates,sportsPreview.properties.viewZoom,{bearing:sportsPreview.properties.viewBearing,pitch:sportsPreview.properties.viewPitch});reflectAdvancedMap()}
   if(['perbadanan','office9'].includes(perbadananView)&&!perbadananOpened){perbadananOpened=true;const place=perbadananView==='office9'?PERBADANAN_OFFICE_PLACE:PERBADANAN_PLACE;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(place.geometry.coordinates,place.properties.viewZoom,{bearing:place.properties.viewBearing,pitch:place.properties.viewPitch})}
@@ -247,6 +248,33 @@ import('./annur-azan.mjs?v=azan-makkah-20261205').then(({mountAnnurAzan})=>mount
  onPreviewOrbit:()=>{void showAnnurOrbit()?.catch(()=>toast('Kamera Orbit tidak dapat dibuka.'));}
 })).catch(()=>{$('annurAzan').textContent='Tetapan azan tidak dapat dimuatkan.';});
 function openAnnurAzan(){openGamePanel('options','full');$('annurAzan').scrollIntoView?.({block:'center',behavior:reducedMotion?'auto':'smooth'});}
+const flightClock=createFlightClock();
+let flightPreviewTimer=null,previewAirline=0;
+function setFlightChyron(text){if($('plFlightCaption').textContent!==text)$('plFlightCaption').textContent=text;$('plFlightCaption').hidden=!text;}
+function clearFlightPreview(){
+ clearInterval(flightPreviewTimer);flightPreviewTimer=null;flightClock.stop();view3D?.updateFlights?.();setFlightChyron('');
+}
+function startFlightPreview(kind){
+ if(!plPanorama.isOpen())return;
+ clearFlightPreview();
+ flightClock.start(kind,previewAirline);
+ plPanorama.lookAtAirport();
+ $('plFlights').open=false;
+ const tick=()=>{
+  if(!plPanorama.isOpen()){clearFlightPreview();return;}
+  if(document.hidden)return;
+  const f=flightClock.frame();
+  if(!f){clearFlightPreview();return;}
+  setFlightChyron('DEMO · '+f.phase+' · '+f.airline.name+' · '+f.airline.label);
+  view3D?.updateFlights?.();
+ };
+ tick();flightPreviewTimer=setInterval(tick,reducedMotion?500:125);
+}
+$('plAirportView').onclick=()=>{plPanorama.lookAtAirport();$('plFlights').open=false;};
+$('plFlightAirline').onchange=e=>{previewAirline=Number(e.currentTarget.value)||0;};
+$('plFlightArrival').onclick=()=>startFlightPreview('arrival');
+$('plFlightDeparture').onclick=()=>startFlightPreview('departure');
+$('plFlightStop').onclick=()=>clearFlightPreview();
 let beforePanorama=null;
 const plPanorama=mountPanorama({panel:$('plPanorama'),stage:$('journeyStage'),getMap:()=>view3D,
  async enter(){
@@ -258,6 +286,7 @@ const plPanorama=mountPanorama({panel:$('plPanorama'),stage:$('journeyStage'),ge
   return true;
  },
  leave(){
+  clearFlightPreview();$('plFlights').open=false;
   const previous=beforePanorama;beforePanorama=null;
   if(previous){view3D?.setBasemap?.(previous.base);view3D?.setSurroundings?.(previous.surroundings);}
   chooseSceneLook(sceneLook,false);updateWeatherUI();
