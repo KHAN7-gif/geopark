@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {airportCameraFrame,createFlightClock,DEMO_DURATION,flightDemoPose,LABUAN_FLIGHT_RUNWAY,runwayAt,runwayElevation,runwayGraphic,SIM_AIRLINES} from '../dist/panorama-flights.mjs';
-import {panoramaFrame} from '../dist/pl-panorama.mjs';
 test('the on-demand airport demo does not produce traffic before opt-in or after it ends',()=>{
  let now=1000;
  const c=createFlightClock({now:()=>now});
@@ -24,5 +23,4 @@ test('landing and takeoff share the real runway geometry but have distinct simul
  assert.equal(runwayElevation(0),30.5);
  const camera=airportCameraFrame(depart);
  assert.deepEqual(camera.to,depart.coordinates);assert(camera.fromAltitude-camera.toAltitude>60);
- assert.deepEqual(panoramaFrame('airport',{lens:38,bearing:0,tilt:0},0,depart),camera);
 });

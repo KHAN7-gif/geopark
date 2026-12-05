@@ -9,7 +9,7 @@ test('Panorama shows local Labuan time and date at the midnight rollover',()=>{
 });
 test('Panorama clock stands alone and prayer playback and settings are absent',()=>{
  const dist=new URL('../dist/',import.meta.url);
- for(const file of ['index.html','app.js','pl-panorama.css']){
+ for(const file of ['index.html','app.js','map-sheet.css']){
   const source=readFileSync(new URL(file,dist),'utf8');
   assert.doesNotMatch(source,/e.solat|annur-azan|annurAzan|plPrayerSettings|plNextPrayer|uji-azan/i);
  }

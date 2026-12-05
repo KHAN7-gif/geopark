@@ -31,6 +31,6 @@ body[data-sheet-state] .map-sheet-peek.sheet-drag-source{visibility:visible;poin
 .map-credit-compact a:hover{text-decoration:underline}
 #openMapCredits{appearance:none;border:0;background:none;color:#1e4a52;font:700 16px/1 system-ui;padding:3px 5px;min-width:25px;min-height:25px;cursor:pointer}
 .journey-stage .map-credit-compact{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;right:12px}
-.journey-stage[data-pl-panorama=true] .map-credit-compact{visibility:hidden}
 #mapCreditsSettings ul{padding-inline-start:19px}
 #mapCreditsSettings li+li{margin-top:6px}
+.labuan-clock{font-weight:650;font-variant-numeric:tabular-nums;color:#2e5265}
