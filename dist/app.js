@@ -238,8 +238,10 @@ function showAnnurOrbit(){
  })().finally(()=>{annurCameraOpening=null;});
  return annurCameraOpening;
 }
-import('./annur-azan.mjs?v=azan-makkah-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{
- storage:gameStorage,audible:()=>$('toggleGameSound').getAttribute('aria-pressed')!=='false',
+import('./annur-azan.mjs?v=jam-solat-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{
+ storage:gameStorage,audible:()=>hudPrefs.sound,
+ enableSound:()=>{hudPrefs={...hudPrefs,sound:true};applyHUDPreferences();},
+ clockDisplay:$('plLabuanClock'),nextDisplay:$('plNextPrayer'),
  onScheduledAzan:showAnnurOrbit,
  onScheduledEnd:async()=>{
   await annurCameraOpening;
@@ -253,6 +255,7 @@ $('openMapCredits').onclick=()=>{
  detail.scrollIntoView?.({block:'start',behavior:reducedMotion?'auto':'smooth'});
  detail.querySelector('summary')?.focus({preventScroll:true});
 };
+$('plPrayerSettings').onclick=openAnnurAzan;
 function openAnnurAzan(){openGamePanel('options','full');$('annurAzan').scrollIntoView?.({block:'center',behavior:reducedMotion?'auto':'smooth'});}
 const flightClock=createFlightClock();
 let flightPreviewTimer=null,previewAirline=0;

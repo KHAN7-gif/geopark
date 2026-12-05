@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {AZAN_TRACKS,LABUAN_AZAN_API,chooseAzanTrack,dueAzan,labuanDate,mountAnnurAzan,parseWly02Schedule} from '../dist/annur-azan.mjs';
+import {AZAN_TRACKS,LABUAN_AZAN_API,chooseAzanTrack,dueAzan,labuanClockLabel,labuanDate,mountAnnurAzan,nextLabuanPrayer,parseWly02Schedule} from '../dist/annur-azan.mjs';
 const payload={zone:'WLY02',prayerTime:[
  {date:'05-Dis-2026',imsak:'04:51:00',fajr:'05:01:00',syuruk:'06:14:00',dhuha:'06:39:00',dhuhr:'12:11:00',asr:'15:33:00',maghrib:'18:05:00',isha:'19:20:00'},
  {date:'06-Dis-2026',imsak:'04:52:00',fajr:'05:02:00',syuruk:'06:14:00',dhuha:'06:39:00',dhuhr:'12:12:00',asr:'15:33:00',maghrib:'18:06:00',isha:'19:20:00'},
@@ -78,4 +78,13 @@ test('mounted controller is silent before consent, triggers MYT time once, stops
  interruptedEnd();assert.deepEqual(returnEvents,['2026-12-05:dhuhr']);
  hidden=false;registry.get('visibilitychange')();assert.equal(starts,2);
  app.destroy();assert.equal(timer,null);
+});
+test('Panorama clock uses Labuan calendar and next prayer rolls over at night',()=>{
+ const data=parseWly02Schedule(payload);
+ const afterMidnight=new Date('2026-12-04T16:03:00Z');
+ assert.match(labuanClockLabel(afterMidnight),/^00:03 MYT · 5 .*2026$/);
+ const afterZohor=Date.parse('2026-12-05T04:14:00Z');
+ assert.equal(nextLabuanPrayer(data,afterZohor).key,'2026-12-05:asr');
+ assert.equal(nextLabuanPrayer(data,Date.parse('2026-12-05T13:00:00Z')).key,'2026-12-06:fajr');
+ assert.equal(nextLabuanPrayer(data,Date.parse('2026-12-06T13:00:00Z')),null);
 });

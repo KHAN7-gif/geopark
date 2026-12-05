@@ -33,3 +33,7 @@
 .pl-flight-tools small{font-weight:400}
 .pl-flight-caption{position:absolute;z-index:3;left:12px;bottom:calc(env(safe-area-inset-bottom) + 122px);padding:6px 8px;background:#12323fed;color:white;border-radius:8px;max-width:74%;font:600 11px/1.25 system-ui;pointer-events:none}
 @media(max-height:560px){.pl-flight-tools{bottom:79px}.pl-flight-caption{bottom:47px}.pl-flight-tools div{max-height:45dvh;overflow:auto}}
+
+/* Clock and next prayer share the existing heading footprint. */
+#plPanorama .pl-prayer-settings{display:grid;gap:2px;text-align:left;min-height:32px;margin:5px 0 0;padding:4px 5px;border-width:1px 0 0;border-radius:0;background:transparent;color:#ccece5;font:600 11px/1.25 system-ui}
+#plPanorama .pl-prayer-settings span{color:#9fdfcf;font-size:10px}

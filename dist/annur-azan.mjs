@@ -3,6 +3,18 @@ const TIME=/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/;
 const TZ='Asia/Kuching';
 const dayFormat=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
 const mytFormat=new Intl.DateTimeFormat('ms-MY',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const clockFormat=new Intl.DateTimeFormat('ms-MY',{timeZone:TZ,day:'numeric',month:'short',year:'numeric'});
+export function labuanClockLabel(now=new Date()){
+ return mytFormat.format(now)+' MYT · '+clockFormat.format(now);
+}
+export function nextLabuanPrayer(data,now){
+ const day=labuanDate(new Date(now)),today=data.get(day);
+ if(!today)return null;
+ const next=today.find(e=>e.at>now);
+ if(next)return next;
+ const tomorrow=labuanDate(new Date(now+86400000));
+ return data.get(tomorrow)?.[0]??null;
+}
 const CACHE='jelajah-labuan-azan-jakim-wly02-v1', PREF='jelajah-labuan-azan-pref-v1', PLAYED='jelajah-labuan-azan-played-v1';
 const FRESH_MS=24*60*60*1000, RETRY_MS=10*60*1000, WINDOW_MS=45*1000;
 export const LABUAN_AZAN_API='https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=month&zone=WLY02';
@@ -59,7 +71,7 @@ export function chooseAzanTrack(prayer,selection='random',previous='',random=Mat
 function link(doc,text,href){
  const a=doc.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
-export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=>true,onScheduledAzan=()=>{},onScheduledEnd=()=>{},onPreviewOrbit=null,fetchFn=globalThis.fetch.bind(globalThis),clock=Date.now}={}){
+export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=>true,enableSound=null,clockDisplay=null,nextDisplay=null,onScheduledAzan=()=>{},onScheduledEnd=()=>{},onPreviewOrbit=null,fetchFn=globalThis.fetch.bind(globalThis),clock=Date.now}={}){
  if(!root)return null;
  const doc=root.ownerDocument,win=doc.defaultView;
  const put=(tag,text,parent=root)=>{const e=doc.createElement(tag);if(text)e.textContent=text;parent.append(e);return e;};
@@ -79,6 +91,11 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
  const stop=put('button','Henti audio',toolbar);stop.type='button';stop.hidden=true;
  const label=put('label','Pilihan rakaman (Subuh kekal berasingan) ',toolbar),choice=put('select','',label);choice.setAttribute('aria-label','Pilihan rakaman azan');
  for(const [value,name]of [['random','Rawak'],...SELECTABLE.map(id=>[id,AZAN_TRACKS[id].label])]){const option=put('option',name,choice);option.value=value;}
+ const detailsClock=put('p','');
+ const activation=put('p','');activation.setAttribute('aria-live','polite');
+ const soundButton=enableSound?put('button','Hidupkan bunyi',toolbar):null;
+ if(soundButton){soundButton.type='button';soundButton.onclick=()=>{enableSound();render();};}
+ const retry=put('button','Muat semula jadual',toolbar);retry.type='button';retry.onclick=()=>void refresh(true);
  const saved=get(PREF);choice.value=SELECTABLE.includes(saved)?saved:'random';
  choice.onchange=()=>{set(PREF,choice.value);if(armed)primeTracks()};
  const foot=put('p','Waktu: ');foot.append(link(doc,'e-Solat JAKIM · Labuan',LABUAN_AZAN_SOURCE));
@@ -88,13 +105,23 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
  }
  function message(text){if(status.textContent!==text)status.textContent=text;}
  function render(){
+  const now=clock(),date=new Date(now),day=labuanDate(date),today=data.get(day);
+  const next=nextLabuanPrayer(data,now);
+  const nextLabel=next?next.label+' '+mytFormat.format(next.at)+(next.day!==day?' esok':''):'Jadual solat · Tetapan';
+  const clockLabel=labuanClockLabel(date);
+  if(clockDisplay&&clockDisplay.textContent!==clockLabel){clockDisplay.textContent=clockLabel;clockDisplay.setAttribute('datetime',date.toISOString());}
+  if(nextDisplay&&nextDisplay.textContent!==nextLabel)nextDisplay.textContent=nextLabel;
+  if(detailsClock.textContent!==clockLabel)detailsClock.textContent=clockLabel;
+  const soundOn=audible(),needsGesture=armed&&context?.state!=='running';
+  toggle.textContent=needsGesture?'Sambung azan automatik':armed?'Nyahaktif azan automatik':'Aktifkan azan automatik';
+  if(soundButton)soundButton.hidden=soundOn;
+  const state=!armed?'Azan automatik belum diaktifkan untuk sesi ini.':!soundOn?'Azan automatik dihidupkan, tetapi bunyi disenyapkan.':needsGesture?'Audio dijeda oleh pelayar. Tekan Sambung azan automatik.':'Azan automatik aktif. Biarkan halaman ini terbuka di skrin.';
+  if(activation.textContent!==state)activation.textContent=state;
   if(current)return;
-  const now=clock(),day=labuanDate(new Date(now)),today=data.get(day);
   if(!today){todayList.hidden=true;message(source==='memuatkan'?'Memuatkan waktu solat Labuan…':'Jadual Labuan belum tersedia. Azan automatik tidak dimainkan tanpa jadual.');return;}
   todayList.hidden=false;todayList.textContent=today.map(e=>e.label+' '+mytFormat.format(e.at)).join(' · ')+' MYT';
-  const next=today.find(e=>e.at>now);
   const badge=source==='cache'?' (jadual tersimpan)':'';
-  message(next?'Seterusnya: '+next.label+' · '+mytFormat.format(next.at)+' MYT'+badge:'Selesai bagi hari ini · Labuan'+badge);
+  message(next?'Seterusnya: '+next.label+' · '+mytFormat.format(next.at)+' MYT'+(next.day!==day?' (esok)':'')+badge:'Selesai bagi hari ini · Labuan'+badge);
  }
  function startFromCache(){
   try{
@@ -116,7 +143,7 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
   const abort=new AbortController(),timer=win.setTimeout(()=>abort.abort(),10000);
   fetching=(async()=>{
    try{
-    const rsp=await fetchFn(LABUAN_AZAN_API,{signal:abort.signal,credentials:'omit'});
+    const rsp=await fetchFn(LABUAN_AZAN_API,{signal:abort.signal,credentials:'omit',cache:'no-store'});
     if(!rsp.ok)throw Error();
     const json=await rsp.json(),value=parseWly02Schedule(json);
     if(!value.has(labuanDate(new Date(clock()))))throw Error();
@@ -175,7 +202,7 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
   toggle.textContent=armed?'Nyahaktif azan automatik':'Aktifkan azan automatik';
  }
  toggle.onclick=async()=>{
-  if(armed){armed=false;stopAudio();syncArm();render();return;}
+  if(armed&&context?.state==='running'){armed=false;stopAudio();syncArm();render();return;}
   try{await unlock();armed=true;activeSince=clock();syncArm();primeTracks();render();}
   catch{message('Bunyi tidak dibenarkan pelayar. Tekan butang sekali lagi untuk mengaktifkan.');}
  };
@@ -196,7 +223,7 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
   if(disposed||doc.hidden)return;
   const now=clock(),day=labuanDate(new Date(now)),today=data.get(day);
   if(!today||now-savedAt>=FRESH_MS)void refresh();
-  if(armed&&today&&audible()){
+  if(armed&&context?.state==='running'&&today&&audible()){
    const event=dueAzan(today,now,{activeSince,lastKey:lastKey||get(PLAYED)});
    if(event){
     const locks=win.navigator?.locks;
@@ -212,6 +239,7 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
  }
  doc.addEventListener('visibilitychange',visibility);
  const timer=win.setInterval(tick,5000);
- if(!startFromCache())void refresh(true);else render();
+ if(!startFromCache())void refresh(true);
+ render();
  return {refresh:()=>refresh(true),destroy(){disposed=true;stopAudio();win.clearInterval(timer);doc.removeEventListener('visibilitychange',visibility);if(context&&context.state!=='closed')void context.close().catch(()=>{});}};
 }
