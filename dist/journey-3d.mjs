@@ -1,4 +1,4 @@
-import {runwayGraphic,RUNWAY_SOURCE} from './panorama-flights.mjs?v=pesawat-20261205';
+import {runwayGraphic,RUNWAY_SOURCE} from './panorama-flights.mjs?v=landasan-20261205';
 import {panoramaFrame} from './pl-panorama.mjs?v=pesawat-20261205';
 import {PERBADANAN_TOWER,PERBADANAN_OFFICE_FLOOR,perbadananOfficeView} from './perbadanan-layout.mjs?v=mapsheet-20261202';
 import {addBirdparkLayers,paintBirdpark} from './birdpark-map.mjs?v=mapsheet-20261202';
@@ -7,7 +7,7 @@ import {addChimneyLayers,paintChimney} from './chimney-map.mjs?v=mapsheet-202612
 import {chimneyWalkingData} from './chimney-layout.mjs?v=mapsheet-20261202';
 import {addSportsLayers,paintSports} from './sports-map.mjs?v=mapsheet-20261202';
 import {sportsWalkingData} from './sports-layout.mjs?v=mapsheet-20261202';
-import {registerCityTerrain} from './city-terrain.mjs?v=mapsheet-20261202';
+import {registerCityTerrain} from './city-terrain.mjs?v=landasan-20261205';
 import {addPurunLayers,paintPurun} from './purun-map.mjs?v=mapsheet-20261202';
 import {addMarinaLayers,setMarinaQuality} from './marina-map.mjs?v=mapsheet-20261202';
 import {createAmbientMap} from './ambient-scene.mjs?v=mapsheet-20261202';
@@ -92,9 +92,10 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
     if(visible&&!map.getSource('pl-airport-runway')){
       map.addSource('pl-airport-runway',{type:'geojson',data:runwayGraphic(),attribution:'Runway geometry: CAAM eAIP · '+RUNWAY_SOURCE});
       map.addLayer({id:'pl-airport-surface',type:'fill',source:'pl-airport-runway',filter:['==',['get','part'],'surface'],paint:{'fill-color':'#444b57','fill-outline-color':'#c8ced3'}});
+      map.addLayer({id:'pl-airport-markings',type:'line',source:'pl-airport-runway',filter:['==',['get','part'],'marking'],paint:{'line-color':'#ecf0f4','line-width':['interpolate',['linear'],['zoom'],13,.6,17,1.7,20,3]}});
       map.addLayer({id:'pl-airport-centre',type:'line',source:'pl-airport-runway',filter:['==',['get','part'],'centre'],paint:{'line-color':'#e8eff5','line-width':1.35,'line-dasharray':[4,5]}});
     }
-    for(const id of ['pl-airport-surface','pl-airport-centre'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
+    for(const id of ['pl-airport-surface','pl-airport-centre','pl-airport-markings'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',visible?'visible':'none');
   }
   function renderPanorama(){
     if(!loaded||!panorama||destroyed)return;

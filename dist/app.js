@@ -121,7 +121,7 @@ async function set3DMode(enabled){
  if(!enabled){ambientAudio.stop();stopRoam();view3D?.destroy();view3D=null;$('map3d').replaceChildren();$('threeDHint').hidden=true;map?.invalidateSize();return}
  threeDNotice('Memuatkan peta 3D…');
  try{
-  const {createJourney3D}=await import('./journey-3d.mjs?v=pesawat-20261205');if(request!==threeDRequest)return;
+  const {createJourney3D}=await import('./journey-3d.mjs?v=landasan-20261205');if(request!==threeDRequest)return;
   const controller=await createJourney3D({element:$('map3d'),look:sceneLook,flightClock,cameraMode,basemap:mapBase,quality:graphicsQuality,layers:viewerPrefs.layers,onViewport:view=>{const label=viewportLabel(view);if($('viewerCoordinates').textContent!==label)$('viewerCoordinates').textContent=label},onBasemapChange:id=>{mapBase=id;reflectAdvancedMap()},onSelect:openSite,onPlace:place=>roamActive?openRoamInteraction(place):openTownPlace(place),onInteract:()=>setStageFollow(false),onNotice:threeDNotice,onEnvironment:message=>{if(request===threeDRequest)$('environmentStatus').textContent=message+' Mod Auto mengikuti waktu tempatan Labuan; sumber cuaca dipaparkan dalam Menu.'},reducedMotion,onFailure:message=>{if(request!==threeDRequest)return;set3DMode(false);threeDNotice(message);toast(message)}});
   if(request!==threeDRequest){controller.destroy();return}view3D=controller;sync3D();controller.resize();controller.setSurroundings?.(surroundingsEnabled);controller.setTownLife?.(townLifeEnabled);controller.setWeather?.(weatherPresentation(latestWeather));controller.setLandmarkColour?.(landmarkColour);controller.setLayers?.(viewerPrefs.layers);if(journey||gameHome&&currentSite()){const here=currentSite(),point=journey?journeyAt(journey).position:[here.lat,here.lng];setStageFollow(true);controller.follow(point,true)}
   if(sportsPreview&&!sportsViewOpened){sportsViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(sportsPreview.geometry.coordinates,sportsPreview.properties.viewZoom,{bearing:sportsPreview.properties.viewBearing,pitch:sportsPreview.properties.viewPitch});reflectAdvancedMap()}
@@ -135,7 +135,7 @@ async function set3DMode(enabled){
   if(annurViewRequested&&!annurViewOpened){annurViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(ANNUR_PLACE.geometry.coordinates,ANNUR_VIEWS[annurAngle].zoom,ANNUR_VIEWS[annurAngle]);reflectAdvancedMap()}
   if(cityViewRequested&&!cityViewOpened){cityViewOpened=true;mapBase='game';cameraMode='street';controller.setBasemap?.('game');controller.setCameraMode?.('street');setStageFollow(false);controller.previewCity?.();reflectAdvancedMap()}
   if(marinaViewRequested&&!marinaViewOpened){marinaViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(MARINA_VIEW,18.1);reflectAdvancedMap()}
-  if(panoramaViewRequested&&!perbadananOpened){perbadananOpened=true;plPanorama.open();}
+  if(panoramaViewRequested&&!perbadananOpened){perbadananOpened=true;void plPanorama.open().then(()=>{if(annurQuery.get("camera")==="airport")plPanorama.lookAtAirport();});}
   threeDNotice('Peta 3D: seret untuk teroka, pilih kamera dan lapisan di Kawalan. Pusatkan Labuan untuk melihat semua pulau.');
  }catch{if(request!==threeDRequest)return;set3DMode(false);const message='Mod 3D tidak tersedia pada peranti ini. Anda boleh terus menjelajah dengan peta 2D.';threeDNotice(message);toast(message)}
 }

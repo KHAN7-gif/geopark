@@ -62,6 +62,10 @@ export function runwayGraphic(){
  const a=edge(0,-22.5),b=edge(1,-22.5),c=edge(1,22.5),d=edge(0,22.5);
  return {type:'FeatureCollection',features:[
   {type:'Feature',properties:{part:'surface'},geometry:{type:'Polygon',coordinates:[[a,b,c,d,a]]}},
-  {type:'Feature',properties:{part:'centre'},geometry:{type:'LineString',coordinates:[runwayAt(.015),runwayAt(.985)]}},
+  {type:'Feature',properties:{part:'centre'},geometry:{type:'LineString',coordinates:[runwayAt(.025),runwayAt(.975)]}},
+  {type:'Feature',properties:{part:'marking'},geometry:{type:'MultiLineString',coordinates:[
+    [edge(.005,-20),edge(.995,-20)],[edge(.005,20),edge(.995,20)],
+    ...[.012,.988].flatMap(p=>[-14,-10,-6,6,10,14].map(x=>[edge(p-.004,x),edge(p+.004,x)])),
+  ]}},
  ]};
 }
