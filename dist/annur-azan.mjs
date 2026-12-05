@@ -11,9 +11,11 @@ export const AZAN_PRAYERS={fajr:'Subuh',dhuhr:'Zohor',asr:'Asar',maghrib:'Maghri
 export const AZAN_TRACKS={
  andrewler:{label:'Rakaman 1 · Andrewler',src:'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Azan.ogg/Azan.ogg.mp3',credit:'Azan.ogg oleh Andrewler',source:'https://commons.wikimedia.org/wiki/File:Azan.ogg',license:'CC BY-SA 4.0',licenseURL:'https://creativecommons.org/licenses/by-sa/4.0/',change:'MP3 transkod Wikimedia; kandungan rakaman tidak disunting.'},
  adam:{label:'Rakaman 2 · Adam-synagda',src:'https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Beautiful_adhan.ogg/Beautiful_adhan.ogg.mp3',credit:'Beautiful adhan.ogg oleh Adam-synagda',source:'https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg',license:'CC0 1.0',licenseURL:'https://creativecommons.org/publicdomain/zero/1.0/',change:'MP3 transkod Wikimedia; kandungan rakaman tidak disunting.'},
+ makkah:{label:'Masjidil Haram · Makkah',src:new URL('./audio/azan-masjidil-haram.mp3',import.meta.url).href,credit:'Rakaman azan Masjidil Haram (2013) oleh Seyfula Islam',source:'https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm',license:'CC BY 3.0',licenseURL:'https://creativecommons.org/licenses/by/3.0/',change:'Audio diekstrak dan ditukar kepada MP3 mono 24 kbps tanpa memotong rakaman. Identiti muazin tidak disahkan.'},
  malmo:{label:'Rakaman Subuh · Besim Azemi',src:new URL('./audio/azan-subuh-malmo.mp3',import.meta.url).href,credit:'Eid al-Fitr Fajr azan at Malmö Mosque oleh Islamic Center Malmö (Besim Azemi)',source:'https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm',license:'CC BY 3.0',licenseURL:'https://creativecommons.org/licenses/by/3.0/',change:'Audio sahaja, ditukar kepada MP3 mono 24 kbps tanpa suntingan kandungan.'},
 };
 const STANDARD=['andrewler','adam'];
+const SELECTABLE=[...STANDARD,'makkah'];
 function parsedDay(value){
  if(typeof value!=='string')return null;
  const m=value.match(/^(\d{2})-([A-Za-z]+)-(\d{4})$/);
@@ -50,7 +52,7 @@ export function dueAzan(events,now,{activeSince=0,lastKey='',windowMs=WINDOW_MS}
 }
 export function chooseAzanTrack(prayer,selection='random',previous='',random=Math.random){
  if(prayer==='fajr')return 'malmo';
- if(STANDARD.includes(selection))return selection;
+ if(SELECTABLE.includes(selection))return selection;
  const options=STANDARD.filter(id=>id!==previous);
  return options[Math.min(options.length-1,Math.max(0,Math.floor(random()*options.length)))];
 }
@@ -75,9 +77,9 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
  const sample=put('button','Dengar contoh azan',toolbar);sample.type='button';
  if(onPreviewOrbit){const orbit=put('button','Cuba kamera Orbit',toolbar);orbit.type='button';orbit.onclick=onPreviewOrbit;}
  const stop=put('button','Henti audio',toolbar);stop.type='button';stop.hidden=true;
- const label=put('label','Pilihan rakaman ',toolbar),choice=put('select','',label);choice.setAttribute('aria-label','Pilihan rakaman azan');
- for(const [value,name]of [['random','Rawak'],...STANDARD.map(id=>[id,AZAN_TRACKS[id].label])]){const option=put('option',name,choice);option.value=value;}
- const saved=get(PREF);choice.value=STANDARD.includes(saved)?saved:'random';
+ const label=put('label','Pilihan rakaman (Subuh kekal berasingan) ',toolbar),choice=put('select','',label);choice.setAttribute('aria-label','Pilihan rakaman azan');
+ for(const [value,name]of [['random','Rawak'],...SELECTABLE.map(id=>[id,AZAN_TRACKS[id].label])]){const option=put('option',name,choice);option.value=value;}
+ const saved=get(PREF);choice.value=SELECTABLE.includes(saved)?saved:'random';
  choice.onchange=()=>{set(PREF,choice.value);if(armed)primeTracks()};
  const foot=put('p','Waktu: ');foot.append(link(doc,'e-Solat JAKIM · Labuan',LABUAN_AZAN_SOURCE));
  const credits=put('details','');put('summary','Sumber dan lesen audio',credits);
@@ -142,7 +144,7 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
  }
  function primeTracks(){
   if(!context)return;
-  const ids=STANDARD.includes(choice.value)?[choice.value,'malmo']:[...STANDARD,'malmo'];
+  const ids=SELECTABLE.includes(choice.value)?[choice.value,'malmo']:[...STANDARD,'malmo'];
   for(const id of ids)void buffer(context,id).catch(()=>{});
  }
  async function unlock(){

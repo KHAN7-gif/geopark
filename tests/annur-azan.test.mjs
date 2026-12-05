@@ -35,6 +35,11 @@ test('Rawak only rotates ordinary versions; Subuh has its dedicated licensed fil
  assert.equal(chooseAzanTrack('fajr','andrewler'),'malmo');
  assert(readFileSync(new URL(AZAN_TRACKS.malmo.src)).length>200000);
  assert.equal(AZAN_TRACKS.malmo.license,'CC BY 3.0');
+ assert.equal(chooseAzanTrack('maghrib','makkah'),'makkah');
+ assert.equal(chooseAzanTrack('demo','makkah'),'makkah');
+ assert.equal(chooseAzanTrack('fajr','makkah'),'malmo');
+ assert.equal(AZAN_TRACKS.makkah.license,'CC BY 3.0');
+ assert(readFileSync(new URL(AZAN_TRACKS.makkah.src)).length>500000);
 });
 test('mounted controller is silent before consent, triggers MYT time once, stops on concealment',async()=>{
  let hidden=false, timer,now=Date.parse('2026-12-05T04:10:45Z'),starts=0,stops=0,kindCalled=[],orbitEvents=[],returnEvents=[],lastNode;

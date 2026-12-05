@@ -221,7 +221,7 @@ function showAnnurOrbit(){
  })().finally(()=>{annurCameraOpening=null;});
  return annurCameraOpening;
 }
-import('./annur-azan.mjs?v=azan-menara-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{
+import('./annur-azan.mjs?v=azan-makkah-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{
  storage:gameStorage,audible:()=>$('toggleGameSound').getAttribute('aria-pressed')!=='false',
  onScheduledAzan:showAnnurOrbit,
  onScheduledEnd:async()=>{
