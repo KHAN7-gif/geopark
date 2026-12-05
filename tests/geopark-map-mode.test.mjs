@@ -15,3 +15,22 @@ test('Geopark retains the regular 2D/3D map and Menara PL without the separate m
  assert.match(renderer,/addAirportRunway\(\)/);
  assert.equal(existsSync(new URL('pl-panorama.mjs',dist)),false);
 });
+
+test('regular 3D boots and resizes without access to the removed mode',async()=>{
+ const {createJourney3D}=await import('../dist/journey-3d.mjs');
+ let resized=0,removed=false;
+ const previous=globalThis.window;
+ const map={on(){},addControl(){},getCanvas(){return {addEventListener(){}}},resize(){resized++},remove(){removed=true}};
+ globalThis.window={maplibregl:{Map:class{constructor(){return map}},NavigationControl:class{}}};
+ let controller;
+ try{
+  controller=await createJourney3D({element:{classList:{remove(){}}},onSelect(){},onInteract(){},onNotice(){},onFailure(){}});
+  controller.resize();
+  controller.setWeather({condition:'clear'});
+  assert.equal(resized,1);
+ }finally{
+  controller?.destroy();
+  if(previous===undefined)delete globalThis.window;else globalThis.window=previous;
+ }
+ assert.equal(removed,true);
+});
