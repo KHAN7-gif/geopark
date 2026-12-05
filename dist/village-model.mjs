@@ -1,3 +1,5 @@
+import {buildSyariahCourt} from "./syariah-model.mjs?v=mahkamah-20261205";
+import {SYARIAH_ANCHOR} from "./syariah-layout.mjs?v=mahkamah-20261205";
 import {buildBirdparkModel} from './birdpark-model.mjs?v=mapsheet-20261202';
 import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=mapsheet-20261202';
 import {chimneyTreeAllowed} from './chimney-layout.mjs?v=mapsheet-20261202';
@@ -24,7 +26,7 @@ import {landAt} from './marine-geometry.mjs?v=mapsheet-20261202';
 const SY=111320;
 export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildingLimit=80,treeLimit=100,roads=null}={}){
  const sx=SY*Math.cos(anchor[1]*Math.PI/180),local=p=>[(p[0]-anchor[0])*sx,(anchor[1]-p[1])*SY],world=p=>[anchor[0]+p[0]/sx,anchor[1]-p[1]/SY];
- let annur=null,purun=null,sports=null,chimney=null,birdpark=null,perbadanan=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
+ let annur=null,syariah=null,purun=null,sports=null,chimney=null,birdpark=null,perbadanan=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
  const batch=colour=>{if(!batches.has(colour))batches.set(colour,[]);return batches.get(colour)};
  const triangle=(colour,a,b,c)=>batch(colour).push(...a,...b,...c);
  const quad=(colour,a,b,c,d)=>{triangle(colour,a,b,c);triangle(colour,a,c,d)};
@@ -104,6 +106,7 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  if(merdekaDistance(anchor)<radius)addMerdekaRoundabout({local,heightAt,triangle,quad,stats});
  if(marlinDistance(anchor)<radius)addMarlinMonument({local,heightAt,triangle,quad,stats});
  const mosque=data.features.find(f=>f.properties.osm===ANNUR_OSM);if(mosque&&Math.hypot(...local(ANNUR_PLACE.geometry.coordinates))<radius){annur=buildAnnurModel(mosque,{local,heightAt});root.add(annur.root);Object.assign(stats,annur.stats)}
+ if(Math.hypot(...local(SYARIAH_ANCHOR))<radius){syariah=buildSyariahCourt({local,heightAt});root.add(syariah.root);Object.assign(stats,syariah.stats);}
  sports=buildSportsScene({local,heightAt,radius});if(sports.root.children.length){root.add(sports.root);Object.assign(stats,sports.stats)}
  birdpark=buildBirdparkModel({local,heightAt,radius});if(birdpark.stats.birdParks){root.add(birdpark.root);Object.assign(stats,birdpark.stats)}
  chimney=buildChimneyModel({local,heightAt,radius});if(chimney.stats.chimneyTowers){root.add(chimney.root);Object.assign(stats,chimney.stats)}
@@ -116,5 +119,5 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  for(const [type,{positions,colours}]of surfaces){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(surfaceUV(positions),2));geometry.computeVertexNormals();const material=new THREE.MeshLambertMaterial({vertexColors:true,map:type==='roof'?roofTexture:type==='wall'?wallTexture:null,side:THREE.DoubleSide,flatShading:true}),mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;root.add(mesh)}
  stats.drawCalls=surfaces.size;
  for(const geometry of Object.values(geometries))geometry.dispose();
- return {root,stats,setView(point,zoom){perbadanan?.setView(point,zoom)},animate(time,now){return birdpark?.animate?.(time,now)},setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(perbadanan){root.remove(perbadanan.root);perbadanan.dispose()}if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
+ return {root,stats,setView(point,zoom){perbadanan?.setView(point,zoom)},animate(time,now){return birdpark?.animate?.(time,now)},setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(perbadanan){root.remove(perbadanan.root);perbadanan.dispose()}if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}if(syariah){root.remove(syariah.root);syariah.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
 }

@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import {strict as assert} from 'node:assert';
+import {readFileSync} from 'node:fs';
+import {SYARIAH_ANCHOR,SYARIAH_PLACE} from '../dist/syariah-layout.mjs';
+import {ANNUR_PLACE} from '../dist/annur-layout.mjs';
+import {buildSyariahCourt} from '../dist/syariah-model.mjs';
+import {TOWN_PLACES} from '../dist/town-scene.mjs';
+import {buildVillageScene} from '../dist/village-model.mjs';
+const data=JSON.parse(readFileSync(new URL('../dist/environment/labuan.geojson',import.meta.url)));
+const local=p=>[(p[0]-SYARIAH_ANCHOR[0])*110850,(SYARIAH_ANCHOR[1]-p[1])*111195];
+test('Court uses the supplied pin and a separate footprint from An-Nur',()=>{
+ assert.deepEqual(SYARIAH_ANCHOR,[115.2481712,5.2842598]);
+ assert(TOWN_PLACES.includes(SYARIAH_PLACE)||TOWN_PLACES.some(p=>p.properties.osm===SYARIAH_PLACE.properties.osm));
+ const mosque=Math.hypot(...local(ANNUR_PLACE.geometry.coordinates));
+ assert(mosque>90&&mosque<115);
+ const model=buildSyariahCourt({local,heightAt:()=>3});
+ assert.equal(model.stats.syariahCourts,1);
+ assert(model.root.children.length<=8);
+ const dome=model.root.children.find(m=>m.material.color.getHex()===0xe8ad29);
+ assert(dome);const p=dome.geometry.getAttribute('position');
+ assert(Math.min(...Array.from({length:p.count},(_,i)=>p.getY(i)))>10);
+ assert(Math.max(...Array.from({length:p.count},(_,i)=>p.getY(i)))<15);
+ assert(model.root.children.every(m=>m.geometry.getAttribute('position').array.every(Number.isFinite)));
+ model.dispose();assert.equal(model.root.children.length,0);
+});
+test('Geopark loads the court and mosque together even with economy building budget',()=>{
+ const model=buildVillageScene(data,SYARIAH_ANCHOR,{buildingLimit:0,treeLimit:0});
+ assert(model.root.getObjectByName('mahkamah-syariah-labuan'));
+ assert(model.root.getObjectByName('masjid-annur'));
+ model.dispose();
+});
