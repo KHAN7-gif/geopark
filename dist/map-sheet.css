@@ -24,3 +24,13 @@ body[data-sheet-state="half"] .map-sheet-peek,body[data-sheet-state="full"] .map
 @media(max-width:760px){.game-home dialog:not(#gamePanel){position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:94dvh;border-radius:28px 28px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom));overscroll-behavior:contain}}
 .sheet-search-trigger #sheetSearchHint{min-width:0;overflow:hidden;text-overflow:ellipsis}#gamePanel #journeyBanner{position:static!important;inset:auto!important;transform:none!important;width:100%;max-width:100%;margin:0 0 14px;padding:14px;border:1px solid #cadfe9;border-radius:16px;background:#eaf3f8;color:#345a70}#gamePanel #journeyBanner:not([hidden]){display:flex!important;flex-wrap:wrap}#gamePanel #journeyBanner button{min-height:44px;border-radius:10px;background:#d9eaf6;color:#245c81;border:1px solid #b9d7e9}
 body[data-sheet-state] .map-sheet-peek.sheet-drag-source{visibility:visible;pointer-events:auto}
+
+.map-credit-compact[hidden]{display:none}
+.map-credit-compact{position:absolute;z-index:420;right:10px;bottom:8px;display:flex;align-items:center;gap:4px;background:#f5faf6ed;border-radius:7px;padding:0 3px 0 7px;color:#1e3942;font:600 11px/1.2 system-ui}
+.map-credit-compact a{color:inherit;text-decoration:none;padding:6px 0}
+.map-credit-compact a:hover{text-decoration:underline}
+#openMapCredits{appearance:none;border:0;background:none;color:#1e4a52;font:700 16px/1 system-ui;padding:3px 5px;min-width:25px;min-height:25px;cursor:pointer}
+.journey-stage .map-credit-compact{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;right:12px}
+.journey-stage[data-pl-panorama=true] .map-credit-compact{visibility:hidden}
+#mapCreditsSettings ul{padding-inline-start:19px}
+#mapCreditsSettings li+li{margin-top:6px}

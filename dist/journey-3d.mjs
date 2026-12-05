@@ -45,7 +45,7 @@ function loadLibrary(){
 export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{},onNotice,onFailure,onEnvironment=()=>{},onViewport=()=>{},layers=null,look='dusk',cameraMode='close',basemap='satellite',quality='auto',onBasemapChange=()=>{},reducedMotion=false,flightClock=null}){
   const gl=await loadLibrary(),cityTerrainTiles=registerCityTerrain(gl,TERRAIN_TILES);const device={ratio:window.devicePixelRatio||1,memory:typeof navigator!=='undefined'?navigator.deviceMemory:0,cores:typeof navigator!=='undefined'?navigator.hardwareConcurrency:0};let graphics=qualityProfile(quality,device),basemapId=['game','street','satellite'].includes(basemap)?basemap:'game';
   const map=new gl.Map({container:element,center:[115.23,5.30],zoom:11.5,pitch:52,bearing:0,maxPitch:75,maxZoom:20,minZoom:8,
-    attributionControl:{compact:true},maxBounds:[[114.85,4.95],[115.65,5.7]],canvasContextAttributes:{antialias:true},
+    attributionControl:false,maxBounds:[[114.85,4.95],[115.65,5.7]],canvasContextAttributes:{antialias:true},
     style:{version:8,sky:{'sky-color':'#80b4d6','horizon-color':'#e8e9c7','fog-color':'#d5dfcc','sky-horizon-blend':.55,'horizon-fog-blend':.6,'fog-ground-blend':.25},light:{anchor:'map',color:'#fff2d3',intensity:.45,position:[1.5,150,45]},sources:{
       basemap:{type:'raster',tiles:[BASEMAP_TILES],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
       satellite:{type:'raster',tiles:[SATELLITE_TILES],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community'},
@@ -75,7 +75,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
     if(flightScene){flightScene.setVisible(true);return}
     flightSceneLoading=true;
     try{
-      const {createPanoramaFlightLayer}=await import('./panorama-flights-layer.mjs?v=pesawat-20261205');
+      const {createPanoramaFlightLayer}=await import('./panorama-flights-layer.mjs?v=warna-pesawat-20261205');
       if(!panorama||destroyed||!flightClock.frame())return;
       flightScene=createPanoramaFlightLayer(gl,{clock:flightClock,reducedMotion,onFailure:()=>{flightFailure=true;onNotice('Paparan pesawat 3D tidak tersedia pada pelayar ini.')}});
       map.addLayer(flightScene.layer);flightScene.setVisible(true);

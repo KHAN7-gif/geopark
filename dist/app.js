@@ -117,11 +117,11 @@ async function set3DMode(enabled){
  const request=++threeDRequest;threeDActive=enabled;$('journeyStage').dataset.mapStyle=enabled?'atlas':'classic';for(const id of ['viewerActions','viewerLayers'])$(id).hidden=!enabled;$('viewerCoordinates').hidden=false;if(!enabled)setViewerDrawer(false);
  $('toggleJourney3D').setAttribute('aria-pressed',String(enabled));$('toggleJourney3D').textContent=enabled?'Buka peta 2D':'Cuba mod 3D';
  $('stageTitle').textContent=(gameHome?'JELAJAH LABUAN':enabled?'Mod Jelajah 3D':'Mod Jelajah 2D')+(superadminMode?' · ADMIN':'');$('gameWorld').setAttribute('aria-pressed',String(enabled));$('gameWorld').innerHTML=enabled?'<span aria-hidden="true">◇</span>Dunia 2D':'<span aria-hidden="true">◇</span>Dunia 3D';
- $('mapWrap').classList.toggle('is-3d',enabled);$('map3d').hidden=!enabled;$('toggleSurroundings').hidden=!enabled;$('environmentInfo').hidden=!enabled;$('worldLookCycle').hidden=!enabled;$('worldGlow').hidden=!enabled;$('sceneLooks').hidden=!enabled;$('advancedMapTools').hidden=!enabled;$('cameraCycle').hidden=!enabled;$('worldWeather').hidden=!enabled;
+ $('mapWrap').classList.toggle('is-3d',enabled);$('map3d').hidden=!enabled;$('mapCreditCompact').hidden=!enabled;$('toggleSurroundings').hidden=!enabled;$('environmentInfo').hidden=!enabled;$('worldLookCycle').hidden=!enabled;$('worldGlow').hidden=!enabled;$('sceneLooks').hidden=!enabled;$('advancedMapTools').hidden=!enabled;$('cameraCycle').hidden=!enabled;$('worldWeather').hidden=!enabled;
  if(!enabled){ambientAudio.stop();stopRoam();view3D?.destroy();view3D=null;$('map3d').replaceChildren();$('threeDHint').hidden=true;map?.invalidateSize();return}
  threeDNotice('Memuatkan peta 3D…');
  try{
-  const {createJourney3D}=await import('./journey-3d.mjs?v=landasan-20261205');if(request!==threeDRequest)return;
+  const {createJourney3D}=await import('./journey-3d.mjs?v=pesawat-kredit-20261205');if(request!==threeDRequest)return;
   const controller=await createJourney3D({element:$('map3d'),look:sceneLook,flightClock,cameraMode,basemap:mapBase,quality:graphicsQuality,layers:viewerPrefs.layers,onViewport:view=>{const label=viewportLabel(view);if($('viewerCoordinates').textContent!==label)$('viewerCoordinates').textContent=label},onBasemapChange:id=>{mapBase=id;reflectAdvancedMap()},onSelect:openSite,onPlace:place=>roamActive?openRoamInteraction(place):openTownPlace(place),onInteract:()=>setStageFollow(false),onNotice:threeDNotice,onEnvironment:message=>{if(request===threeDRequest)$('environmentStatus').textContent=message+' Mod Auto mengikuti waktu tempatan Labuan; sumber cuaca dipaparkan dalam Menu.'},reducedMotion,onFailure:message=>{if(request!==threeDRequest)return;set3DMode(false);threeDNotice(message);toast(message)}});
   if(request!==threeDRequest){controller.destroy();return}view3D=controller;sync3D();controller.resize();controller.setSurroundings?.(surroundingsEnabled);controller.setTownLife?.(townLifeEnabled);controller.setWeather?.(weatherPresentation(latestWeather));controller.setLandmarkColour?.(landmarkColour);controller.setLayers?.(viewerPrefs.layers);if(journey||gameHome&&currentSite()){const here=currentSite(),point=journey?journeyAt(journey).position:[here.lat,here.lng];setStageFollow(true);controller.follow(point,true)}
   if(sportsPreview&&!sportsViewOpened){sportsViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(sportsPreview.geometry.coordinates,sportsPreview.properties.viewZoom,{bearing:sportsPreview.properties.viewBearing,pitch:sportsPreview.properties.viewPitch});reflectAdvancedMap()}
@@ -247,6 +247,12 @@ import('./annur-azan.mjs?v=azan-makkah-20261205').then(({mountAnnurAzan})=>mount
  },
  onPreviewOrbit:()=>{void showAnnurOrbit()?.catch(()=>toast('Kamera Orbit tidak dapat dibuka.'));}
 })).catch(()=>{$('annurAzan').textContent='Tetapan azan tidak dapat dimuatkan.';});
+$('openMapCredits').onclick=()=>{
+ openGamePanel('options','full');
+ const detail=$('mapCreditsSettings');detail.open=true;
+ detail.scrollIntoView?.({block:'start',behavior:reducedMotion?'auto':'smooth'});
+ detail.querySelector('summary')?.focus({preventScroll:true});
+};
 function openAnnurAzan(){openGamePanel('options','full');$('annurAzan').scrollIntoView?.({block:'center',behavior:reducedMotion?'auto':'smooth'});}
 const flightClock=createFlightClock();
 let flightPreviewTimer=null,previewAirline=0;
@@ -308,6 +314,7 @@ function reflectViewerLayers(){document.querySelectorAll('[data-viewer-layer]').
 document.querySelectorAll('[data-viewer-layer]').forEach(button=>button.onclick=()=>{const key=button.dataset.viewerLayer;viewerPrefs=viewerPreferences({layers:{...viewerPrefs.layers,[key]:!viewerPrefs.layers[key]}});view3D?.setLayers?.(viewerPrefs.layers);reflectViewerLayers();try{gameStorage.setItem('jelajah-labuan-map-ui-v1',JSON.stringify(viewerPrefs))}catch{}});reflectViewerLayers();
 document.addEventListener('keydown',event=>{if(!journey2D||!threeDActive||event.repeat||event.ctrlKey||event.metaKey||event.altKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(event.target?.tagName)||event.target?.isContentEditable)return;const key=event.key.toLowerCase();if(key==='l'){event.preventDefault();setViewerDrawer($('gameTools').hidden)}else if(key==='r'){event.preventDefault();resetViewer()}else if(key==='f'){event.preventDefault();toggleMapFocus()}});
 function reflectAdvancedMap(){
+ $('mapCreditSatellite').hidden=mapBase!=='satellite';
  $('journeyStage').dataset.graphicsQuality=graphicsQuality;$('journeyStage').dataset.worldBase=mapBase;const names={street:'Jalan',village:'Kampung',close:'Dekat',drone:'Dron',orbit:'Orbit'};$('cameraCycle').innerHTML=`<span aria-hidden="true">${cameraMode==='drone'?'⌖':cameraMode==='orbit'?'◉':'▧'}</span><b>${names[cameraMode]}</b>`;$('cameraCycle').setAttribute('aria-label',`Kamera ${names[cameraMode]}. Tekan untuk menukar pandangan.`);
  for(const [selector,value,key]of [['[data-camera]',cameraMode,'camera'],['[data-basemap]',mapBase,'basemap'],['[data-quality]',graphicsQuality,'quality']])document.querySelectorAll(selector).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset[key]===value)));
 }
