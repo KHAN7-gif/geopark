@@ -113,7 +113,7 @@ async function set3DMode(enabled){
  if(!enabled){ambientAudio.stop();stopRoam();view3D?.destroy();view3D=null;$('map3d').replaceChildren();$('threeDHint').hidden=true;map?.invalidateSize();return}
  threeDNotice('Memuatkan peta 3D…');
  try{
-  const {createJourney3D}=await import('./journey-3d.mjs?v=pl-panorama-20261204');if(request!==threeDRequest)return;
+  const {createJourney3D}=await import('./journey-3d.mjs?v=azan-menara-20261205');if(request!==threeDRequest)return;
   const controller=await createJourney3D({element:$('map3d'),look:sceneLook,cameraMode,basemap:mapBase,quality:graphicsQuality,layers:viewerPrefs.layers,onViewport:view=>{const label=viewportLabel(view);if($('viewerCoordinates').textContent!==label)$('viewerCoordinates').textContent=label},onBasemapChange:id=>{mapBase=id;reflectAdvancedMap()},onSelect:openSite,onPlace:place=>roamActive?openRoamInteraction(place):openTownPlace(place),onInteract:()=>setStageFollow(false),onNotice:threeDNotice,onEnvironment:message=>{if(request===threeDRequest)$('environmentStatus').textContent=message+' Mod Auto mengikuti waktu tempatan Labuan; sumber cuaca dipaparkan dalam Menu.'},reducedMotion,onFailure:message=>{if(request!==threeDRequest)return;set3DMode(false);threeDNotice(message);toast(message)}});
   if(request!==threeDRequest){controller.destroy();return}view3D=controller;sync3D();controller.resize();controller.setSurroundings?.(surroundingsEnabled);controller.setTownLife?.(townLifeEnabled);controller.setWeather?.(weatherPresentation(latestWeather));controller.setLandmarkColour?.(landmarkColour);controller.setLayers?.(viewerPrefs.layers);if(journey||gameHome&&currentSite()){const here=currentSite(),point=journey?journeyAt(journey).position:[here.lat,here.lng];setStageFollow(true);controller.follow(point,true)}
   if(sportsPreview&&!sportsViewOpened){sportsViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(sportsPreview.geometry.coordinates,sportsPreview.properties.viewZoom,{bearing:sportsPreview.properties.viewBearing,pitch:sportsPreview.properties.viewPitch});reflectAdvancedMap()}
@@ -200,7 +200,36 @@ $('previewAnnur').onclick=()=>focusTownPlace(ANNUR_PLACE);
 document.querySelectorAll('[data-annur-colour]').forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.annurColour===landmarkColour));button.onclick=()=>{landmarkColour=button.dataset.annurColour;try{gameStorage.setItem('jelajah-labuan-landmark-colour',landmarkColour)}catch{}view3D?.setLandmarkColour?.(landmarkColour);document.querySelectorAll('[data-annur-colour]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.annurColour===landmarkColour)));chooseSceneLook('night')}});
 document.querySelector('[data-office-nine]').onclick=()=>focusTownPlace(PERBADANAN_OFFICE_PLACE);
 $('previewPerbadanan').onclick=()=>focusTownPlace(PERBADANAN_PLACE);
-import('./annur-azan.mjs?v=esolat-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{storage:gameStorage,audible:()=>$('toggleGameSound').getAttribute('aria-pressed')!=='false'})).catch(()=>{$('annurAzan').textContent='Tetapan azan tidak dapat dimuatkan.';});
+let annurCameraOpening=null;
+function showAnnurOrbit(){
+ if(annurCameraOpening)return annurCameraOpening;
+ if(!map)return;
+ annurCameraOpening=(async()=>{
+  if($('gamePanel').open)closeGamePanel();
+  plPanorama.close();
+  if(!journey2D)enterJourney2D();
+  stopRoam();setViewerDrawer(false);
+  if(!view3D)await set3DMode(true);
+  if(!journey2D||document.hidden)return;
+  const point=ANNUR_PLACE.geometry.coordinates;
+  setStageFollow(false);
+  if(!view3D){map.setView([point[1],point[0]],17,{animate:false});return;}
+  cameraMode='orbit';mapBase='game';
+  view3D.setBasemap?.('game');
+  view3D.focusPlace(point,18.6,{orbit:true,bearing:ANNUR_PLACE.properties.viewBearing??25});
+  reflectAdvancedMap();
+ })().finally(()=>{annurCameraOpening=null;});
+ return annurCameraOpening;
+}
+import('./annur-azan.mjs?v=azan-menara-20261205').then(({mountAnnurAzan})=>mountAnnurAzan($('annurAzan'),{
+ storage:gameStorage,audible:()=>$('toggleGameSound').getAttribute('aria-pressed')!=='false',
+ onScheduledAzan:showAnnurOrbit,
+ onScheduledEnd:async()=>{
+  await annurCameraOpening;
+  if(journey2D&&!document.hidden)await plPanorama.open();
+ },
+ onPreviewOrbit:()=>{void showAnnurOrbit()?.catch(()=>toast('Kamera Orbit tidak dapat dibuka.'));}
+})).catch(()=>{$('annurAzan').textContent='Tetapan azan tidak dapat dimuatkan.';});
 function openAnnurAzan(){openGamePanel('options','full');$('annurAzan').scrollIntoView?.({block:'center',behavior:reducedMotion?'auto':'smooth'});}
 let beforePanorama=null;
 const plPanorama=mountPanorama({panel:$('plPanorama'),stage:$('journeyStage'),getMap:()=>view3D,

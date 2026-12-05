@@ -37,7 +37,7 @@ test('Rawak only rotates ordinary versions; Subuh has its dedicated licensed fil
  assert.equal(AZAN_TRACKS.malmo.license,'CC BY 3.0');
 });
 test('mounted controller is silent before consent, triggers MYT time once, stops on concealment',async()=>{
- let hidden=false, timer,now=Date.parse('2026-12-05T04:10:45Z'),starts=0,stops=0,kindCalled=[];
+ let hidden=false, timer,now=Date.parse('2026-12-05T04:10:45Z'),starts=0,stops=0,kindCalled=[],orbitEvents=[],returnEvents=[],lastNode;
  const registry=new Map(),doc={get hidden(){return hidden},createElement(tag){return new El(tag)},createTextNode(text){return text},addEventListener(name,fn){registry.set(name,fn)},removeEventListener(name){registry.delete(name)}};
  class El{
   constructor(tag){this.tag=tag;this.ownerDocument=doc;this.children=[];this.value='';this.hidden=false;this.attrs={};}
@@ -49,22 +49,28 @@ test('mounted controller is silent before consent, triggers MYT time once, stops
   resume(){this.state='running';return Promise.resolve()}
   close(){this.state='closed';return Promise.resolve()}
   decodeAudioData(){return Promise.resolve({})}
-  createBufferSource(){return {connect(){},disconnect(){},start(){starts++},stop(){stops++}}}
+  createBufferSource(){return lastNode={connect(){},disconnect(){},start(){starts++},stop(){stops++}}}
   createGain(){return {gain:{},connect(){},disconnect(){}}}
  }
  doc.defaultView={AudioContext:FakeAudio,setTimeout,clearTimeout,setInterval(fn){timer=fn;return 3},clearInterval(){timer=null}};
  const box=new El('section'),storage=new Map();
- const app=mountAnnurAzan(box,{clock:()=>now,storage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},fetchFn:async url=>{
+ const app=mountAnnurAzan(box,{clock:()=>now,onScheduledAzan:event=>orbitEvents.push(event.key),onScheduledEnd:event=>returnEvents.push(event.key),storage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},fetchFn:async url=>{
   if(url===LABUAN_AZAN_API){kindCalled.push('api');return {ok:true,json:async()=>payload}}
   kindCalled.push('audio');return {ok:true,arrayBuffer:async()=>new ArrayBuffer(8)};
  }});
  await app.refresh();timer();
- assert.equal(starts,0);assert.deepEqual(kindCalled,['api']);
+ assert.equal(starts,0);assert.deepEqual(orbitEvents,[]);assert.deepEqual(kindCalled,['api']);
  const toolbar=box.children.find(e=>e.className==='annur-azan-controls');
  await toolbar.children[0].onclick();assert.equal(starts,0);
  now=Date.parse('2026-12-05T04:11:04Z');timer();await new Promise(setImmediate);assert.equal(starts,1);
- timer();await new Promise(setImmediate);assert.equal(starts,1);
- hidden=true;registry.get('visibilitychange')();assert.equal(stops,1);
- hidden=false;registry.get('visibilitychange')();assert.equal(starts,1);
+ timer();await new Promise(setImmediate);assert.equal(starts,1);assert.deepEqual(orbitEvents,['2026-12-05:dhuhr']);
+ assert.deepEqual(returnEvents,[]);
+ const naturalEnd=lastNode.onended;naturalEnd();naturalEnd();
+ assert.deepEqual(returnEvents,['2026-12-05:dhuhr']);
+ now=Date.parse('2026-12-05T07:33:02Z');timer();await new Promise(setImmediate);assert.equal(starts,2);
+ const interruptedEnd=lastNode.onended;
+ hidden=true;registry.get('visibilitychange')();assert.equal(stops,2);
+ interruptedEnd();assert.deepEqual(returnEvents,['2026-12-05:dhuhr']);
+ hidden=false;registry.get('visibilitychange')();assert.equal(starts,2);
  app.destroy();assert.equal(timer,null);
 });

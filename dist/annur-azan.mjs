@@ -57,7 +57,7 @@ export function chooseAzanTrack(prayer,selection='random',previous='',random=Mat
 function link(doc,text,href){
  const a=doc.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
-export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=>true,fetchFn=globalThis.fetch.bind(globalThis),clock=Date.now}={}){
+export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=>true,onScheduledAzan=()=>{},onScheduledEnd=()=>{},onPreviewOrbit=null,fetchFn=globalThis.fetch.bind(globalThis),clock=Date.now}={}){
  if(!root)return null;
  const doc=root.ownerDocument,win=doc.defaultView;
  const put=(tag,text,parent=root)=>{const e=doc.createElement(tag);if(text)e.textContent=text;parent.append(e);return e;};
@@ -67,12 +67,13 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
  let data=new Map(),source='memuatkan',lastAttempt=0,savedAt=0,fetching=null,current=null,disposed=false;
  const bufferCache=new Map();
  put('h3','Azan Masjid An-Nur');
- put('p','Simulasi azan mengikut jadual Labuan (WLY02). Bukan siaran langsung masjid. Bunyi hanya jika diaktifkan dan laman masih terbuka.');
+ put('p','Simulasi azan mengikut jadual Labuan (WLY02). Bukan siaran langsung masjid. Apabila azan automatik bermula, kamera beralih ke Masjid An-Nur dan kembali ke Menara PL selepas azan selesai. Laman mesti terbuka dan aktif.');
  const status=put('p','Memuatkan waktu solat Labuan…');status.setAttribute('aria-live','polite');
  const todayList=put('p','');todayList.hidden=true;
  const toolbar=put('div','');toolbar.className='annur-azan-controls';
  const toggle=put('button','Aktifkan azan automatik',toolbar);toggle.type='button';toggle.setAttribute('aria-pressed','false');
  const sample=put('button','Dengar contoh azan',toolbar);sample.type='button';
+ if(onPreviewOrbit){const orbit=put('button','Cuba kamera Orbit',toolbar);orbit.type='button';orbit.onclick=onPreviewOrbit;}
  const stop=put('button','Henti audio',toolbar);stop.type='button';stop.hidden=true;
  const label=put('label','Pilihan rakaman ',toolbar),choice=put('select','',label);choice.setAttribute('aria-label','Pilihan rakaman azan');
  for(const [value,name]of [['random','Rawak'],...STANDARD.map(id=>[id,AZAN_TRACKS[id].label])]){const option=put('option',name,choice);option.value=value;}
@@ -151,7 +152,8 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
   if(context.state!=='running')await context.resume();
   if(context.state!=='running')throw Error('Audio blocked');
  }
- async function play(track,title,stillAllowed=()=>true){
+ function notify(handler,event){try{Promise.resolve(handler(event)).catch(()=>{});}catch{}}
+ async function play(track,title,stillAllowed=()=>true,event=null){
   const ctx=context;
   stopAudio();const token=generation;
   current=title;stop.hidden=false;message('Memuatkan '+title.toLowerCase()+'…');
@@ -162,8 +164,8 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
    const node=ctx.createBufferSource(),gain=ctx.createGain();node.buffer=clip;
    gain.gain.value=.32;node.connect(gain);gain.connect(ctx.destination);
    release=()=>{node.onended=null;try{node.stop();}catch{}node.disconnect();gain.disconnect();};
-   node.onended=()=>{if(token!==generation)return;stopAudio();render();};
-   node.start();message(title+' · '+AZAN_TRACKS[track].label);
+   node.onended=()=>{if(token!==generation)return;stopAudio();render();if(event&&!doc.hidden)notify(onScheduledEnd,event);};
+   node.start();if(event)notify(onScheduledAzan,event);message(title+' · '+AZAN_TRACKS[track].label);
   }catch{if(!disposed&&token===generation){stopAudio();message('Rakaman azan tidak dapat dimuatkan. Cuba semula.');}}
  }
  function syncArm(){
@@ -186,7 +188,7 @@ export function mountAnnurAzan(root,{storage=globalThis.localStorage,audible=()=
   lastKey=event.key;set(PLAYED,event.key);
   const id=chooseAzanTrack(event.prayer,choice.value,lastTrack);
   if(event.prayer!=='fajr')lastTrack=id;
-  void play(id,'Azan '+event.label,()=>armed&&!doc.hidden&&audible()&&clock()-event.at<WINDOW_MS);
+  void play(id,'Azan '+event.label,()=>armed&&!doc.hidden&&audible()&&clock()-event.at<WINDOW_MS,event);
  }
  function tick(){
   if(disposed||doc.hidden)return;
