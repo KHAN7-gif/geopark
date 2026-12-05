@@ -34,3 +34,16 @@ body[data-sheet-state] .map-sheet-peek.sheet-drag-source{visibility:visible;poin
 #mapCreditsSettings ul{padding-inline-start:19px}
 #mapCreditsSettings li+li{margin-top:6px}
 .labuan-clock{font-weight:650;font-variant-numeric:tabular-nums;color:#2e5265}
+
+/* The existing compact map HUD, with room for the live camera coordinates. */
+.game-home .journey-stage.navigation-ui{--nav-bottom:calc(143px + env(safe-area-inset-bottom))}
+.game-home .journey-stage.navigation-ui .map-sheet-peek{height:123px;min-height:123px}
+.game-home .journey-stage.navigation-ui .nav-floating{height:auto;gap:8px}
+.game-home .journey-stage.navigation-ui .nav-floating #navAllLocations{display:grid;place-items:center}
+.game-home .journey-stage.navigation-ui .map-sheet-peek .sheet-coordinate-row{margin:4px 6px 0;text-align:left}
+.game-home .journey-stage.navigation-ui .map-sheet-peek #viewerCoordinates:not([hidden]){display:block;position:static;inset:auto;transform:none;max-width:none;margin:0;padding:0;border:0;background:none;color:#426675;font:600 clamp(9px,2.45vw,11px)/1.2 system-ui;white-space:nowrap;pointer-events:auto;font-variant-numeric:tabular-nums;text-align:left}
+.site-coordinates{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.location .site-coordinates{display:block;margin-top:4px}
+@media(min-width:761px){.game-home .journey-stage.navigation-ui .maplibregl-ctrl-top-right{bottom:172px}}
+.game-home .journey-stage.navigation-ui .viewer-actions{bottom:calc(var(--nav-bottom) + 126px)}
+@media(min-width:761px){.game-home .journey-stage.navigation-ui .viewer-actions{bottom:140px}}
