@@ -1,3 +1,4 @@
+import {ANNUR_VIEWS} from './annur-layout.mjs?v=annur-facades-20261205';
 import {mountPanorama,panoramaPlace} from './pl-panorama.mjs?v=pl-panorama-20261204';
 import {createMapSheet} from './map-sheet.mjs?v=mapsheet-20261202';
 import {createMetForecastClient,renderMetForecast,validateMetForecast} from './met-malaysia.mjs?v=mapsheet-20261202';
@@ -15,7 +16,9 @@ const chimneyView=new URLSearchParams(window.location?.search||'').get('view')==
 const marineCanopyView=new URLSearchParams(window.location?.search||'').get('view')==='marinecanopy';let marineCanopyOpened=false;
 const sportsPreview=SPORTS_VIEWS[new URLSearchParams(window.location?.search||'').get('view')];let sportsViewOpened=false;
 const purunViewKey={foodcourt:'food',clock:'clock',seasports:'sea',bowls:'bowls',purun:'food'}[new URLSearchParams(window.location?.search||'').get('view')];const purunPreviewPlace=PURUN_PLACES.find(p=>p.properties.osm===({food:'way/602026003',clock:'node/315732778',sea:'way/28716957',bowls:'way/28868696'}[purunViewKey]));let purunViewOpened=false;
-const annurViewRequested=new URLSearchParams(window.location?.search||'').get('view')==='annur';let annurViewOpened=false;
+const annurQuery=new URLSearchParams(window.location?.search||'');
+const annurViewRequested=annurQuery.get('view')==='annur';
+const annurAngle=Object.hasOwn(ANNUR_VIEWS,annurQuery.get('angle'))?annurQuery.get('angle'):'front';let annurViewOpened=false;
 let landmarkColour='auto';try{const saved=gameStorage.getItem('jelajah-labuan-landmark-colour');if(['auto','cyan','blue','red','green'].includes(saved))landmarkColour=saved}catch{}
 const cityViewRequested=new URLSearchParams(window.location?.search||'').get('view')==='town';let cityViewOpened=false;
 const marinaViewRequested=new URLSearchParams(window.location?.search||'').get('view')==='marina';let marinaViewOpened=false;
@@ -113,7 +116,7 @@ async function set3DMode(enabled){
  if(!enabled){ambientAudio.stop();stopRoam();view3D?.destroy();view3D=null;$('map3d').replaceChildren();$('threeDHint').hidden=true;map?.invalidateSize();return}
  threeDNotice('Memuatkan peta 3D…');
  try{
-  const {createJourney3D}=await import('./journey-3d.mjs?v=azan-menara-20261205');if(request!==threeDRequest)return;
+  const {createJourney3D}=await import('./journey-3d.mjs?v=annur-facades-20261205');if(request!==threeDRequest)return;
   const controller=await createJourney3D({element:$('map3d'),look:sceneLook,cameraMode,basemap:mapBase,quality:graphicsQuality,layers:viewerPrefs.layers,onViewport:view=>{const label=viewportLabel(view);if($('viewerCoordinates').textContent!==label)$('viewerCoordinates').textContent=label},onBasemapChange:id=>{mapBase=id;reflectAdvancedMap()},onSelect:openSite,onPlace:place=>roamActive?openRoamInteraction(place):openTownPlace(place),onInteract:()=>setStageFollow(false),onNotice:threeDNotice,onEnvironment:message=>{if(request===threeDRequest)$('environmentStatus').textContent=message+' Mod Auto mengikuti waktu tempatan Labuan; sumber cuaca dipaparkan dalam Menu.'},reducedMotion,onFailure:message=>{if(request!==threeDRequest)return;set3DMode(false);threeDNotice(message);toast(message)}});
   if(request!==threeDRequest){controller.destroy();return}view3D=controller;sync3D();controller.resize();controller.setSurroundings?.(surroundingsEnabled);controller.setTownLife?.(townLifeEnabled);controller.setWeather?.(weatherPresentation(latestWeather));controller.setLandmarkColour?.(landmarkColour);controller.setLayers?.(viewerPrefs.layers);if(journey||gameHome&&currentSite()){const here=currentSite(),point=journey?journeyAt(journey).position:[here.lat,here.lng];setStageFollow(true);controller.follow(point,true)}
   if(sportsPreview&&!sportsViewOpened){sportsViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(sportsPreview.geometry.coordinates,sportsPreview.properties.viewZoom,{bearing:sportsPreview.properties.viewBearing,pitch:sportsPreview.properties.viewPitch});reflectAdvancedMap()}
@@ -122,7 +125,7 @@ async function set3DMode(enabled){
   if(chimneyView&&!chimneyOpened){chimneyOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(CHIMNEY_PLACE.geometry.coordinates,CHIMNEY_PLACE.properties.viewZoom,{bearing:CHIMNEY_PLACE.properties.viewBearing,pitch:CHIMNEY_PLACE.properties.viewPitch});reflectAdvancedMap()}
   if(marineCanopyView&&!marineCanopyOpened){marineCanopyOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(MARINE_CANOPY_PLACE.geometry.coordinates,MARINE_CANOPY_PLACE.properties.viewZoom,{bearing:MARINE_CANOPY_PLACE.properties.viewBearing,pitch:MARINE_CANOPY_PLACE.properties.viewPitch});reflectAdvancedMap()}
   if(purunPreviewPlace&&!purunViewOpened){purunViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(purunPreviewPlace.geometry.coordinates,purunPreviewPlace.properties.viewZoom,{bearing:purunPreviewPlace.properties.viewBearing,pitch:purunPreviewPlace.properties.viewPitch});reflectAdvancedMap()}
-  if(annurViewRequested&&!annurViewOpened){annurViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(ANNUR_PLACE.geometry.coordinates,18.5);reflectAdvancedMap()}
+  if(annurViewRequested&&!annurViewOpened){annurViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(ANNUR_PLACE.geometry.coordinates,ANNUR_VIEWS[annurAngle].zoom,ANNUR_VIEWS[annurAngle]);reflectAdvancedMap()}
   if(cityViewRequested&&!cityViewOpened){cityViewOpened=true;mapBase='game';cameraMode='street';controller.setBasemap?.('game');controller.setCameraMode?.('street');setStageFollow(false);controller.previewCity?.();reflectAdvancedMap()}
   if(marinaViewRequested&&!marinaViewOpened){marinaViewOpened=true;mapBase='game';controller.setBasemap?.('game');setStageFollow(false);controller.focusPlace?.(MARINA_VIEW,18.1);reflectAdvancedMap()}
   if(panoramaViewRequested&&!perbadananOpened){perbadananOpened=true;plPanorama.open();}
@@ -196,7 +199,12 @@ document.querySelectorAll('[data-birdpark]').forEach(button=>button.addEventList
 document.querySelectorAll('[data-chimney]').forEach(button=>button.onclick=()=>focusTownPlace(CHIMNEY_PLACE));
 document.querySelectorAll('[data-marine-canopy]').forEach(button=>button.onclick=()=>focusTownPlace(MARINE_CANOPY_PLACE));
 document.querySelectorAll('[data-purun-place]').forEach(button=>button.onclick=()=>focusTownPlace(PURUN_PLACES.find(p=>p.properties.osm===button.dataset.purunPlace)));
-$('previewAnnur').onclick=()=>focusTownPlace(ANNUR_PLACE);
+function focusAnnur(angle='front'){
+ const view=ANNUR_VIEWS[angle];
+ return focusTownPlace({...ANNUR_PLACE,properties:{...ANNUR_PLACE.properties,viewZoom:view.zoom,viewBearing:view.bearing,viewPitch:view.pitch}});
+}
+$('previewAnnur').onclick=()=>focusAnnur();
+document.querySelectorAll('[data-annur-angle]').forEach(b=>{b.onclick=()=>{closeGamePanel();void focusAnnur(b.dataset.annurAngle);};});
 document.querySelectorAll('[data-annur-colour]').forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.annurColour===landmarkColour));button.onclick=()=>{landmarkColour=button.dataset.annurColour;try{gameStorage.setItem('jelajah-labuan-landmark-colour',landmarkColour)}catch{}view3D?.setLandmarkColour?.(landmarkColour);document.querySelectorAll('[data-annur-colour]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.annurColour===landmarkColour)));chooseSceneLook('night')}});
 document.querySelector('[data-office-nine]').onclick=()=>focusTownPlace(PERBADANAN_OFFICE_PLACE);
 $('previewPerbadanan').onclick=()=>focusTownPlace(PERBADANAN_PLACE);
@@ -216,7 +224,7 @@ function showAnnurOrbit(){
   if(!view3D){map.setView([point[1],point[0]],17,{animate:false});return;}
   cameraMode='orbit';mapBase='game';
   view3D.setBasemap?.('game');
-  view3D.focusPlace(point,18.6,{orbit:true,bearing:ANNUR_PLACE.properties.viewBearing??25});
+  view3D.focusPlace(point,18.6,{orbit:true,bearing:ANNUR_VIEWS.front.bearing});
   reflectAdvancedMap();
  })().finally(()=>{annurCameraOpening=null;});
  return annurCameraOpening;
