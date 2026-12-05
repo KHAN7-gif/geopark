@@ -1,4 +1,4 @@
-import {ANNUR_VIEWS} from './annur-layout.mjs?v=annur-facades-20261205';
+import {ANNUR_VIEWS} from './annur-layout.mjs?v=annur-3sudut-20261205';
 import {mountPanorama,panoramaPlace} from './pl-panorama.mjs?v=pl-panorama-20261204';
 import {createMapSheet} from './map-sheet.mjs?v=mapsheet-20261202';
 import {createMetForecastClient,renderMetForecast,validateMetForecast} from './met-malaysia.mjs?v=mapsheet-20261202';

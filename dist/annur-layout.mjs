@@ -9,5 +9,5 @@ export const ANNUR_MINARETS=Object.freeze([-28,28].map(v=>Object.freeze({u:15.5,
 export const ANNUR_VIEWS=Object.freeze({
  front:Object.freeze({bearing:112,pitch:57,zoom:18.55}),
  rear:Object.freeze({bearing:292,pitch:57,zoom:18.55}),
- side:Object.freeze({bearing:202,pitch:56,zoom:18.55}),
+ side:Object.freeze({bearing:167,pitch:56,zoom:18.55}),
 });

@@ -17,7 +17,8 @@ test('An-Nur has flared petal roof, egg dome and two tall minarets on its existi
  const axisBearing=Math.atan2(x,-z)*180/Math.PI;
  assert.ok(Math.abs(axisBearing-ANNUR_VIEWS.front.bearing)<1);
  assert.equal(ANNUR_VIEWS.rear.bearing-ANNUR_VIEWS.front.bearing,180);
- assert.equal(ANNUR_VIEWS.side.bearing-ANNUR_VIEWS.front.bearing,90);assert.equal(JSON.stringify(data),before);const meshes=model.root.children.length;model.dispose();assert.equal(disposed,meshes);
+ const sideAngle=(ANNUR_VIEWS.side.bearing-ANNUR_VIEWS.front.bearing)*Math.PI/180;
+ assert.ok(sideAngle>Math.PI/4&&56*Math.cos(sideAngle)>28);assert.equal(JSON.stringify(data),before);const meshes=model.root.children.length;model.dispose();assert.equal(disposed,meshes);
 });
 test('night colours include green and revert to the silver day appearance',()=>{
  const model=buildAnnurModel(feature,{local});const shell=model.root.children.find(m=>m.material.color.getHex()===0xdce1e4);assert.ok(shell);
