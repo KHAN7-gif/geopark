@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {ANNUR_OSM,ANNUR_PLACE,ANNUR_LIGHTS,ANNUR_AXIS,ANNUR_MINARETS} from './annur-layout.mjs?v=annur-facades-20261205';
+import {ANNUR_OSM,ANNUR_PLACE,ANNUR_LIGHTS,ANNUR_AXIS,ANNUR_MINARETS} from './annur-layout.mjs?v=publicbank-20261206';
 export {ANNUR_OSM,ANNUR_PLACE,ANNUR_LIGHTS};
 // Architectural proportions are a photo-based illustration on the OSM footprint.
 export function buildAnnurModel(feature,{local,heightAt=()=>0}={}){

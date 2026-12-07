@@ -252,3 +252,7 @@ Peta memenuhi skrin. Tarik pemegang panel bawah ke atas untuk membuka misi; tari
 Carian menapis destinasi secara langsung. Tab **Misi, Peta, Pasport, Kedai dan Tetapan** mengumpulkan semua pilihan. Tab Peta menyediakan kamera, lapisan dan **Lihat seluruh Labuan**; Tetapan menyediakan profil, panduan, audio, cuaca dan mod permainan. Butang 2D/3D serta cuaca kekal mudah dicapai pada peta.
 
 Pemegang menyokong papan kekunci: anak panah atas/bawah mengubah saiz, Home merendahkan panel, End membesarkannya dan Escape menutupnya. Saiz mengikuti viewport dan safe area; animasi dikurangkan mengikut tetapan sistem. Perjalanan terus berjalan apabila panel dibuka dan boleh dijeda melalui kawalan perjalanan.
+
+### Public Bank / PERKESO
+
+Bangunan OSM `way/221227686` dikemas kini daripada model bandar dua tingkat kepada **lima tingkat termasuk aras bawah**, berdasarkan foto pengguna. Ketinggian visual dianggarkan **18 m (3.6 m setiap tingkat)**, bukan ukuran tapak rasmi. Tapak, koordinat dan tag OSM asal dikekalkan. Dinding asli peta, bumbung dan model dekat menggunakan ketinggian yang sama. Fasad putih mempunyai empat aras cermin pejabat, aras bawah berkaca, kaca tangga menegak dan papan tanda PUBLIC BANK, PERKESO serta PUBLIC ISLAMIC BANK. Papan tanda ialah olahan teks, bukan salinan logo korporat.

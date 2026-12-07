@@ -1,7 +1,7 @@
-import {PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=mapsheet-20261202';
-import {createAnnurCycle} from './annur-cycle.mjs?v=mapsheet-20261202';
+import {PERBADANAN_TOWER} from './perbadanan-layout.mjs?v=publicbank-20261206';
+import {createAnnurCycle} from './annur-cycle.mjs?v=publicbank-20261206';
 import * as THREE from './vendor/three.module.js';
-import {buildVillageScene} from './village-model.mjs?v=sekolah-annur-20261205';
+import {buildVillageScene} from './village-model.mjs?v=publicbank-20261206';
 export function createVillageLayer(gl,{data,roads,quality='balanced',reducedMotion=false,onFailure=()=>{}}){
  let map,renderer,scene,camera,model,origin,enabled=false,disposed=false,anchor=null,anchorZoom=null,timer=null,ambient,sun,firstIdle=true,mood='day',nightColour='auto',motionTimer=null;
  const cycle=createAnnurCycle({apply:colour=>{model?.setNightColour(colour);map?.triggerRepaint()}});

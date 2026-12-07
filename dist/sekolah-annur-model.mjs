@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {SEKOLAH_ANCHOR,SEKOLAH_BEARING,SEKOLAH_BOUNDS} from './sekolah-annur-layout.mjs?v=sekolah-annur-20261205';
+import {SEKOLAH_ANCHOR,SEKOLAH_BEARING,SEKOLAH_BOUNDS} from './sekolah-annur-layout.mjs?v=publicbank-20261206';
 
 export function buildSekolahAnnur({local,heightAt=()=>0}){
  const [ox,oz]=local(SEKOLAH_ANCHOR),ground=heightAt(SEKOLAH_ANCHOR)||0;

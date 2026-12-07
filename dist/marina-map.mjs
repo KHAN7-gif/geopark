@@ -1,5 +1,5 @@
-import {MARINA_BERTHS,MARINA_PONTOONS} from './marina-layout.mjs?v=mapsheet-20261202';
-import {toXY,fromXY} from './marine-geometry.mjs?v=mapsheet-20261202';
+import {MARINA_BERTHS,MARINA_PONTOONS} from './marina-layout.mjs?v=publicbank-20261206';
+import {toXY,fromXY} from './marine-geometry.mjs?v=publicbank-20261206';
 export const MARINA_LAYERS=['marina-pontoons','marina-parked-boats'];
 export const MARINA_LIMITS={eco:6,balanced:10,high:12};
 export function marinaFeatures(quality='balanced'){

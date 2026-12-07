@@ -1,30 +1,31 @@
-import {buildSekolahAnnur} from "./sekolah-annur-model.mjs?v=sekolah-annur-20261205";
-import {SEKOLAH_ANCHOR} from "./sekolah-annur-layout.mjs?v=sekolah-annur-20261205";
-import {buildSyariahCourt} from "./syariah-model.mjs?v=mahkamah-20261205";
-import {SYARIAH_ANCHOR} from "./syariah-layout.mjs?v=mahkamah-20261205";
-import {buildBirdparkModel} from './birdpark-model.mjs?v=mapsheet-20261202';
-import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=mapsheet-20261202';
-import {chimneyTreeAllowed} from './chimney-layout.mjs?v=mapsheet-20261202';
-import {buildChimneyModel} from './chimney-model.mjs?v=mapsheet-20261202';
-import {buildSportsScene} from './sports-model.mjs?v=mapsheet-20261202';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=mapsheet-20261202';
-import {buildPurunScene} from './purun-model.mjs?v=mapsheet-20261202';
-import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=annur-facades-20261205';
-import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=mapsheet-20261202';
-import {cityTexture,surfaceUV} from './city-materials.mjs?v=mapsheet-20261202';
-import {buildPerbadananModel} from './perbadanan-model.mjs?v=mapsheet-20261202';
-import {addMerdekaRoundabout} from './merdeka-model.mjs?v=mapsheet-20261202';
-import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=mapsheet-20261202';
-import {addMarlinMonument} from './marlin-model.mjs?v=mapsheet-20261202';
-import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=mapsheet-20261202';
-import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=mapsheet-20261202';
-import {addDataranStructures} from './dataran-model.mjs?v=mapsheet-20261202';
-import {TOWN_DATA} from './environment/town-data.mjs?v=mapsheet-20261202';
-import {plazaCentre} from './town-scene.mjs?v=mapsheet-20261202';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=mapsheet-20261202';
+import {isPublicBank,addPublicBankFacade} from './public-bank-facade.mjs?v=publicbank-20261206';
+import {buildSekolahAnnur} from "./sekolah-annur-model.mjs?v=publicbank-20261206";
+import {SEKOLAH_ANCHOR} from "./sekolah-annur-layout.mjs?v=publicbank-20261206";
+import {buildSyariahCourt} from "./syariah-model.mjs?v=publicbank-20261206";
+import {SYARIAH_ANCHOR} from "./syariah-layout.mjs?v=publicbank-20261206";
+import {buildBirdparkModel} from './birdpark-model.mjs?v=publicbank-20261206';
+import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=publicbank-20261206';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=publicbank-20261206';
+import {buildChimneyModel} from './chimney-model.mjs?v=publicbank-20261206';
+import {buildSportsScene} from './sports-model.mjs?v=publicbank-20261206';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=publicbank-20261206';
+import {buildPurunScene} from './purun-model.mjs?v=publicbank-20261206';
+import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=publicbank-20261206';
+import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=publicbank-20261206';
+import {cityTexture,surfaceUV} from './city-materials.mjs?v=publicbank-20261206';
+import {buildPerbadananModel} from './perbadanan-model.mjs?v=publicbank-20261206';
+import {addMerdekaRoundabout} from './merdeka-model.mjs?v=publicbank-20261206';
+import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=publicbank-20261206';
+import {addMarlinMonument} from './marlin-model.mjs?v=publicbank-20261206';
+import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=publicbank-20261206';
+import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=publicbank-20261206';
+import {addDataranStructures} from './dataran-model.mjs?v=publicbank-20261206';
+import {TOWN_DATA} from './environment/town-data.mjs?v=publicbank-20261206';
+import {plazaCentre} from './town-scene.mjs?v=publicbank-20261206';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=publicbank-20261206';
 import * as THREE from './vendor/three.module.js';
-import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=mapsheet-20261202';
-import {landAt} from './marine-geometry.mjs?v=mapsheet-20261202';
+import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=publicbank-20261206';
+import {landAt} from './marine-geometry.mjs?v=publicbank-20261206';
 const SY=111320;
 export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildingLimit=80,treeLimit=100,roads=null}={}){
  const sx=SY*Math.cos(anchor[1]*Math.PI/180),local=p=>[(p[0]-anchor[0])*sx,(anchor[1]-p[1])*SY],world=p=>[anchor[0]+p[0]/sx,anchor[1]-p[1]/SY];
@@ -53,9 +54,11 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
 
   const area=ring.reduce((sum,a,i)=>{const b=ring[(i+1)%ring.length];return sum+a[0]*b[1]-b[0]*a[1]},0),sign=area>=0?1:-1;
   let frontage=0,bestStreet=Infinity;if(['shop','mixed','urban','office','hotel','civic','police'].includes(style.kind))for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];for(const [u,v]of streetSegments){const distance=distSegment(mid,u,v);if(distance<bestStreet){bestStreet=distance;frontage=i}}}
+  if(isPublicBank(p)){let north=Infinity;for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];if(Math.hypot(b[0]-a[0],b[1]-a[1])>10&&(a[1]+b[1])/2<north){north=(a[1]+b[1])/2;frontage=i}}}
   for(let i=0;i<ring.length;i++){
    const a=ring[i],b=ring[(i+1)%ring.length],length=Math.hypot(b[0]-a[0],b[1]-a[1]);if(length<4)continue;const ux=(b[0]-a[0])/length,uz=(b[1]-a[1])/length,nx=uz*sign,nz=-ux*sign;
    const pane=(t,width,y,height,colour,offset)=>{const cx=a[0]+ux*t+nx*offset,cz=a[1]+uz*t+nz*offset;quad(colour,[cx-ux*width/2,y,cz-uz*width/2],[cx+ux*width/2,y,cz+uz*width/2],[cx+ux*width/2,y+height,cz+uz*width/2],[cx-ux*width/2,y+height,cz-uz*width/2])};
+   if(isPublicBank(p)){addPublicBankFacade({length,ground,pane,front:i===frontage,sign,stats});continue}
    pane(length/2,length,ground,height,style.facade||palette.facade,.025);
    if(i===frontage&&p.inTown&&bestStreet<35){const point=(t,y,offset)=>[a[0]+ux*t+nx*offset,y,a[1]+uz*t+nz*offset];addCityFacade({style,length,ground,top,pane,point,quad,stats});if(bestStreet>9)addCityFrontage({length,ground,point,quad,solid,geometries,stats,clear:p=>!buildings.some(o=>insideBuilding([p[0],p[2]],o.ring))&&streetSegments.every(([u,v,width])=>distSegment([p[0],p[2]],u,v)>width/2+.4),spaced:p=>{if(furniture.some(q=>Math.hypot(p[0]-q[0],p[2]-q[2])<24))return false;furniture.push(p);return true}})}
    const count=Math.min(['office','mixed'].includes(style.kind)?8:5,Math.floor(length/(['office','mixed'].includes(style.kind)?2.8:3.5))),floors=style.townFloors||Math.min(style.floors,Math.max(1,Math.floor((height-1)/3)));
