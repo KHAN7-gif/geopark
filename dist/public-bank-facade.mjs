@@ -1,4 +1,4 @@
-import {BANK_SIGNS} from './public-bank-sign-data.mjs?v=publicbank-20261206';
+import {BANK_SIGNS} from './public-bank-sign-data.mjs?v=harrisons-20261209';
 export const PUBLIC_BANK={osm:'way/221227686',floors:5,storeyHeight:3.6,height:18,facade:'#e7e9e6',glass:'#36434b'};
 export const isPublicBank=p=>p?.osm===PUBLIC_BANK.osm;
 // Photo-derived five-storey facade; all geometry stays on the existing OSM walls.

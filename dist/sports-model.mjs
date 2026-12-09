@@ -1,10 +1,10 @@
-import {STADIUM_TRACK,trackLanePoints,sprintJunctionSegments} from './stadium-track.mjs?v=publicbank-20261206';
-import {addSprintDetails,addStadiumWings} from './stadium-details.mjs?v=publicbank-20261206';
-import {stadiumTexture} from './stadium-materials.mjs?v=publicbank-20261206';
-import {surfaceUV} from './city-materials.mjs?v=publicbank-20261206';
-import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=publicbank-20261206';
+import {STADIUM_TRACK,trackLanePoints,sprintJunctionSegments} from './stadium-track.mjs?v=harrisons-20261209';
+import {addSprintDetails,addStadiumWings} from './stadium-details.mjs?v=harrisons-20261209';
+import {stadiumTexture} from './stadium-materials.mjs?v=harrisons-20261209';
+import {surfaceUV} from './city-materials.mjs?v=harrisons-20261209';
+import {addStadiumGrandstand} from './stadium-grandstand.mjs?v=harrisons-20261209';
 import * as THREE from './vendor/three.module.js';
-import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=publicbank-20261206';
+import {SPORTS_SITES,STADIUM,STADIUM_INNER,STADIUM_OUTER,sportsPoint,sportsOval} from './sports-layout.mjs?v=harrisons-20261209';
 // Architectural illustration anchored to OSM facility footprints; dimensions of
 // grandstand fittings follow the reference photos rather than a building survey.
 export function buildSportsScene({local,heightAt=()=>0,radius=420}={}){

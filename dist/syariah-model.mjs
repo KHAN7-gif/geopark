@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {SYARIAH_ANCHOR,SYARIAH_BEARING,SYARIAH_DIMENSIONS} from './syariah-layout.mjs?v=publicbank-20261206';
+import {SYARIAH_ANCHOR,SYARIAH_BEARING,SYARIAH_DIMENSIONS} from './syariah-layout.mjs?v=harrisons-20261209';
 
 export function buildSyariahCourt({local,heightAt=()=>0}){
  const [ox,oz]=local(SYARIAH_ANCHOR),ground=heightAt(SYARIAH_ANCHOR)||0;

@@ -1,6 +1,6 @@
-import {journeyAt} from './travel-engine.mjs?v=publicbank-20261206';
-import {navigationHUD} from './navigation-hud.mjs?v=publicbank-20261206';
-import {CAMERA_MODES,cameraPose} from './advanced-map.mjs?v=publicbank-20261206';
+import {journeyAt} from './travel-engine.mjs?v=harrisons-20261209';
+import {navigationHUD} from './navigation-hud.mjs?v=harrisons-20261209';
+import {CAMERA_MODES,cameraPose} from './advanced-map.mjs?v=harrisons-20261209';
 
 export function createCameraDirector(map,{getState,isReady,reducedMotion=false,frameRate=30}){
  let enabled=false,disposed=false,frame=null,last=0,angle=0,mode='close',fallbackPosition=null,fallbackHeading=0,fps=frameRate,anchor=null,anchorHeading=0,keepAnchorPadding=true;

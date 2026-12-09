@@ -1,11 +1,11 @@
-import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=publicbank-20261206';
-import {chimneyTreeAllowed} from './chimney-layout.mjs?v=publicbank-20261206';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=publicbank-20261206';
-import {merdekaTreeAllowed} from './merdeka-layout.mjs?v=publicbank-20261206';
-import {marlinTreeAllowed} from './marlin-layout.mjs?v=publicbank-20261206';
-import {dataranTreeAllowed} from './dataran-layout.mjs?v=publicbank-20261206';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=publicbank-20261206';
-import {buildingPalette,treeVariant,treeCentre,shade} from './world-palette.mjs?v=publicbank-20261206';
+import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=harrisons-20261209';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=harrisons-20261209';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=harrisons-20261209';
+import {merdekaTreeAllowed} from './merdeka-layout.mjs?v=harrisons-20261209';
+import {marlinTreeAllowed} from './marlin-layout.mjs?v=harrisons-20261209';
+import {dataranTreeAllowed} from './dataran-layout.mjs?v=harrisons-20261209';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=harrisons-20261209';
+import {buildingPalette,treeVariant,treeCentre,shade} from './world-palette.mjs?v=harrisons-20261209';
 // Visual presets, not live weather or time of day.
 export const SCENE_LOOKS={
  day:{name:'Siang',sky:'#78bce8',horizon:'#e0eee1',fog:'#d4e4d3',light:'#fff4d6',intensity:.68,sun:[1.5,225,48],water:'#27c4be',shore:'#d4f6dd',green:'#789b55',brightness:1,saturation:.08},
@@ -36,7 +36,7 @@ export function scenicDetails(data){
   const p=feature.properties,ring=feature.geometry.coordinates[0];
   if(p.kind==='building'){
    const palette=buildingPalette(p.osm),style=buildingStyle(p),height=buildingHeight(p);palette.roof=style.roof||palette.roof;
-   features.push({type:'Feature',properties:{kind:'roof',height:height+.55,base:height,roofColor:palette.roof,roofNightColor:shade(palette.roof,.82)},geometry:{type:'Polygon',coordinates:[insetRing(ring,.94)]}});
+   features.push({type:'Feature',properties:{kind:'roof',osm:p.osm,height:height+.55,base:height,roofColor:palette.roof,roofNightColor:shade(palette.roof,.82)},geometry:{type:'Polygon',coordinates:[insetRing(ring,.94)]}});
   }else if(p.kind==='canopy'&&dataranTreeAllowed(treeCentre(feature))&&marlinTreeAllowed(treeCentre(feature))&&merdekaTreeAllowed(treeCentre(feature))&&sportsTreeAllowed(treeCentre(feature))&&chimneyTreeAllowed(treeCentre(feature))&&birdparkTreeAllowed(treeCentre(feature))){
    const tree=treeVariant(feature),height=tree.height;
    features.push({type:'Feature',properties:{kind:'crown-top',height:height+(tree.type==='dense'?1.8:.8),base:height-.5,colour:tree.colour,nightColor:shade(tree.colour,.8)},geometry:{type:'Polygon',coordinates:[insetRing(ring,tree.type==='palm'?.38:tree.type==='dense'?.55:.75)]}});

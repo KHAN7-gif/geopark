@@ -1,35 +1,36 @@
-import {isPublicBank,addPublicBankFacade} from './public-bank-facade.mjs?v=publicbank-20261206';
-import {buildSekolahAnnur} from "./sekolah-annur-model.mjs?v=publicbank-20261206";
-import {SEKOLAH_ANCHOR} from "./sekolah-annur-layout.mjs?v=publicbank-20261206";
-import {buildSyariahCourt} from "./syariah-model.mjs?v=publicbank-20261206";
-import {SYARIAH_ANCHOR} from "./syariah-layout.mjs?v=publicbank-20261206";
-import {buildBirdparkModel} from './birdpark-model.mjs?v=publicbank-20261206';
-import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=publicbank-20261206';
-import {chimneyTreeAllowed} from './chimney-layout.mjs?v=publicbank-20261206';
-import {buildChimneyModel} from './chimney-model.mjs?v=publicbank-20261206';
-import {buildSportsScene} from './sports-model.mjs?v=publicbank-20261206';
-import {sportsTreeAllowed} from './sports-layout.mjs?v=publicbank-20261206';
-import {buildPurunScene} from './purun-model.mjs?v=publicbank-20261206';
-import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=publicbank-20261206';
-import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=publicbank-20261206';
-import {cityTexture,surfaceUV} from './city-materials.mjs?v=publicbank-20261206';
-import {buildPerbadananModel} from './perbadanan-model.mjs?v=publicbank-20261206';
-import {addMerdekaRoundabout} from './merdeka-model.mjs?v=publicbank-20261206';
-import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=publicbank-20261206';
-import {addMarlinMonument} from './marlin-model.mjs?v=publicbank-20261206';
-import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=publicbank-20261206';
-import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=publicbank-20261206';
-import {addDataranStructures} from './dataran-model.mjs?v=publicbank-20261206';
-import {TOWN_DATA} from './environment/town-data.mjs?v=publicbank-20261206';
-import {plazaCentre} from './town-scene.mjs?v=publicbank-20261206';
-import {buildingStyle,buildingHeight} from './building-types.mjs?v=publicbank-20261206';
+import {buildHarrisonsModel,HARRISONS_IDS} from './harrisons-model.mjs?v=harrisons-20261209';
+import {isPublicBank,addPublicBankFacade} from './public-bank-facade.mjs?v=harrisons-20261209';
+import {buildSekolahAnnur} from "./sekolah-annur-model.mjs?v=harrisons-20261209";
+import {SEKOLAH_ANCHOR} from "./sekolah-annur-layout.mjs?v=harrisons-20261209";
+import {buildSyariahCourt} from "./syariah-model.mjs?v=harrisons-20261209";
+import {SYARIAH_ANCHOR} from "./syariah-layout.mjs?v=harrisons-20261209";
+import {buildBirdparkModel} from './birdpark-model.mjs?v=harrisons-20261209';
+import {birdparkTreeAllowed} from './birdpark-layout.mjs?v=harrisons-20261209';
+import {chimneyTreeAllowed} from './chimney-layout.mjs?v=harrisons-20261209';
+import {buildChimneyModel} from './chimney-model.mjs?v=harrisons-20261209';
+import {buildSportsScene} from './sports-model.mjs?v=harrisons-20261209';
+import {sportsTreeAllowed} from './sports-layout.mjs?v=harrisons-20261209';
+import {buildPurunScene} from './purun-model.mjs?v=harrisons-20261209';
+import {ANNUR_OSM,ANNUR_PLACE,buildAnnurModel} from './annur-model.mjs?v=harrisons-20261209';
+import {addCityFacade,addCityFrontage} from './city-facade.mjs?v=harrisons-20261209';
+import {cityTexture,surfaceUV} from './city-materials.mjs?v=harrisons-20261209';
+import {buildPerbadananModel} from './perbadanan-model.mjs?v=harrisons-20261209';
+import {addMerdekaRoundabout} from './merdeka-model.mjs?v=harrisons-20261209';
+import {merdekaDistance,merdekaTreeAllowed} from './merdeka-layout.mjs?v=harrisons-20261209';
+import {addMarlinMonument} from './marlin-model.mjs?v=harrisons-20261209';
+import {marlinDistance,marlinTreeAllowed} from './marlin-layout.mjs?v=harrisons-20261209';
+import {DATARAN_LAYOUT,dataranPoint,dataranTreeAllowed} from './dataran-layout.mjs?v=harrisons-20261209';
+import {addDataranStructures} from './dataran-model.mjs?v=harrisons-20261209';
+import {TOWN_DATA} from './environment/town-data.mjs?v=harrisons-20261209';
+import {plazaCentre} from './town-scene.mjs?v=harrisons-20261209';
+import {buildingStyle,buildingHeight} from './building-types.mjs?v=harrisons-20261209';
 import * as THREE from './vendor/three.module.js';
-import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=publicbank-20261206';
-import {landAt} from './marine-geometry.mjs?v=publicbank-20261206';
+import {buildingPalette,treeVariant,treeCentre} from './world-palette.mjs?v=harrisons-20261209';
+import {landAt} from './marine-geometry.mjs?v=harrisons-20261209';
 const SY=111320;
 export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildingLimit=80,treeLimit=100,roads=null}={}){
  const sx=SY*Math.cos(anchor[1]*Math.PI/180),local=p=>[(p[0]-anchor[0])*sx,(anchor[1]-p[1])*SY],world=p=>[anchor[0]+p[0]/sx,anchor[1]-p[1]/SY];
- let annur=null,sekolah=null,syariah=null,purun=null,sports=null,chimney=null,birdpark=null,perbadanan=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
+ let annur=null,sekolah=null,syariah=null,purun=null,sports=null,chimney=null,birdpark=null,perbadanan=null,harrisons=null;const root=new THREE.Group(),batches=new Map(),roofColours=new Set(),facadeColours=new Set(),stats={buildings:0,pitchedRoofs:0,windows:0,trees:0,illustrativeRoadTrees:0,byType:{},shopfronts:0,officeBands:0,policeBands:0,plazas:0};
  const batch=colour=>{if(!batches.has(colour))batches.set(colour,[]);return batches.get(colour)};
  const triangle=(colour,a,b,c)=>batch(colour).push(...a,...b,...c);
  const quad=(colour,a,b,c,d)=>{triangle(colour,a,b,c);triangle(colour,a,c,d)};
@@ -43,8 +44,9 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  const distSegment=(p,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz)};
  const streetSegments=(roads?.features||[]).filter(f=>!f.properties.foot).flatMap(f=>{const line=f.geometry.coordinates.map(local);return line.slice(1).map((b,i)=>[line[i],b,f.properties.width||6]).filter(([a,b])=>Math.hypot((a[0]+b[0])/2,(a[1]+b[1])/2)<radius+200)});
 
+ const harrisonSite=buildings.find(b=>b.f.properties.osm===HARRISONS_IDS[0]&&b.distance<=radius);if(harrisonSite){harrisons=buildHarrisonsModel({ring:harrisonSite.ring,ground:heightAt(world(harrisonSite.center))||0});root.add(harrisons.root);Object.assign(stats,harrisons.stats)}
  const towerSite=buildings.find(b=>b.f.properties.osm==='way/1412136971'&&b.distance<=radius);if(towerSite){perbadanan=buildPerbadananModel({ring:towerSite.ring,center:towerSite.center,ground:heightAt(world(towerSite.center))||0});root.add(perbadanan.root);Object.assign(stats,perbadanan.stats)}
- for(const {f,ring,center,distance}of buildings){if(f.properties.osm==='way/1412136971')continue;if(distance>radius||stats.buildings>=buildingLimit)break;stats.buildings++;
+ for(const {f,ring,center,distance}of buildings){if(f.properties.osm==='way/1412136971'||HARRISONS_IDS.includes(f.properties.osm))continue;if(distance>radius||stats.buildings>=buildingLimit)break;stats.buildings++;
   if(f.properties.osm===ANNUR_OSM)continue;
   const p=f.properties,style=buildingStyle(p),height=buildingHeight(p),ground=heightAt(world(center))||0,top=ground+height+.08,palette=buildingPalette(p.osm);palette.roof=style.roof||palette.roof;roofColours.add(palette.roof);facadeColours.add(style.facade||palette.facade);stats.byType[style.kind]=(stats.byType[style.kind]||0)+1;
   if(style.pitched&&ring.length===4&&height<=14){let longest=0;for(let i=1;i<4;i++)if(Math.hypot(...ring[(i+1)%4].map((v,j)=>v-ring[i][j]))>Math.hypot(...ring[(longest+1)%4].map((v,j)=>v-ring[longest][j])))longest=i;
@@ -125,5 +127,5 @@ export function buildVillageScene(data,anchor,{heightAt=()=>0,radius=420,buildin
  for(const [type,{positions,colours}]of surfaces){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(surfaceUV(positions),2));geometry.computeVertexNormals();const material=new THREE.MeshLambertMaterial({vertexColors:true,map:type==='roof'?roofTexture:type==='wall'?wallTexture:null,side:THREE.DoubleSide,flatShading:true}),mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;root.add(mesh)}
  stats.drawCalls=surfaces.size;
  for(const geometry of Object.values(geometries))geometry.dispose();
- return {root,stats,setView(point,zoom){perbadanan?.setView(point,zoom)},animate(time,now){return birdpark?.animate?.(time,now)},setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(perbadanan){root.remove(perbadanan.root);perbadanan.dispose()}if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}if(syariah){root.remove(syariah.root);syariah.dispose()}if(sekolah){root.remove(sekolah.root);sekolah.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
+ return {root,stats,setView(point,zoom){perbadanan?.setView(point,zoom)},animate(time,now){return birdpark?.animate?.(time,now)},setMood(id){annur?.setMood(id);purun?.setMood(id);sports?.setMood(id);chimney?.setMood(id);birdpark?.setMood(id)},setNightColour(id){annur?.setNightColour(id)},dispose(){if(harrisons){root.remove(harrisons.root);harrisons.dispose()}if(perbadanan){root.remove(perbadanan.root);perbadanan.dispose()}if(birdpark){root.remove(birdpark.root);birdpark.dispose()}if(chimney){root.remove(chimney.root);chimney.dispose()}if(sports){root.remove(sports.root);sports.dispose()}if(purun){root.remove(purun.root);purun.dispose()}if(annur){root.remove(annur.root);annur.dispose()}if(syariah){root.remove(syariah.root);syariah.dispose()}if(sekolah){root.remove(sekolah.root);sekolah.dispose()}roofTexture.dispose();wallTexture.dispose();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});root.clear()}};
 }

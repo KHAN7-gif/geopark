@@ -256,3 +256,9 @@ Pemegang menyokong papan kekunci: anak panah atas/bawah mengubah saiz, Home mere
 ### Public Bank / PERKESO
 
 Bangunan OSM `way/221227686` dikemas kini daripada model bandar dua tingkat kepada **lima tingkat termasuk aras bawah**, berdasarkan foto pengguna. Ketinggian visual dianggarkan **18 m (3.6 m setiap tingkat)**, bukan ukuran tapak rasmi. Tapak, koordinat dan tag OSM asal dikekalkan. Dinding asli peta, bumbung dan model dekat menggunakan ketinggian yang sama. Fasad putih mempunyai empat aras cermin pejabat, aras bawah berkaca, kaca tangga menegak dan papan tanda PUBLIC BANK, PERKESO serta PUBLIC ISLAMIC BANK. Papan tanda ialah olahan teks, bukan salinan logo korporat.
+
+### Harrisons Sabah Sdn. Bhd.
+
+Model foto bangunan `way/1306274419` mengekalkan dua tingkat dan tapak OSM. Fasad kelabu kehijauan, bingkai tingkap putih, bumbung genting merah berpinggul serta gabel kecil mengikut foto pengguna. Anjung masuk pada tapak bumbung `way/1412113128` kini mempunyai empat tiang, ruang bawah terbuka dan balkoni berpagar, menggantikan blok kedai pepejal. Tinggi badan model 6.4 m dan puncak bumbung kira-kira 9.8 m ialah anggaran visual daripada foto.
+
+Papan tanda HARRISONS SABAH SDN. BHD. dan panel bertingkat Tiger / Heineken / ANCHOR / HARRISONS menggunakan olahan teks yang boleh dibaca dari luar hadapan, bukan imej logo rasmi. Teks dijana daripada DejaVu Sans Bold (lesen dalam `dist/licenses`). Buka `?view=harrisons` untuk terus melihat bangunan tanpa mengubah kedudukan pemain. Dinding dan bumbung generik kedua-dua tapak disorok hanya semasa model terperinci aktif; ia dipulihkan apabila perincian dimatikan atau pada zum jauh.

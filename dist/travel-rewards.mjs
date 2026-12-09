@@ -1,4 +1,4 @@
-import {movementTimes,routeMileage,validateMileage,distanceTotals} from './mileage-engine.mjs?v=publicbank-20261206';
+import {movementTimes,routeMileage,validateMileage,distanceTotals} from './mileage-engine.mjs?v=harrisons-20261209';
 export {distanceTotals};
 export const REWARD_INTERVAL_MS=300000,REWARD_XP=10;
 export function defaultRewards(){return{version:1,entries:{}}}

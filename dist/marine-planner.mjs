@@ -1,7 +1,7 @@
-import {MARINE_DATA} from './marine-data.mjs?v=publicbank-20261206';
-import {pathMetres,metres} from './marine-geometry.mjs?v=publicbank-20261206';
-import {modeDuration} from './transport-shop.mjs?v=publicbank-20261206';
-import {validateRoute,combineRouteLegs,normaliseRoadResponse,routeURL} from './travel-engine.mjs?v=publicbank-20261206';
+import {MARINE_DATA} from './marine-data.mjs?v=harrisons-20261209';
+import {pathMetres,metres} from './marine-geometry.mjs?v=harrisons-20261209';
+import {modeDuration} from './transport-shop.mjs?v=harrisons-20261209';
+import {validateRoute,combineRouteLegs,normaliseRoadResponse,routeURL} from './travel-engine.mjs?v=harrisons-20261209';
 export {MARINE_DATA};
 const key=(a,b)=>[a,b].sort().join(':');
 function corridor(a,b,collection){const r=collection[key(a,b)];if(!r)throw Error('Corridor unavailable');return r.from===a?r.path:[...r.path].reverse()}

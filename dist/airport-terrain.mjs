@@ -1,4 +1,4 @@
-import {LABUAN_FLIGHT_RUNWAY,runwayElevation} from './panorama-flights.mjs?v=publicbank-20261206';
+import {LABUAN_FLIGHT_RUNWAY,runwayElevation} from './panorama-flights.mjs?v=harrisons-20261209';
 
 // Remove DEM noise on the runway and shoulders, not the surrounding landscape.
 // The published threshold elevations define one linear grade, with no lateral camber.
