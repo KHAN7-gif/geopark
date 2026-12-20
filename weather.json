@@ -1,8 +1,8 @@
 {
   "version": 1,
   "provider": "metar",
-  "observedAt": 1797764400000,
-  "fetchedAt": 1797765239680,
+  "observedAt": 1797782400000,
+  "fetchedAt": 1797783136277,
   "condition": "cloudy",
   "raining": false,
   "cloudCover": 20,
