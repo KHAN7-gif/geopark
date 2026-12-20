@@ -1,11 +1,11 @@
 {
   "version": 1,
   "provider": "metar",
-  "observedAt": 1797724800000,
-  "fetchedAt": 1797727422978,
+  "observedAt": 1797742800000,
+  "fetchedAt": 1797745368851,
   "condition": "cloudy",
   "raining": false,
   "cloudCover": 20,
   "temperatureC": 30,
-  "windKmh": 3.704
+  "windKmh": 7.408
 }
