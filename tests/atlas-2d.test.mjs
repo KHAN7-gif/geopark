@@ -19,3 +19,13 @@ test('offline map uses six coastline polygons, mapped roads and footprints',()=>
  assert.equal(atlasVisible('minor',13),true);
  assert(atlasStyle({properties:{kind:'primary'}},16).weight>atlasStyle({properties:{kind:'primary'}},12).weight);
 });
+
+test('primary 2D map uses only the local Geopark atlas and retains attribution',()=>{
+ const src=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ const block=src.slice(src.indexOf('async function setupAtlas2D('),src.indexOf('function playerIcon()'));
+ assert.match(block,/createAtlas2D\(L,target\)/);
+ assert.match(block,/atlas\.addTo\(target\)/);
+ assert.match(block,/setupAtlas2D\(map\)/);
+ assert.match(block,/openstreetmap\.org\/copyright/);
+ assert.doesNotMatch(block,/L\.tileLayer|L\.control\.layers|Peta Jalan OSM|baselayerchange/);
+});
