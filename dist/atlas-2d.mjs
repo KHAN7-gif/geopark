@@ -22,7 +22,11 @@ export function initial2DMode({request='',saved='',namedPreview=false}={}){retur
 export function atlasFeatures(shore,roads,environment){
  const rings=shore.features.find(f=>f.geometry.type==='Polygon'&&f.properties.kind==='sea').geometry.coordinates.slice(1);
  const land=rings.map(ring=>({type:'Feature',properties:{kind:'land'},geometry:{type:'Polygon',coordinates:[ring]}}));
- const streets=roads.features.map(f=>{
+ const coords=rings.flat();
+ const bounds=[Math.min(...coords.map(c=>c[0])),Math.min(...coords.map(c=>c[1])),Math.max(...coords.map(c=>c[0])),Math.max(...coords.map(c=>c[1]))];
+ const inIslandExtent=c=>c[0]>=bounds[0]-.001&&c[0]<=bounds[2]+.001&&c[1]>=bounds[1]-.001&&c[1]<=bounds[3]+.001;
+ // The snapshot only closes Labuan island outlines; omit mainland roads outside those outlines.
+ const streets=roads.features.filter(f=>f.geometry.coordinates.every(inIslandExtent)).map(f=>{
   const h=f.properties.highway,kind=h.startsWith('primary')?'primary':h.startsWith('secondary')||h.startsWith('tertiary')?'secondary':['unclassified','residential'].includes(h)?'minor':'detail';
   return {...f,properties:{kind}};
  });
