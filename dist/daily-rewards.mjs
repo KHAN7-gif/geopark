@@ -5,7 +5,7 @@ export const DAILY_TASKS=Object.freeze([
  {id:'travel',title:'Selesaikan perjalanan',description:'Tiba di destinasi selepas perjalanan permainan.',target:1,points:20,icon:'route'},
  {id:'challenge',title:'Selesaikan cabaran',description:'Lulus satu misi atau latihan semula.',target:1,points:25,icon:'flag'}
 ]);
-export const WEEK_BONUS=100;
+export const WEEK_BONUS=40;
 const DAY=86400000;
 export function malaysiaDay(time=Date.now()){return new Date(time+8*3600000).toISOString().slice(0,10)}
 const dayMs=date=>Date.parse(date+'T00:00:00Z');
@@ -58,8 +58,8 @@ const dateLabel=d=>new Intl.DateTimeFormat('ms-MY',{day:'numeric',month:'short',
 export function dailyRewardsMarkup(s){
  return `<div class="daily-hero"><div><small>GANJARAN PENJELAJAH</small><h2>Ganjaran Harian</h2><p>Teroka Labuan, kumpul mata setiap hari.</p></div><div class="daily-hero-icon">${rewardIcon('gift')}</div></div>
  <div class="daily-totals"><div><small>Hari ini</small><strong>${s.points}</strong><span>Mata</span></div><div><small>Minggu ini</small><strong>${s.weekly}</strong><span>${dateLabel(s.weekStart)}–${dateLabel(s.weekEnd)}</span></div><div><small>Keseluruhan</small><strong>${s.total}</strong><span>Mata</span></div></div>
- <section class="daily-section"><div class="daily-section-title"><h3>Daftar masuk 7 hari</h3><span>${s.cycle}/7 hari</span></div><p>${s.checkedIn?'Anda sudah daftar masuk hari ini.':'Daftar masuk untuk mula mengumpul mata.'} Bonus +100 mata selepas tujuh hari berturut-turut.</p>
- <div class="daily-streak" role="list">${s.days.map(d=>`<div role="listitem" class="daily-day ${d.done?'is-done':''} ${d.bonus?'is-bonus':''}"><small>Hari ${d.day}</small>${rewardIcon(d.done?'check':d.bonus?'gift':'calendar')}<strong>+${d.bonus?110:10}</strong></div>`).join('')}</div><progress max="7" value="${s.cycle}" aria-label="Kemajuan tujuh hari"></progress><div class="daily-streak-foot"><span>${s.streak} hari berturut-turut</span><strong>${s.bonus?'Bonus +100 diterima!':s.cycle===7?'Kitaran selesai':'Bonus hari ke-7: +100'}</strong></div></section>
+ <section class="daily-section"><div class="daily-section-title"><h3>Daftar masuk 7 hari</h3><span>${s.cycle}/7 hari</span></div><p>${s.checkedIn?'Anda sudah daftar masuk hari ini.':'Daftar masuk untuk mula mengumpul mata.'} Bonus +${WEEK_BONUS} mata selepas tujuh hari berturut-turut.</p>
+ <div class="daily-streak" role="list">${s.days.map(d=>`<div role="listitem" class="daily-day ${d.done?'is-done':''} ${d.bonus?'is-bonus':''}"><small>Hari ${d.day}</small>${rewardIcon(d.done?'check':d.bonus?'gift':'calendar')}<strong>+${d.bonus?DAILY_TASKS[0].points+WEEK_BONUS:DAILY_TASKS[0].points}</strong></div>`).join('')}</div><progress max="7" value="${s.cycle}" aria-label="Kemajuan tujuh hari"></progress><div class="daily-streak-foot"><span>${s.streak} hari berturut-turut</span><strong>${s.bonus?`Bonus +${WEEK_BONUS} diterima!`:s.cycle===7?'Kitaran selesai':`Bonus hari ke-7: +${WEEK_BONUS}`}</strong></div></section>
  <section class="daily-section"><div class="daily-section-title"><h3>Tugasan harian</h3><span>${s.tasks.filter(t=>t.done).length}/${s.tasks.length} selesai</span></div><div class="daily-task-list">${s.tasks.map(t=>`<article class="daily-task ${t.done?'is-done':''}"><div class="daily-task-icon">${rewardIcon(t.icon)}</div><div class="daily-task-copy"><strong>${t.title}</strong><small>${t.description}</small><progress max="${t.target}" value="${t.progress}" aria-label="${t.title}: ${t.progress}/${t.target}"></progress></div><div class="daily-task-reward"><b>+${t.points}</b><span>${t.done?'✓ Selesai':t.progress+'/'+t.target}</span></div></article>`).join('')}</div></section>
  <p class="daily-footnote">Mata direkod secara automatik pada pelayar ini, mengikut waktu Malaysia. Minggu bermula Isnin; streak bermula semula jika terlepas sehari. Mata Ganjaran berasingan daripada XP misi.</p>`;
 }

@@ -13,13 +13,13 @@ test('login once a day, bonus on day seven, eight starts a new cycle',()=>{
   state=recordDailyEvent(state,'login',{time});
   state=recordDailyEvent(state,'login',{time});
   const s=dailySummary(state,time);
-  assert.equal(s.points,i===27?110:10);
+  assert.equal(s.points,i===27?50:10);
   assert.equal(s.cycle,i-20);
  }
- assert.equal(dailySummary(state,t('2026-12-27')).weekly,170);
+ assert.equal(dailySummary(state,t('2026-12-27')).weekly,110);
  state=recordDailyEvent(state,'login',{time:t('2026-12-28')});
  const next=dailySummary(state,t('2026-12-28'));
- assert.equal(next.cycle,1);assert.equal(next.weekly,10);assert.equal(next.total,180);assert.equal(next.streak,8);
+ assert.equal(next.cycle,1);assert.equal(next.weekly,10);assert.equal(next.total,120);assert.equal(next.streak,8);
 });
 test('a missed login resets the streak; weekly and total points retained',()=>{
  let state=recordDailyEvent(null,'login',{time:t('2026-12-21')});
@@ -36,6 +36,8 @@ test('daily repeatable tasks award once and require three unique locations',()=>
  const s=dailySummary(state,time);
  assert.equal(s.points,70);assert.equal(s.tasks.filter(x=>x.done).length,4);
  assert.match(dailyRewardsMarkup(s),/Ganjaran Harian/);
- assert.match(dailyRewardsMarkup(s),/\+110/);
+ assert.match(dailyRewardsMarkup(s),/\+50/);
+ assert.match(dailyRewardsMarkup(s),/Bonus hari ke-7: \+40/);
+ assert.doesNotMatch(dailyRewardsMarkup(s),/\+100|\+110/);
  assert.equal(dailySummary(state,t('2026-12-23')).points,0);
 });
