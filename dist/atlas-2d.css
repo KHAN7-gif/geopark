@@ -1,0 +1,14 @@
+/* Only the 2D Leaflet base; never affects the MapLibre 3D scene. */
+#map.geopark-atlas-2d{background:#83bcc7}
+#map.geopark-atlas-2d .leaflet-container{background:#83bcc7}
+#map .leaflet-control-layers,#map .leaflet-control-zoom{border:1px solid #315b57;border-radius:9px;box-shadow:0 3px 12px #1b394633;overflow:hidden}
+#map .leaflet-control-layers-toggle{width:44px;height:44px;background-image:none;display:grid;place-items:center;background-color:#f5f9f2}
+#map .leaflet-control-layers-toggle:after{content:"";width:23px;height:23px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23294943' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E")}
+#map .leaflet-control-layers-expanded{padding:10px;color:#203d36;background:#f5f9f2;font-size:13px}
+#map .site-marker{border:2px solid #fff;box-shadow:0 3px 8px #16333e55;font-weight:800}
+#map .site-cluster{background:#1f5148;color:white;border:2px solid #f6faf1;box-shadow:0 3px 8px #16333e55}
+#map .leaflet-control-attribution{background:#f4fbf4e9;color:#284b41}
+#map .leaflet-control-scale-line{border-color:#284b41;background:#f4fbf4d9;color:#284b41;text-shadow:none}
+
+#map .leaflet-control-zoom a{background:#f9fcf7;color:#294943;border-color:#d0ddd1;width:44px;height:44px;line-height:44px;font:700 23px/44px system-ui,sans-serif}
+#map .leaflet-control-layers label{display:flex;align-items:center;gap:7px;padding:5px 3px;white-space:nowrap}

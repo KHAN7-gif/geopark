@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {atlasVisible,atlasStyle,initial2DMode,atlasFeatures} from '../dist/atlas-2d.mjs';
+test('2D is default while explicit 3D and named preview are preserved',()=>{
+ assert.equal(initial2DMode(),true);
+ assert.equal(initial2DMode({saved:'3d'}),false);
+ assert.equal(initial2DMode({namedPreview:true}),false);
+ assert.equal(initial2DMode({request:'2d',saved:'3d'}),true);
+});
+test('offline map uses six coastline polygons, mapped roads and footprints',()=>{
+ const files=['shoreline','game-roads','labuan'].map(name=>JSON.parse(readFileSync(new URL('../dist/environment/'+name+'.geojson',import.meta.url))));
+ const data={features:atlasFeatures(...files)};
+ assert.equal(data.features.filter(f=>f.properties.kind==='land').length,6);
+ for(const key of ['green','building','primary','secondary','minor','detail'])assert(data.features.some(f=>f.properties.kind===key));
+ assert.equal(atlasVisible('building',12),false);
+ assert.equal(atlasVisible('building',15),true);
+ assert.equal(atlasVisible('minor',12),false);
+ assert.equal(atlasVisible('minor',13),true);
+ assert(atlasStyle({properties:{kind:'primary'}},16).weight>atlasStyle({properties:{kind:'primary'}},12).weight);
+});
