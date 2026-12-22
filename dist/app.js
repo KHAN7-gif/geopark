@@ -1,5 +1,5 @@
 import {navigationCard} from './navigation-card.mjs?v=20261222-transport';
-import {cleanDailyState,recordDailyEvent,dailySummary,dailyRewardsMarkup} from './daily-rewards.mjs?v=20261222b';
+import {cleanDailyState,recordDailyEvent,dailySummary,dailyRewardsMarkup} from './daily-rewards.mjs?v=20261222-day7-40';
 import {createAtlas2D,initial2DMode} from './atlas-2d.mjs?v=20261222';
 import {HARRISONS_VIEW} from './harrisons-layout.mjs?v=harrisons-20261209';
 import {GALLERY_START,shouldOpenGallery,locationCoordinates} from './gallery-start.mjs?v=harrisons-20261209';

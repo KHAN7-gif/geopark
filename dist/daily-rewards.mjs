@@ -5,7 +5,7 @@ export const DAILY_TASKS=Object.freeze([
  {id:'travel',title:'Selesaikan perjalanan',description:'Tiba di destinasi selepas perjalanan permainan.',target:1,points:20,icon:'route'},
  {id:'challenge',title:'Selesaikan cabaran',description:'Lulus satu misi atau latihan semula.',target:1,points:25,icon:'flag'}
 ]);
-export const WEEK_BONUS=40;
+export const WEEK_BONUS=30;
 const DAY=86400000;
 export function malaysiaDay(time=Date.now()){return new Date(time+8*3600000).toISOString().slice(0,10)}
 const dayMs=date=>Date.parse(date+'T00:00:00Z');
