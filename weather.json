@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "provider": "open-meteo",
-  "observedAt": 1797973200000,
-  "fetchedAt": 1797973502641,
+  "provider": "metar",
+  "observedAt": 1797987600000,
+  "fetchedAt": 1797988493832,
   "condition": "cloudy",
   "raining": false,
-  "cloudCover": 98,
-  "temperatureC": 27.7,
-  "windKmh": 17.8
+  "cloudCover": 20,
+  "temperatureC": 30,
+  "windKmh": 3.704
 }
