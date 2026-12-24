@@ -14,15 +14,16 @@ import {captureMapPhoto} from './game-camera.mjs?v=harrisons-20261209';
 import {createTownInteractions} from './town-interactions.mjs?v=harrisons-20261209';
 import {createWalkingWorld,walkingSpawn,walkStep} from './free-roam.mjs?v=harrisons-20261209';
 import {TOWN_PLACES} from './town-scene.mjs?v=harrisons-20261209';
-import {addGameWorld,paintGameWorld} from './game-world.mjs?v=harrisons-20261209';
+import {addGameWorld,paintGameWorld} from './game-world.mjs?v=webgl2-20261224';
 import {viewerPreferences,applyViewerLayers} from './map-viewer.mjs?v=harrisons-20261209';
 import {MARINE_DATA} from './marine-data.mjs?v=harrisons-20261209';
 import {jettyFeatures} from './jetty-scene.mjs?v=harrisons-20261209';
 import {applyWeatherScene} from './weather-scene.mjs?v=harrisons-20261209';
-import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=harrisons-20261209';
+import {SATELLITE_TILES,qualityProfile,applyAdvancedQuality,switchBasemap} from './advanced-map.mjs?v=webgl2-20261224';
 import {createCameraDirector} from './camera-director.mjs?v=harrisons-20261209';
 import {SCENE_LOOKS,applySceneLook,missionBeacons,addCoastalScenery} from './scenery.mjs?v=harrisons-20261209';
 import {navigationHUD} from './navigation-hud.mjs?v=harrisons-20261209';
+import {terrainExaggeration,WEBGL2_CONTEXT} from './terrain-visual.mjs?v=webgl2-20261224';
 import {paintDepthShadows} from './depth-scene.mjs?v=harrisons-20261209';
 import {addSurroundingLayers,setSurroundingsVisible} from './surroundings.mjs?v=harrisons-20261209';
 // All geographic data uses WGS84 coordinates. No invented coastlines or roads.
@@ -43,13 +44,13 @@ function loadLibrary(){
 }
 export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{},onNotice,onFailure,onEnvironment=()=>{},onViewport=()=>{},layers=null,look='dusk',cameraMode='close',basemap='satellite',quality='auto',onBasemapChange=()=>{},reducedMotion=false,initialView=null}){
   const gl=await loadLibrary(),cityTerrainTiles=registerCityTerrain(gl,TERRAIN_TILES);const device={ratio:window.devicePixelRatio||1,memory:typeof navigator!=='undefined'?navigator.deviceMemory:0,cores:typeof navigator!=='undefined'?navigator.hardwareConcurrency:0};let graphics=qualityProfile(quality,device),basemapId=['game','street','satellite'].includes(basemap)?basemap:'game';
-  const map=new gl.Map({container:element,center:initialView?.centre||[115.23,5.30],zoom:initialView?.zoom??11.5,pitch:initialView?.pitch??52,bearing:initialView?.bearing??0,maxPitch:75,maxZoom:20,minZoom:8,
-    attributionControl:false,maxBounds:[[114.85,4.95],[115.65,5.7]],canvasContextAttributes:{antialias:true},
+  const map=new gl.Map({container:element,center:initialView?.centre||[115.23,5.30],zoom:initialView?.zoom??11.5,pitch:initialView?.pitch??58,bearing:initialView?.bearing??-18,maxPitch:75,maxZoom:20,minZoom:8,
+    attributionControl:false,maxBounds:[[114.85,4.95],[115.65,5.7]],canvasContextAttributes:WEBGL2_CONTEXT,
     style:{version:8,sky:{'sky-color':'#80b4d6','horizon-color':'#e8e9c7','fog-color':'#d5dfcc','sky-horizon-blend':.55,'horizon-fog-blend':.6,'fog-ground-blend':.25},light:{anchor:'map',color:'#fff2d3',intensity:.45,position:[1.5,150,45]},sources:{
       basemap:{type:'raster',tiles:[BASEMAP_TILES],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'},
       satellite:{type:'raster',tiles:[SATELLITE_TILES],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community'},
       elevation:{type:'raster-dem',tiles:[cityTerrainTiles],tileSize:256,maxzoom:15,encoding:'terrarium',attribution:'Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen / AWS Open Data</a>'}
-    },layers:[{id:'base',type:'raster',source:'basemap',layout:{visibility:basemapId!=='satellite'?'visible':'none'}},{id:'base-satellite',type:'raster',source:'satellite',layout:{visibility:basemapId==='satellite'?'visible':'none'}},{id:'relief',type:'hillshade',source:'elevation',paint:{'hillshade-shadow-color':'#536747','hillshade-highlight-color':'#fff8df','hillshade-exaggeration':.3}}],terrain:{source:'elevation',exaggeration:1}}
+    },layers:[{id:'base',type:'raster',source:'basemap',layout:{visibility:basemapId!=='satellite'?'visible':'none'}},{id:'base-satellite',type:'raster',source:'satellite',layout:{visibility:basemapId==='satellite'?'visible':'none'}},{id:'relief',type:'hillshade',source:'elevation',paint:{'hillshade-shadow-color':'#536747','hillshade-highlight-color':'#fff8df','hillshade-exaggeration':.3}}],terrain:{source:'elevation',exaggeration:terrainExaggeration(initialView?.zoom??11.5)}}
   });
   let townInteractions=createTownInteractions(TOWN_PLACES);
   let ambientMap=createAmbientMap(null);
@@ -59,6 +60,8 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   let landmarkColour='auto',weatherState=null,visibleLayers=viewerPreferences({layers}).layers;
   function reportViewport(){if(destroyed)return;const center=map.getCenter?.()||{lat:5.30,lng:115.23};onViewport({lat:center.lat,lng:center.lng,zoom:map.getZoom?.()||11.5,bearing:map.getBearing(),pitch:map.getPitch?.()||52})}
   map.on('moveend',()=>{syncOfficeCamera();reportViewport();refreshTownLabels()});
+  let currentExaggeration=terrainExaggeration(initialView?.zoom??11.5);
+  map.on('zoomend',()=>{if(!loaded||destroyed||terrainErrors>=3||!map.getZoom)return;const next=terrainExaggeration(map.getZoom());if(next!==currentExaggeration){currentExaggeration=next;map.setTerrain({source:'elevation',exaggeration:next})}});
   let lookId=SCENE_LOOKS[look]?look:'dusk',waveTimer=null,wavePhase=0;
   let loaded=false,destroyed=false,pending=null,previewRequested=false,cityRequested=false,placeRequested=null,placeZoom=17.9,placeView={},lastRoute=null,lastDone='',terrainErrors=0,tileErrors=0,satelliteErrors=0;
   let officeCamera=false;let townLabelKey='';const markers=new Map();let player=null,explorer=null,following=false,surroundings=true,environmentReady=false,heading=0;const environmentAbort=new AbortController();
@@ -137,7 +140,7 @@ export async function createJourney3D({element,onSelect,onInteract,onPlace=()=>{
   function focusPlace(point,zoom=17.9,view={}){cityRequested=false;previewRequested=false;placeView={orbit:view.orbit===true,bearing:Number.isFinite(view.bearing)?view.bearing:25,pitch:Number.isFinite(view.pitch)?Math.max(0,Math.min(75,view.pitch)):62};placeZoom=Number.isFinite(zoom)?Math.max(8,Math.min(20,zoom)):17.9;following=false;director.setFollowing(false);placeRequested=point;if(!loaded)return;placeRequested=null;if(placeView.orbit){cameraMode='orbit';director.setMode('orbit',{point,bearing:placeView.bearing});return}map.easeTo({center:point,zoom:placeZoom,pitch:placeView.pitch,bearing:placeView.bearing,padding:{top:0,right:0,bottom:100,left:0},duration:reducedMotion?0:1000})}
   function previewCity(){placeRequested=null;previewRequested=false;following=false;director.setFollowing(false);cityRequested=true;if(!loaded)return;cityRequested=false;map.easeTo({center:[115.24275,5.27724],zoom:19.6,pitch:75,bearing:110,padding:{top:0,right:0,bottom:80,left:0},duration:reducedMotion?0:1100})}
   function previewVillage(){cityRequested=false;placeRequested=null;following=false;director.setFollowing(false);previewRequested=true;if(!loaded)return;previewRequested=false;map.easeTo({center:[115.246,5.284],zoom:18.7,pitch:62,bearing:25,padding:{top:0,right:0,bottom:100,left:0},duration:reducedMotion?0:1000})}
-  function fit(path){following=false;director.setFollowing(false);if(!loaded||!path?.length)return;const bounds=new gl.LngLatBounds();path.forEach(p=>bounds.extend(lngLat(p)));const height=element.clientHeight||window.innerHeight||800;map.fitBounds(bounds,{padding:{top:Math.min(96,Math.round(height*.16)),right:54,bottom:Math.min(window.innerWidth<760?168:150,Math.round(height*.35)),left:54},maxZoom:14.5,pitch:52,bearing:map.getBearing(),duration:reducedMotion?0:700})}
+  function fit(path){following=false;director.setFollowing(false);if(!loaded||!path?.length)return;const bounds=new gl.LngLatBounds();path.forEach(p=>bounds.extend(lngLat(p)));const height=element.clientHeight||window.innerHeight||800;map.fitBounds(bounds,{padding:{top:Math.min(96,Math.round(height*.16)),right:54,bottom:Math.min(window.innerWidth<760?168:150,Math.round(height*.35)),left:54},maxZoom:14.5,pitch:58,bearing:map.getBearing(),duration:reducedMotion?0:700})}
   function refreshTownLabels(){
     if(!loaded||destroyed)return;
     const centre=map.getCenter?.()||{lng:pending?.position?.[1]||115.245,lat:pending?.position?.[0]||5.276};

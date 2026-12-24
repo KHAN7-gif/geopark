@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {atlasVisible,atlasStyle,initial2DMode,atlasFeatures} from '../dist/atlas-2d.mjs';
-test('2D is default while explicit 3D and named preview are preserved',()=>{
- assert.equal(initial2DMode(),true);
+test('3D is default while explicit or saved 2D is preserved',()=>{
+ assert.equal(initial2DMode(),false);assert.equal(initial2DMode({saved:'2d'}),true);assert.equal(initial2DMode({request:'3d',saved:'2d'}),false);
  assert.equal(initial2DMode({saved:'3d'}),false);
  assert.equal(initial2DMode({namedPreview:true}),false);
  assert.equal(initial2DMode({request:'2d',saved:'3d'}),true);

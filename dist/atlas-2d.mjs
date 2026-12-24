@@ -16,7 +16,7 @@ export function atlasStyle(feature,zoom=12){
  return {...base};
 }
 export function atlasVisible(kind,z){return kind==='building'?z>=15:kind==='detail'?z>=15:kind==='minor'?z>=13:true}
-export function initial2DMode({request='',saved='',namedPreview=false}={}){return request==='2d'||(!namedPreview&&saved!=='3d')}
+export function initial2DMode({request='',saved='',namedPreview=false}={}){return request==='2d'||(request!=='3d'&&!namedPreview&&saved==='2d')}
 
 // The local map works without fetching external tiles; road mode remains selectable.
 export function atlasFeatures(shore,roads,environment){
